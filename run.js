@@ -470,7 +470,7 @@ function fecharAviso(){
  const b=todosBotoes().find(b=>{if(!/^(ok|fechar|entendi)$/i.test(rotulo(b)))return false;
   for(let p=b.parentElement,i=0;i<7&&p&&p.tagName!=='BODY';i++,p=p.parentElement){const t=p.innerText||'';if(t.length>240)return false;if(getComputedStyle(p).position==='fixed'||p.getAttribute('role')==='dialog')return /cupom/i.test(t)&&/inv[aá]lid|n[aã]o|expirad|esgotad|encerrad|erro/i.test(t)}return false});
  if(b)b.click();return !!b}
-const LIMITE=/muitas tentativas|limite de tentativas|tente (de novo|novamente) (mais tarde|em alguns)|temporariamente bloquead/i,ERRO=/esgotad|inv[aá]lid|expirad|vencid|encerrad|incorret|n[aã]o (é|est[aá]|foi|pode|encontr|existe|eleg|se aplica|vale|cumpre|atinge|[eé] v[aá]lid)|indispon[ií]vel|j[aá] (foi )?(usad|utilizad)/i;
+const LIMITE=/muitas tentativas|limite de tentativas|tente (de novo|novamente) (mais tarde|em alguns)|temporariamente bloquead/i,ERRO=/esgotad|inv[aá]lid|expirad|vencid|encerrad|incorret|n[aã]o (é|est[aá]|foi|pode|encontr|existe|eleg|se aplica|vale|cumpre|atinge|[eé] v[aá]lid)|indispon[ií]vel|j[aá] (foi )?(usad|utilizad)|v[aá]lid[oa]s? (somente|apenas|s[oó]\b|em\b|para\b|acima|a partir)|\bops\b|m[ií]nim[oa]/i;
 // Espera a loja responder ao cupom. Termina assim que o total muda, a recusa aparece ou a resposta chega sem mudar nada
 async function esperar(antes,av){
  const ini=agora(),lim=Math.min(8000,Math.max(3800,ritmo*4));let ult,desde=ini;
@@ -513,7 +513,7 @@ function ouve(d){if(ouvidos.has(d))return;ouvidos.add(d);d.addEventListener('cdc
 const fala=(d,o)=>d.dispatchEvent(new CustomEvent('cdc-ext',{detail:JSON.stringify(o)}));
 function olha(cod){visto1={cod,l:[]};try{sessionStorage.removeItem('cupons-pedido')}catch{}for(const d of docs()){ouve(d);fala(d,{t:'olha',cod})}}
 // resumo de uma resposta: texto sem o código e sem números, frases de recusa e valores
-const RECUSA=/inv[aá]lid|expirad|esgotad|vencid|encerrad|incorret|indispon|recusad|n[aã]o |not[_ -]?(found|valid|eligible|applicable|allowed|exist)|invalid|expired|unavailable/i,OCUPADO=/j[aá] (existe|possui|tem|h[aá]|foi aplicad)|(apenas|somente) (um|1) cupom|um cupom por|remova o cupom/i;
+const RECUSA=/v[aá]lid[oa]s? (somente|apenas|s[oó]\b|em\b|para\b|acima|a partir)|inv[aá]lid|expirad|esgotad|vencid|encerrad|incorret|indispon|recusad|n[aã]o |not[_ -]?(found|valid|eligible|applicable|allowed|exist)|invalid|expired|unavailable/i,OCUPADO=/j[aá] (existe|possui|tem|h[aá]|foi aplicad)|(apenas|somente) (um|1) cupom|um cupom por|remova o cupom/i;
 function assina(tx,cod){const t=tx.replace(/\\u00([0-9a-f]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))).replace(new RegExp(cod.replace(/[^\w]/g,'\\$&'),'gi'),'¤'),fr=new Map(),ev=new Map(),poe=x=>fr.set(x,(fr.get(x)||0)+1);
  for(const m of t.matchAll(/[^"'<>{}\[\]\\\n]{4,260}/g))if(RECUSA.test(m[0])||OCUPADO.test(m[0]))poe(m[0].trim().replace(/\d+/g,'#'));
  for(const m of t.matchAll(/"((?:is_?)?(?:ok|success|succeeded|sucesso|valid|valido|applied|aplicado|accepted))\\*"\s*:\s*(false|0)\b/gi))poe(m[1]+' '+m[2]);
@@ -525,7 +525,8 @@ const repete=(d,q,de,cods,k,ao)=>new Promise(f=>{const vez=Math.random().toStrin
 // devolve true quando sobraram para testar na tela só os códigos que a loja não recusou
 async function turbo(e,cod){
  let x=visto1?.cod===cod?visto1.l.filter(x=>x.q.method!=='GET')[0]||visto1.l[0]:null;if(!x)try{const g=JSON.parse(sessionStorage.getItem('cupons-pedido')||'null');if(g?.cod===cod&&Date.now()-g.em<6e4)x={q:g.q,d:document}}catch{}
- if(!x)return false;e.turbo=1;if(x.r===undefined&&visto1?.cod===cod)await ate(()=>x.r,1500);
+ if(!x)return false;e.turbo=1;e.tent=(e.tent||0)+1;const outra=()=>{if(e.tent<3)e.turbo=0;return false};if(x.r===undefined&&visto1?.cod===cod)await ate(()=>x.r,1500);
+ if(x.r&&x.r.st<400&&!assina(x.r.tx,cod).fr.size)return outra(); // não foi recusa: o próximo código serve de modelo
  // controle: o mesmo código tem que ser recusado do mesmo jeito. Se a loja usa senha de uso único, aqui não bate e sigo pela tela
  const ct=[];await repete(x.d,x.q,cod,x.r?[cod]:[cod,cod],1,o=>ct.push(o));const [a,b]=x.r?[x.r,ct[0]]:ct;if(!a||!b||a.st!==b.st||!b.tx||b.st===429||(b.st>=300&&b.st<400))return false;
  const A=assina(a.tx,cod),B=assina(b.tx,cod),fora=new Set();for(const [k,v] of B.ev)if([...v].some(y=>!A.ev.get(k)?.has(y)))fora.add(k);const firme=A.n===B.n;
@@ -535,7 +536,7 @@ async function turbo(e,cod){
  const resto=e.cods.slice(e.i),vai=resto.filter((c,i)=>e.pr?.[e.i+i]!==-1),nao=resto.length-vai.length,talvez=[],feitos0=Object.keys(e.res).length;let f=0;if(vai.length<2)return false;
  const pede=await repete(x.d,x.q,cod,vai,8,o=>{f++;janela('Procurando o melhor cupom','',Math.round((e.i+f)/e.cods.length*100),{cod:o.c,num:feitos0+f,leg:'de '+(feitos0+vai.length),info:[['Já conferidos',feitos0+f+' '+plural(feitos0+f)],['Aceitos pela loja',talvez.length||'Nenhum ainda']]});
   if(o.st===429||o.st===503)return;if(!o.tx){talvez.push(o.c);return}const S=assina(o.tx,o.c),frN=[...S.fr.keys()].filter(y=>!A.fr.has(y)&&!B.fr.has(y));
-  const nega=!frN.some(y=>OCUPADO.test(y))&&(viva.length&&viva.some(y=>(S.fr.get(y)||0)>=A.fr.get(y))||!novos(S,A,fora)&&((S.n===A.n||S.n===B.n)||frN.length>0||(!firme&&!viva.length&&[...A.fr.keys()].every(y=>S.fr.has(y)))));
+  const nega=!frN.some(y=>OCUPADO.test(y))&&!(b.st>=400&&o.st<300)&&(b.st>=400&&o.st===b.st||viva.length&&viva.some(y=>(S.fr.get(y)||0)>=A.fr.get(y))||!novos(S,A,fora)&&((S.n===A.n||S.n===B.n)||frN.length>0||(!firme&&!viva.length&&[...A.fr.keys()].every(y=>S.fr.has(y)))));
   if(nega)e.res[o.c]=e.base;else talvez.push(o.c)});
  const vistos2=new Set([...Object.keys(e.res),...talvez]),falta=vai.filter(c=>!vistos2.has(c));if(pede){e.limite=1}
  // quase tudo "aceito" quer dizer que não sei ler esta loja: volto a testar um por um
@@ -764,7 +765,7 @@ async function testar(auto){
   // a loja aceitou no pedido repetido, mas a tela não mudou: recarrego uma vez para as duas ficarem iguais
   if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv&&!ERRO.test(aviso())&&!tirar()&&!/aplicad|sucesso/i.test(aviso())){e.dnv=1;delete e.res[cod];e.pend=null;salva();recarrega();await pausa(15000);return}
   e.i++;salva();
-  if(!e.turbo&&e.res[cod]>=e.base-.009&&e.cods.length-e.i>2){await turbo(e,cod);salva()}
+  if(!e.turbo&&cod!==e.ja&&e.res[cod]>=e.base-.009&&e.cods.length-e.i>1){await turbo(e,cod);salva()}
   // a loja pediu para parar: respeito e uso o melhor até aqui
   if(LIMITE.test(aviso())||docs().some(d=>[...d.querySelectorAll('[role=dialog],[role=alert]')].some(x=>LIMITE.test(x.innerText||'')))){e.limite=1;break}}
  if(total()===null&&!e.fim){e.volta=1;salva();janela('Procurando o melhor cupom','Voltando ao pagamento',100);await voltar(e)}
