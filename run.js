@@ -1,3 +1,37 @@
+// Roda junto da página da loja. Quando a extensão digita o primeiro código, guarda o pedido que a loja fez
+// e, se ela pedir, repete esse mesmo pedido com os outros códigos. Fora do teste não faz nada.
+(()=>{
+ if(window.__cdc)return;Object.defineProperty(window,'__cdc',{value:1});
+ const F=window.fetch,X=XMLHttpRequest.prototype,O=X.open,S=X.send,H=X.setRequestHeader,D=document;let cod='';
+ const diz=o=>D.dispatchEvent(new CustomEvent('cdc-loja',{detail:JSON.stringify(o)})),tem=t=>typeof t==='string'&&t.toUpperCase().includes(cod);
+ // corpo do pedido em forma de texto, para poder trocar o código depois
+ const corpo=b=>b==null?{t:'n',v:''}:typeof b==='string'?{t:'s',v:b}:b instanceof URLSearchParams?{t:'u',v:b.toString()}:b instanceof FormData?{t:'f',v:[...b.entries()].filter(x=>typeof x[1]==='string')}:null;
+ const acha=(url,c)=>tem(decodeURIComponent(url.replace(/%(?![0-9a-f]{2})/gi,'')))||(c&&(c.t==='f'?c.v.some(x=>tem(x[1])):tem(c.v)));
+ let n=0;
+ const viu=(url,method,headers,c,cred)=>{const id=++n;diz({t:'pedido',id,q:{url:new URL(url,location.href).href,method:method||'GET',headers,c,cred}});return id},
+  resp=(id,st,tx)=>diz({t:'resposta',id,st,tx:String(tx||'').slice(0,6e5)});
+ window.fetch=function(a,b){let id=0,c,r;
+  if(cod)try{r=a instanceof Request?a:null;const url=r?r.url:String(a),h=[...new Headers(b?.headers||r?.headers||{}).entries()],m=b?.method||r?.method||'GET';
+   if(r&&!b?.body&&m!=='GET'&&m!=='HEAD'){const k=r.clone();const p=F.apply(this,arguments);p.catch(()=>{});k.text().then(t=>{const c={t:'s',v:t};if(cod&&acha(url,c)){const id=viu(url,m,h,c,r.credentials);p.then(x=>x.clone().text().then(t=>resp(id,x.status,t))).catch(()=>{})}});return p}
+   c=corpo(b?.body);if(c&&acha(url,c))id=viu(url,m,h,c,b?.credentials||r?.credentials||'same-origin')}catch{}
+  const p=F.apply(this,arguments);if(id)p.then(x=>x.clone().text().then(t=>resp(id,x.status,t))).catch(()=>{});return p};
+ X.open=function(m,u){try{this.__c={m,u:String(u),h:[]}}catch{}return O.apply(this,arguments)};
+ X.setRequestHeader=function(k,v){try{this.__c?.h.push([k,v])}catch{}return H.apply(this,arguments)};
+ X.send=function(b){if(cod&&this.__c)try{const {m,u,h}=this.__c,c=corpo(b);if(c&&acha(u,c)){const id=viu(u,m,h,c,this.withCredentials?'include':'same-origin');this.addEventListener('loadend',()=>{let t='';try{t=this.responseType===''||this.responseType==='text'?this.responseText:this.responseType==='json'?JSON.stringify(this.response):''}catch{}resp(id,this.status,t)})}}catch{}return S.apply(this,arguments)};
+ // formulário que recarrega a página
+ window.addEventListener('submit',e=>{if(!cod||e.defaultPrevented)return;try{const f=e.target,c={t:'f',v:[...new FormData(f,e.submitter||undefined).entries()].filter(x=>typeof x[1]==='string')};if(!c.v.some(x=>tem(x[1])))return;const m=(f.method||'get').toUpperCase(),u=new URL(f.action||location.href);
+  if(m==='GET'){u.search=new URLSearchParams(c.v).toString();viu(u.href,'GET',[],{t:'n',v:''},'same-origin')}else viu(u.href,'POST',[],f.enctype==='multipart/form-data'?c:{t:'u',v:new URLSearchParams(c.v).toString()},'same-origin')}catch{}});
+ // troca o código no pedido, respeitando maiúsculas e minúsculas como a loja mandou
+ const troca=(t,de,por)=>t.replace(new RegExp(de.replace(/[^\w]/g,'\\$&'),'gi'),x=>x===x.toLowerCase()&&x!==x.toUpperCase()?por.toLowerCase():por);
+ async function repete({q,de,cods,k,vez}){let i=0,para=false;
+  const um=async()=>{for(;i<cods.length&&!para;){const c=cods[i++];try{
+    const b=q.c.t==='n'?undefined:q.c.t==='s'?troca(q.c.v,de,c):q.c.t==='u'?new URLSearchParams(troca(q.c.v,de,c)):(()=>{const f=new FormData();for(const [a,v] of q.c.v)f.append(a,troca(v,de,c));return f})();
+    const r=await F(troca(q.url,de,c),{method:q.method,headers:q.headers.filter(x=>!(q.c.t==='f'&&/content-type/i.test(x[0]))),body:b,credentials:q.cred,signal:AbortSignal.timeout(9000)});
+    const tx=await r.text();if(r.status===429||r.status===503)para=true;diz({t:'eco',vez,c,st:r.status,tx:tx.slice(0,6e5)})}catch{diz({t:'eco',vez,c,st:0,tx:''})}}};
+  await Promise.all(Array.from({length:k},um));diz({t:'fim',vez,para})}
+ D.addEventListener('cdc-ext',e=>{let o;try{o=JSON.parse(e.detail)}catch{return}if(o.t==='olha')cod=String(o.cod||'').toUpperCase();else if(o.t==='repete')repete(o)});
+})();
+
 window.CCD=window.CCD||{auto:false,abrir:false};
 window.CCI=()=>{const chrome={storage:{local:{get:async k=>{const o={};if(typeof k==="string"){if(k in CCD)o[k]=CCD[k]}else for(const x in k)o[x]=x in CCD?CCD[x]:k[x];return structuredClone(o)},set:async o=>{Object.assign(CCD,structuredClone(o))}}},runtime:{sendMessage:async()=>"",getManifest:()=>({version:"teste"}),onMessage:{addListener(){}}}};
 // Letra dos títulos: Anton, de The Anton Project Authors, licença SIL OFL 1.1 (scripts.sil.org/OFL).
@@ -454,7 +488,11 @@ async function esperar(antes,av){
   if(resp>1500&&quieto>1100)break}                          // respondeu e nada mudou
  const dur=agora()-ini;ritmo=ritmo*.6+dur*.4;return total()}
 // texto ao redor do campo, para ler a resposta da loja
-const aviso=()=>{const f=campo();return f?(f.closest('form,section,fieldset,[role=dialog]')||f.parentElement?.parentElement)?.innerText||'':''};
+function aviso(){const f=campo();if(!f)return '';let p=f.closest('form,section,fieldset,[role=dialog]')||f.parentElement?.parentElement,t=p?.innerText||'';
+ for(let i=0;i<3&&p&&!ERRO.test(t)&&p.parentElement&&p.parentElement.tagName!=='BODY';i++){p=p.parentElement;const x=p.innerText||'';if(x.length>600)break;t=x}
+ const v=p?.nextElementSibling?.innerText||'';if(!ERRO.test(t)&&v.length<220&&ERRO.test(v))t+=' '+v;
+ if(!ERRO.test(t))for(const e of document.querySelectorAll('[role=alert],[role=status],[class*="toast" i],[class*="snack" i],[class*="error" i],[class*="alert" i],[id*="error" i]')){const x=e.innerText||'';if(x.length>8&&x.length<220&&ERRO.test(x)&&/cupo[mn]|c[oó]digo|promo|pedido|carrinho|produto/i.test(x)&&aparece(e)){t+=' '+x;break}}
+ return t}
 async function esgotou(cod,antes,t0){
  const d=aviso(),t=total();if(d===antes||(t!==null&&t<t0-.009))return;
  if(!/cupom[^.\n]{0,60}(esgotad|expirad|encerrad)|(esgotad|expirad|encerrad)[^.\n]{0,40}cupom/i.test(d))return;
@@ -464,8 +502,46 @@ async function aplicar(cod){
  if(!campo()&&tirar())await retirar();let f=await achar();if(!f&&tirar()){await retirar();f=await achar()}if(!f)return false;digitar(f,cod);
  let b=await ate(()=>botaoAplicar(f),1200);
  if(!b&&tirar()){await retirar();const g=await achar();if(!g)return false;digitar(g,cod);b=await ate(()=>botaoAplicar(g),1200)}
- if(!b)return false;await pausa(30);avTexto=aviso();b.click();return true}
+ if(!b)return false;await pausa(30);avTexto=aviso();olha(cod);b.click();return true}
 let avTexto='';
+// pagina.js conta qual pedido a loja fez para o código digitado
+let visto1=null,eco=null;const ouvidos=new WeakSet();
+function ouve(d){if(ouvidos.has(d))return;ouvidos.add(d);d.addEventListener('cdc-loja',e=>{let o;try{o=JSON.parse(e.detail)}catch{return}
+ if(o.t==='pedido'){if(!visto1)return;let h;try{h=new URL(o.q.url)}catch{return}if(raiz(h.hostname)!==raiz(host)||RUIDO.test(o.q.url))return;visto1.l.push({id:o.id,q:o.q,d});try{sessionStorage.setItem('cupons-pedido',JSON.stringify({cod:visto1.cod,q:o.q,em:Date.now()}))}catch{}}
+ else if(o.t==='resposta'){const x=visto1?.l.find(x=>x.id===o.id&&x.d===d);if(x)x.r={st:o.st,tx:o.tx}}
+ else eco?.(o)})}
+const fala=(d,o)=>d.dispatchEvent(new CustomEvent('cdc-ext',{detail:JSON.stringify(o)}));
+function olha(cod){visto1={cod,l:[]};try{sessionStorage.removeItem('cupons-pedido')}catch{}for(const d of docs()){ouve(d);fala(d,{t:'olha',cod})}}
+// resumo de uma resposta: texto sem o código e sem números, frases de recusa e valores
+const RECUSA=/inv[aá]lid|expirad|esgotad|vencid|encerrad|incorret|indispon|recusad|n[aã]o |not[_ -]?(found|valid|eligible|applicable|allowed|exist)|invalid|expired|unavailable/i,OCUPADO=/j[aá] (existe|possui|tem|h[aá]|foi aplicad)|(apenas|somente) (um|1) cupom|um cupom por|remova o cupom/i;
+function assina(tx,cod){const t=tx.replace(/\\u00([0-9a-f]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))).replace(new RegExp(cod.replace(/[^\w]/g,'\\$&'),'gi'),'¤'),fr=new Map(),ev=new Map(),poe=x=>fr.set(x,(fr.get(x)||0)+1);
+ for(const m of t.matchAll(/[^"'<>{}\[\]\\\n]{4,260}/g))if(RECUSA.test(m[0])||OCUPADO.test(m[0]))poe(m[0].trim().replace(/\d+/g,'#'));
+ for(const m of t.matchAll(/"((?:is_?)?(?:ok|success|succeeded|sucesso|valid|valido|applied|aplicado|accepted))\\*"\s*:\s*(false|0)\b/gi))poe(m[1]+' '+m[2]);
+ for(const m of t.matchAll(/"([\w.-]*(?:desc|disc|total|amount|valor|price|value|preco|saving|econom)[\w.-]*)\\*"\s*:\s*\\*"?(-?\d[\d.,]*)/gi)){const a=ev.get(m[1])||new Set();a.add(m[2]);ev.set(m[1],a)}
+ return {n:t.replace(/[0-9a-f-]{12,}/gi,'@').replace(/\d+/g,'#'),fr,ev}}
+const norma=(t,cod)=>t.toLowerCase().replaceAll(cod.toLowerCase(),'¤').replace(/\d+/g,'#').replace(/\s+/g,' ').trim();
+const novos=(a,b,fora)=>[...a.ev].some(([k,v])=>!fora.has(k)&&[...v].some(x=>!b.ev.get(k)?.has(x)));
+const repete=(d,q,de,cods,k,ao)=>new Promise(f=>{const vez=Math.random().toString(36).slice(2),fecha=p=>{clearTimeout(z);eco=null;f(p)},z=setTimeout(()=>fecha(false),25000);eco=o=>{if(o.vez!==vez)return;if(o.t==='eco')ao(o);else if(o.t==='fim')fecha(o.para)};ouve(d);fala(d,{t:'repete',vez,q,de,cods,k})});
+// devolve true quando sobraram para testar na tela só os códigos que a loja não recusou
+async function turbo(e,cod){
+ let x=visto1?.cod===cod?visto1.l.filter(x=>x.q.method!=='GET')[0]||visto1.l[0]:null;if(!x)try{const g=JSON.parse(sessionStorage.getItem('cupons-pedido')||'null');if(g?.cod===cod&&Date.now()-g.em<6e4)x={q:g.q,d:document}}catch{}
+ if(!x)return false;e.turbo=1;if(x.r===undefined&&visto1?.cod===cod)await ate(()=>x.r,1500);
+ // controle: o mesmo código tem que ser recusado do mesmo jeito. Se a loja usa senha de uso único, aqui não bate e sigo pela tela
+ const ct=[];await repete(x.d,x.q,cod,x.r?[cod]:[cod,cod],1,o=>ct.push(o));const [a,b]=x.r?[x.r,ct[0]]:ct;if(!a||!b||a.st!==b.st||!b.tx||b.st===429||(b.st>=300&&b.st<400))return false;
+ const A=assina(a.tx,cod),B=assina(b.tx,cod),fora=new Set();for(const [k,v] of B.ev)if([...v].some(y=>!A.ev.get(k)?.has(y)))fora.add(k);const firme=A.n===B.n;
+ if(!firme&&!([...A.fr.keys()].every(y=>B.fr.has(y))&&Math.abs(A.n.length-B.n.length)<A.n.length*.03+60))return false;
+ const tela2=norma(docs().map(d=>d.body?.innerText||'').join(' '),cod),viva=[...A.fr.keys()].filter(y=>b.tx.length<4000||tela2.includes(norma(y,cod))); // a recusa de verdade: está na tela, ou a resposta é curta
+ if((!viva.length&&b.st<400)||(!x.r&&b.st!==200))return false; // a resposta não diz que recusou: não dá para confiar nela
+ const resto=e.cods.slice(e.i),vai=resto.filter((c,i)=>e.pr?.[e.i+i]!==-1),nao=resto.length-vai.length,talvez=[],feitos0=Object.keys(e.res).length;let f=0;if(vai.length<2)return false;
+ const pede=await repete(x.d,x.q,cod,vai,8,o=>{f++;janela('Procurando o melhor cupom','',Math.round((e.i+f)/e.cods.length*100),{cod:o.c,num:feitos0+f,leg:'de '+(feitos0+vai.length),info:[['Já conferidos',feitos0+f+' '+plural(feitos0+f)],['Aceitos pela loja',talvez.length||'Nenhum ainda']]});
+  if(o.st===429||o.st===503)return;if(!o.tx){talvez.push(o.c);return}const S=assina(o.tx,o.c),frN=[...S.fr.keys()].filter(y=>!A.fr.has(y)&&!B.fr.has(y));
+  const nega=!frN.some(y=>OCUPADO.test(y))&&(viva.length&&viva.some(y=>(S.fr.get(y)||0)>=A.fr.get(y))||!novos(S,A,fora)&&((S.n===A.n||S.n===B.n)||frN.length>0||(!firme&&!viva.length&&[...A.fr.keys()].every(y=>S.fr.has(y)))));
+  if(nega)e.res[o.c]=e.base;else talvez.push(o.c)});
+ const vistos2=new Set([...Object.keys(e.res),...talvez]),falta=vai.filter(c=>!vistos2.has(c));if(pede){e.limite=1}
+ // quase tudo "aceito" quer dizer que não sei ler esta loja: volto a testar um por um
+ if(talvez.length>Math.max(6,vai.length*.6)){for(const c of vai)delete e.res[c];e.turbo=2;return false}
+ const ord=vai.filter(c=>talvez.includes(c)).concat(pede?[]:falta),M=Object.fromEntries(e.cods.map((c,i)=>[c,[e.max[i],e.pr[i]]]));
+ e.fora+=nao;e.atual=null;e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res);e.cods=[...antes,...neg,...ord];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
 
 // Interface: aba na lateral, painel de cupons e janela de teste no carrinho
 const el=document.createElement('div');el.style.cssText='all:initial;position:fixed;z-index:2147483647;top:0;left:0;width:0;height:0';
@@ -569,7 +645,7 @@ async function chance(){const {nomes,ks}=doCarrinho(),t=await abre(),pg=new Set(
   const p=PARES.filter(x=>x[0].test(c.tit||''));return !p.length||!nomes||p.some(x=>x[1].test(nomes))?2:0}}
 // chegaram listas novas no meio do teste: os códigos que faltam mudam de ordem
 let lidas=0;
-async function reordena(e){if(lidas===novas)return;lidas=novas;const ch=await chance(),r=[];for(let i=e.i;i<e.cods.length;i++){const c=lista.find(c=>c.cod===e.cods[i]);r.push([e.cods[i],e.max[i],c&&e.cods[i]!==e.ja?ch(c):e.pr[i]])}
+async function reordena(e){if(lidas===novas||e.turbo===1)return;lidas=novas;const ch=await chance(),r=[];for(let i=e.i;i<e.cods.length;i++){const c=lista.find(c=>c.cod===e.cods[i]);r.push([e.cods[i],e.max[i],c&&e.cods[i]!==e.ja?ch(c):e.pr[i]])}
  r.sort((a,b)=>b[2]-a[2]);r.forEach((x,k)=>{e.cods[e.i+k]=x[0];e.max[e.i+k]=x[1];e.pr[e.i+k]=x[2]})}
 // fecha a tela do cupom e volta para onde o total aparece
 async function voltar(e){
@@ -667,7 +743,7 @@ async function testar(auto){
  if(!nova){if(e.pend&&!e.fim)passo(e.pend);else janela(e.fim?'Aplicando o melhor cupom':'Procurando o melhor cupom',e.fim?'':'Abrindo o campo de cupom',Math.round(e.i/e.cods.length*100)); // a loja recarregou ou trocou de página
   if(!await pronto(noCarrinho()?9000:3000)){larga();rodando=false;$('#fd').hidden=true;return}}
  if(e.base===null){janela('Procurando o melhor cupom','Preparando o carrinho',0);salva();if(e.ja)await retirar();e.base=total();salva()}
- if(e.pend){if(!nova)await ate(()=>{const t=total();return t!==null?t<e.base-.009:ERRO.test(aviso())},1500,80);if(!nova)await pausa(90);anota(total());e.i++;salva()}
+ if(e.pend){if(!nova)await ate(()=>{const t=total();return t!==null?t<e.base-.009:ERRO.test(aviso())},1500,80);if(!nova)await pausa(90);const pc=e.pend;anota(total());e.i++;salva();if(!nova&&!e.turbo&&e.res[pc]>=e.base-.009&&e.cods.length-e.i>2){await turbo(e,pc);salva()}}
  const melhor=()=>Object.values(e.res).reduce((a,t)=>Math.max(a,e.base-t),0);
  while(e.i<e.cods.length&&!parar&&!e.fim&&!e.volta){
   // pula o que não pode descontar mais do que o melhor já achado
@@ -681,7 +757,11 @@ async function testar(auto){
   if(!campo()){salva();if(!await achar()&&!tirar()){if(antes!==null||!await voltar(e)||!await achar())break}}
   e.pend=cod;salva();
   if(!await aplicar(cod)){e.pend=null;break}
-  anota(await esperar(total()===null?null:antes,avTexto));await esgotou(cod,av,antes??0);e.i++;salva();
+  anota(await esperar(total()===null?null:antes,avTexto));await esgotou(cod,av,antes??0);
+  // a loja aceitou no pedido repetido, mas a tela não mudou: recarrego uma vez para as duas ficarem iguais
+  if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv){e.dnv=1;delete e.res[cod];e.pend=null;salva();location.reload();await pausa(15000);return}
+  e.i++;salva();
+  if(!e.turbo&&e.res[cod]>=e.base-.009&&e.cods.length-e.i>2){await turbo(e,cod);salva()}
   // a loja pediu para parar: respeito e uso o melhor até aqui
   if(LIMITE.test(aviso())||docs().some(d=>[...d.querySelectorAll('[role=dialog],[role=alert]')].some(x=>LIMITE.test(x.innerText||'')))){e.limite=1;break}}
  if(total()===null&&!e.fim){e.volta=1;salva();janela('Procurando o melhor cupom','Voltando ao pagamento',100);await voltar(e)}
