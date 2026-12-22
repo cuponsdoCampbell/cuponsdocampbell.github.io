@@ -486,7 +486,7 @@ async function esperar(antes,av){
   if(t===null){if(dt>6000&&campo())break;continue}
   const f=campo();if(f&&!f.value&&quieto>500&&(resp>600||dt>1700))break; // a loja limpou o campo
   if(resp>1500&&quieto>1100)break}                          // respondeu e nada mudou
- const dur=agora()-ini;ritmo=ritmo*.6+dur*.4;return total()}
+ (window.DBG??=[]).push([Date.now()-(window.T0||0),'esperar',Math.round(agora()-ini),'rede',rede>ini?Math.round(rede-ini):-1,'muda',Math.round(muda-ini),antes,total(),!!campo(),campo()?.value,ERRO.exec(aviso())?.[0],aviso()===av]);const dur=agora()-ini;ritmo=ritmo*.6+dur*.4;return total()}
 // texto ao redor do campo, para ler a resposta da loja
 function aviso(){const f=campo();if(!f)return '';let p=f.closest('form,section,fieldset,[role=dialog]')||f.parentElement?.parentElement,t=p?.innerText||'';
  for(let i=0;i<3&&p&&!ERRO.test(t)&&p.parentElement&&p.parentElement.tagName!=='BODY';i++){p=p.parentElement;const x=p.innerText||'';if(x.length>600)break;t=x}
