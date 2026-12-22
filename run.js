@@ -479,7 +479,7 @@ async function esperar(antes,av){
   const firme=h-desde,resp=rede>ini?h-rede:-1,quieto=h-Math.max(muda,ini),erro=ERRO.test(d),novo=erro&&d!==av;
   if(t!==null&&antes!==null&&t!==antes&&firme>230)return t;
   if(t!==null&&antes===null&&firme>260&&!campo())return t;
-  if(dt>140&&fecharAviso()){await pausa(220);break}
+  if(dt>140&&fecharAviso()&&(resp>=0||dt>800)){await pausa(160);break}
   if(novo&&quieto>130&&(resp>=0||dt>450))break;           // recusa nova na tela
   if(erro&&!novo&&resp>280&&quieto>240)break;              // a mesma recusa de antes, com resposta nova da loja
   if(erro&&!novo&&dt>3000)break;
@@ -499,7 +499,7 @@ async function esgotou(cod,antes,t0){
  const {esgotados=[]}=await chrome.storage.local.get('esgotados');const id=chave(loja)+':'+cod;await chrome.storage.local.set({esgotados:[...esgotados.filter(x=>x.id&&x.id!==id),{id,em:Date.now()}].slice(-500)});
  const i=lista.findIndex(c=>c.cod===cod);if(i>=0){lista.splice(i,1);linhas();avisar({contagem:lista.length})}}
 async function aplicar(cod){
- if(!campo()&&tirar())await retirar();let f=await achar();if(!f&&tirar()){await retirar();f=await achar()}if(!f)return false;digitar(f,cod);
+ if(!campo()&&tirar())await retirar();let f=await achar();if(!f&&tirar()){await retirar();f=await achar()}if(!f)return false;if(fecharAviso()){await pausa(120);f=campo()||f}digitar(f,cod);
  let b=await ate(()=>botaoAplicar(f),1200);
  if(!b&&tirar()){await retirar();const g=await achar();if(!g)return false;digitar(g,cod);b=await ate(()=>botaoAplicar(g),1200)}
  if(!b)return false;await pausa(30);avTexto=aviso();olha(cod);b.click();return true}
