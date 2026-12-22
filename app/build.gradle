@@ -5,7 +5,10 @@ android {
     defaultConfig { applicationId 'io.github.cuponsdocampbell'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
     buildFeatures { buildConfig true }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
-    buildTypes { release { minifyEnabled false } debug { applicationIdSuffix '.teste' } }
+    buildTypes {
+        release { minifyEnabled false }
+        debug { applicationIdSuffix '.teste' }
+    }
     dependenciesInfo { includeInApk false; includeInBundle false }
     lint { checkReleaseBuilds false; abortOnError false }
 }
