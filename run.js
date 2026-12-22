@@ -583,9 +583,10 @@ async function direto(e){ // devolve true quando deu conta do teste inteiro
  for(;e.i<e.cods.length&&!parar;e.i++){const g=melhor();if(g>.009&&((e.max[e.i]>=0&&e.max[e.i]<=g+.009)||e.pr[e.i]===0)){e.corte=1;continue}
   const cod=e.cods[e.i];e.mostra(cod);try{const x=await pedido(cod,id);const t=v(x),ok=(x.marketingData?.coupon||'').toUpperCase()===cod.toUpperCase();e.res[cod]=ok&&x.items?.length?t:e.base;certo=ok?cod:''}catch(m){if(m==='limite'){e.limite=1;break}e.res[cod]=e.base;await pausa(300)}await pausa(60)}
  const [m,t]=Object.entries(e.res).sort((a,b)=>a[1]-b[1])[0]||[],bom=m&&t<e.base-.009;try{if((bom?m:ja)!==certo)await pedido(bom?m:ja,id)}catch{}
- delete e.mostra;gravar({...ler(),run:null,feito:Date.now(),fim:{em:Date.now(),m:bom?m:'',de:e.base,por:t??e.base,n:Object.keys(e.res).length,corte:e.corte,limite:e.limite,era:!!ja&&bom&&m.toUpperCase()===ja.toUpperCase(),fora:e.fora}});location.reload();await pausa(15000);return true}
+ delete e.mostra;const fim={em:Date.now(),m:bom?m:'',de:e.base,por:t??e.base,n:Object.keys(e.res).length,corte:e.corte,limite:e.limite,era:!!ja&&bom&&m.toUpperCase()===ja.toUpperCase(),fora:e.fora};if(!bom&&!ja){rodando=false;gravar({...ler(),run:null,feito:Date.now()});await contar(fim,1);return true}
+ gravar({...ler(),run:null,feito:Date.now(),fim});location.reload();await pausa(15000);return true}
 // resultado de um teste que terminou recarregando a página
-async function contar(f){gravar({...ler(),fim:null});if(Date.now()-f.em>6e4)return;await pronto(9000);
+async function contar(f,ja){gravar({...ler(),fim:null});if(Date.now()-f.em>6e4)return;if(!ja)await pronto(VTEX.test(host)&&!noCarrinho()?1200:9000);
  if(f.m){const de=no('s','',real(f.de));mostrar(false);janela(f.era?'Seu cupom já era o melhor':'Melhor cupom aplicado',(f.corte?'Os que faltavam não descontariam mais. ':'')+'Confira antes de pagar.',undefined,{cod:f.m,num:'-'+Math.max(1,Math.round((f.de-f.por)/f.de*100))+'%',leg:'OFF',info:[['Antes',[de]],['Com o cupom',real(f.por)]]});$('#jv').hidden=false;$('#jv').textContent='-'+real(f.de-f.por);
   if(!f.era){const {economias=[]}=await chrome.storage.local.get('economias');await chrome.storage.local.set({economias:[...economias.filter(x=>!(x.loja===loja&&Date.now()-x.em<36e5)),{loja,cod:f.m,v:Math.round((f.de-f.por)*100)/100,em:Date.now()}].slice(-200)})}}
  else{mostrar(false);if(f.limite)janela('A loja pediu uma pausa','Ela limitou as tentativas de cupom. Espere alguns minutos e toque em Testar cupons de novo.');else janela('Nenhum cupom serviu desta vez',`Testei ${f.n} ${plural(f.n)} e nenhum baixou o total desta compra.`+(f.fora>0?` Outros ${f.fora} são de outros produtos, pedem um valor maior ou só valem no app.`:''))}
@@ -599,7 +600,8 @@ async function testar(auto){
  if(nova){
   amplo=!auto||chave(loja)==='aliexpress';rodando=true;
   const falhou=m=>{vigiar(false);if(!auto)ajuda();rodando=false;larga();$('#fd').hidden=true;if(!auto){aba(1);mostrar(true);dizer(m)}};
-  const t0=total(),base=()=>lista.filter(c=>!/brinde|amostra|mimo/i.test(c.desc)).filter(c=>!/\b(no|pelo) app\b|aplicativo/i.test(c.tit||'')||/\bsite\b/i.test(c.tit));  // cupom só do app não funciona aqui
+  let t0=total(),longe=false;if(t0===null&&!auto&&VTEX.test(host)){rodando=true;try{const o=await pedido();if(o.items?.length&&o.value>0){t0=o.value/100;longe=true}}catch{}}
+  const base=()=>lista.filter(c=>!/brinde|amostra|mimo/i.test(c.desc)).filter(c=>!/\b(no|pelo) app\b|aplicativo/i.test(c.tit||'')||/\bsite\b/i.test(c.tit));  // cupom só do app não funciona aqui
   if(t0===null)return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
   // tira os que pedem um valor maior que o da compra e começa pelos que podem descontar mais
   const ch=await chance(),n0=x=>x===Infinity?-1:x,boa=base().map(c=>[c,maximo(c,t0),ch(c)]).filter(x=>x[1]>0&&x[2]>=0).sort((a,b)=>b[2]-a[2]||n0(b[1])-n0(a[1])).slice(0,40),fora=base().length-boa.length;
@@ -607,7 +609,7 @@ async function testar(auto){
   if(!auto&&!campo()&&!tirar()){mostrar(false);janela('Procurando o melhor cupom','Abrindo o campo de cupom',0)}
   e={cods:boa.map(x=>x[0].cod),max:boa.map(x=>n0(x[1])),pr:boa.map(x=>x[2]),fora,ja:'',i:0,ini:Date.now(),base:t0,res:{},pend:null,atual:null,amplo,url:location.href};
   // lojas com resposta direta: testa sem mexer nos campos da página
-  if(VTEX.test(host)){vigiar(false);mostrar(false);janela('Procurando o melhor cupom','Preparando o carrinho',0);const c={...e,cods:[...e.cods],max:[...e.max],pr:[...e.pr],res:{}};c.mostra=x=>janela('Procurando o melhor cupom','',Math.round(c.i/c.cods.length*100),fichaDe(c,x));parar=false;if(await direto(c))return}
+  if(VTEX.test(host)){vigiar(false);mostrar(false);janela('Procurando o melhor cupom','Preparando o carrinho',0);const c={...e,cods:[...e.cods],max:[...e.max],pr:[...e.pr],res:{}};c.mostra=x=>janela('Procurando o melhor cupom','',Math.round(c.i/c.cods.length*100),fichaDe(c,x));parar=false;if(await direto(c))return;if(longe)return falhou('A loja não respondeu agora. Abra o carrinho e toque em Testar cupons.')}
   salva(); // abrir o campo pode trocar de página
   if(!(tirar()||await achar()))return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
   // se já existe um cupom no carrinho, ele entra no teste e volta se for o melhor
