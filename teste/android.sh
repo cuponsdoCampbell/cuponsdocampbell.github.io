@@ -24,6 +24,9 @@ for modo in lavapipe swangle_indirect guest swiftshader_indirect sem-3d; do
   sleep 22
   if ! kill -0 $E 2>/dev/null; then echo "caiu com o aplicativo aberto"; tail -5 saida/emulador-$modo.txt; continue; fi
   python3 teste/roteiro.py
+  adb shell svc wifi enable; adb shell svc data enable; adb shell am force-stop $P.teste; sleep 6
+  $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner verify --verbose --min-sdk-version 26 teste/assinado.apk | head -4
+  adb shell am start -W -n $P/$P.Principal; sleep 20; adb exec-out screencap -p > saida/versao-final.png; adb shell pidof $P; adb shell dumpsys package $P | grep -m1 versionName
   adb logcat -d -s AndroidRuntime:E chromium:E chromium:I | grep -v deprecated | tail -60 > saida/registro.txt
   echo "terminou no modo $modo"; break
 done
