@@ -762,7 +762,7 @@ async function testar(auto){
   if(!await aplicar(cod)){e.pend=null;break}
   anota(await esperar(total()===null?null:antes,avTexto));await esgotou(cod,av,antes??0);
   // a loja aceitou no pedido repetido, mas a tela não mudou: recarrego uma vez para as duas ficarem iguais
-  if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv&&!ERRO.test(aviso())){e.dnv=1;delete e.res[cod];e.pend=null;salva();recarrega();await pausa(15000);return}
+  if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv&&!ERRO.test(aviso())&&!tirar()&&!/aplicad|sucesso/i.test(aviso())){e.dnv=1;delete e.res[cod];e.pend=null;salva();recarrega();await pausa(15000);return}
   e.i++;salva();
   if(!e.turbo&&e.res[cod]>=e.base-.009&&e.cods.length-e.i>2){await turbo(e,cod);salva()}
   // a loja pediu para parar: respeito e uso o melhor até aqui
