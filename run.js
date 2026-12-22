@@ -673,7 +673,7 @@ async function testar(auto){
   else{fim='Não ficou aplicado';sub=`O melhor foi ${m}. Cole o código no carrinho.`}}
  else if(e.limite){fim='A loja pediu uma pausa';sub='Ela limitou as tentativas de cupom. Espere alguns minutos e toque em Testar cupons de novo.'}
  else if(parar){fim='Teste interrompido';sub='Confira o carrinho antes de pagar.'}
- else if(Object.keys(e.res).length){fim='Nenhum cupom serviu desta vez';sub=`Testei ${Object.keys(e.res).length} ${plural(Object.keys(e.res).length)} e nenhum baixou o total desta compra.`+(e.fora>0?` Outros ${e.fora} pedem um valor maior ou só valem no app.`:'')}
+ else if(Object.keys(e.res).length){fim='Nenhum cupom serviu desta vez';sub=`Testei ${Object.keys(e.res).length} ${plural(Object.keys(e.res).length)} e nenhum baixou o total desta compra.`+(e.fora>0?` Outros ${e.fora} são de outros produtos, pedem um valor maior ou só valem no app.`:'')}
  else{ajuda();fim='Não consegui testar aqui';sub='Copie um código na aba lateral e cole no carrinho.'}
  if($('#jt').textContent!==fim)janela(fim,sub);dizer(fim+'. '+sub);
  gravar({...ler(),run:null,feito:Date.now()});rodando=false;vigiar(false);$('#go').textContent='Testar de novo'}
