@@ -317,10 +317,13 @@ const curto=n=>real(n).replace(/,00$/,'').replace(/\s/g,' ');
 function blocoPreco(raizEl,preco){let a=null;
  for(const e of raizEl.querySelectorAll('span,div,p,strong,b,ins,h2,h3,h4')){const b=e.textContent||'';if(b.length>60||!/R\$/.test(b)||e.closest('del,s,strike,[data-cc]')||!aparece(e))continue;
   const m=textoItem(e).replace(/ \| /g,' ').trim().match(/^R\$ ?([\d.,]+)(?: ?(?:desconto:? ?)?-? ?\d+ ?%(?: OFF)?)?$/i);if(m&&Math.abs(valor(m[1])-preco)<.011){a=e;break}}
- for(let i=0;a&&i<6&&a.parentElement&&a.parentElement!==raizEl;i++){const q=a.parentElement,s=getComputedStyle(q),linha=(/flex/.test(s.display)&&!/^column/.test(s.flexDirection))||/^inline/.test(s.display)||/^inline/.test(getComputedStyle(a).display);if(!linha||(q.textContent||'').length>170)break;a=q}
+ return a&&sobe(a,raizEl)}
+// sobe até o bloco inteiro do preço, para a etiqueta ficar embaixo e não ao lado
+function sobe(a,raizEl){
+ for(let i=0;i<6&&a.parentElement&&a.parentElement!==raizEl;i++){const q=a.parentElement,s=getComputedStyle(q),linha=(/flex/.test(s.display)&&!/^column/.test(s.flexDirection))||/^inline/.test(s.display)||/^inline/.test(getComputedStyle(a).display);if(!linha||(q.textContent||'').length>170)break;a=q}
  return a}
-function etiqueta(raizEl,preco,por,texto){
- if(raizEl.querySelector('[data-cc="preco"]')||!(por>0&&por<preco))return;const a=blocoPreco(raizEl,preco);if(!a)return;
+function etiqueta(raizEl,preco,por,texto,ancora){
+ if(raizEl.querySelector('[data-cc="preco"]')||!(por>0&&por<preco))return;const a=ancora?sobe(ancora,raizEl):blocoPreco(raizEl,preco);if(!a)return;
  const d=document.createElement('div'),f='all:initial;display:inline-block;font:700 13px/1.3 "DM Sans",system-ui,sans-serif;border-radius:4px;padding:3px 7px;margin:0 5px 4px 0;white-space:normal;';d.dataset.cc='preco';d.style.cssText='all:initial;display:block;margin:5px 0 3px;max-width:100%;pointer-events:none;flex-basis:100%';
  const x=document.createElement('span'),y=document.createElement('span'),o=preco-por,q=Math.round(o/preco*100);
  x.style.cssText=f+'background:#d6e6ff;color:#1f4fb8';x.textContent=curto(por)+' '+texto;
@@ -340,9 +343,11 @@ function precos(){if(!cfg.precos)return;const geral=sitetodo().filter(c=>!/prime
  const h=[...document.querySelectorAll('h1')].find(aparece);if(!h)return;let alvo=null,tam=17;
  for(const e of document.querySelectorAll('span,div,p,strong,b,h2,h3,h4')){const b=e.textContent||'';if(b.length>40||!/R\$/.test(b)||e.closest('del,s,strike,[data-cc],a[href],nav,header,footer')||!aparece(e))continue;const t=textoItem(e).replace(/ \| /g,' ').trim();if(!/^R\$ ?[\d.,]+$/.test(t))continue;
   const y=e.getBoundingClientRect().top+scrollY;if(y>1400)continue;const f=Math.max(...[e,...e.querySelectorAll('*')].map(x=>parseFloat(getComputedStyle(x).fontSize)||0));if(f>tam){tam=f;alvo={e,v:valor(t.replace(/R\$ ?/,''))}}}
+ // preço em contador animado, que não expõe o número: leio nos dados da página
+ if(!alvo){const e=[...document.querySelectorAll('*')].find(x=>x.tagName.includes('-')&&x.shadowRoot&&/price|number-flow|preco/i.test(x.tagName)&&aparece(x)&&x.getBoundingClientRect().top+scrollY<1400&&parseFloat(getComputedStyle(x).fontSize)>17),d=e&&dados(document,location.href).find(x=>x.k===eu);if(d)alvo={e,v:d.preco,solto:true}}
  if(!alvo||!(alvo.v>1))return;const m=q?melhorCupom(q.cupons,alvo.v):itens.size?null:melhorCupom(geral,alvo.v);if(!m)return;
  if(document.querySelector('[data-cc="preco"][data-eu]'))return;let c=alvo.e;for(let i=0;i<5;i++){const q=c.parentElement;if(!q||q.tagName==='BODY'||q.querySelector('[data-cc="preco"]'))break;c=q}
- etiqueta(c,alvo.v,m.k.por,(q?(m.um?'na 1ª compra com ':'com '):'se valer ')+m.c.cod);const n=c.querySelector('[data-cc="preco"]');if(n)n.dataset.eu='1'}
+ etiqueta(c,alvo.v,m.k.por,(q?(m.um?'na 1ª compra com ':'com '):'se valer ')+m.c.cod,alvo.solto?alvo.e:undefined);const n=c.querySelector('[data-cc="preco"]');if(n)n.dataset.eu='1'}
 // selo nos produtos da página
 function selos(){tela=cartoes(document,location.href,300);vistos=[];
  for(const p of tela){

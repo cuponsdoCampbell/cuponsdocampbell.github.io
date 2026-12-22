@@ -29,6 +29,7 @@ function cartoes(doc,base,max=400,semPreco=false){const fim=new Map(),dono=raiz(
 const num=x=>typeof x==='number'?x:typeof x==='string'&&/^\s*(R\$\s*)?\d[\d.,]*\s*$/.test(x)?+(x=x.replace(/R\$|\s/g,''),/,\d{1,2}$/.test(x)?x.replace(/\./g,'').replace(',','.'):x):0;
 function precoDado(o,f=0){if(!o||typeof o!=='object'||f>4)return 0;
  if(Number.isInteger(o.salePrice)&&Number.isInteger(o.listPrice)&&o.productSlug)return o.salePrice/100; // Netshoes: em centavos
+ if(num(o.offer?.priceWithDiscount)>1)return num(o.offer.priceWithDiscount); // KaBuM: preço da oferta em vigor
  for(const k of ['priceWithDiscount','promotionalPrice','bestPrice','salePrice','spotPrice','lowPrice','finalPrice','currentPrice','sellingPrice','price','Price','preco','value']){const v=num(o[k]);if(v>1)return v}
  for(const k of ['price','prices','offers','offer','priceRange','commertialOffer','sellers','items','sellingPrice','salesPrice','installments'])if(o[k]&&typeof o[k]==='object'){const v=precoDado(Array.isArray(o[k])?o[k][0]:o[k],f+1);if(v>1)return v}return 0}
 // recorta o objeto que começa em i, respeitando textos entre aspas
@@ -37,7 +38,7 @@ function dados(doc,base,max=400){const fim=new Map(),origem=new URL(base).origin
  const ver=o=>{if(!o||typeof o!=='object'||fim.size>=max||++passos>9e4)return;
   if(!Array.isArray(o)){const nome=o.name||o.productName||o.title||o.nome||o.displayName;
    if(typeof nome==='string'&&nome.length>7){const l=o.code&&o.friendlyName?`/produto/${o.code}/${o.friendlyName}`:o.linkText?`/${o.linkText}/p`:[o.productSlug,o.url,o.link,o.productUrl,o.href,o.permalink,o.path,o.offers?.url,o.slug&&/\//.test(o.slug)?o.slug:''].find(x=>typeof x==='string'&&/^(https?:\/\/|\/)/.test(x)),p=l&&precoDado(o);
-    if(l&&p){let u;try{u=new URL(l,origem)}catch{}if(u&&raiz(u.hostname)===dono&&u.pathname.length>5&&!NAOPROD.test(u.pathname)){const k=chaveItem(u.href);if(!fim.has(k))fim.set(k,{k,nome:nome.replace(/<[^>]+>/g,'').slice(0,140),preco:p,url:u.origin+u.pathname,foto:[o.thumbnail,o.image,o.photo,o.imageUrl,o.images,o.photos].flatMap(x=>Array.isArray(x)?x.slice(0,1):[x]).map(x=>x&&typeof x==='object'?x.medium||x.url||x.imageUrl||x.src||'':x).find(x=>typeof x==='string'&&/^https:/.test(x))||''})}return}}}
+    if(l&&p){let u;try{u=new URL(l,origem)}catch{}if(u&&raiz(u.hostname)===dono&&u.pathname.length>5&&!NAOPROD.test(u.pathname)){const k=chaveItem(u.href),ja=fim.get(k);if(ja)ja.preco=Math.min(ja.preco,p);else fim.set(k,{k,nome:nome.replace(/<[^>]+>/g,'').slice(0,140),preco:p,url:u.origin+u.pathname,foto:[o.thumbnail,o.image,o.photo,o.imageUrl,o.images,o.photos].flatMap(x=>Array.isArray(x)?x.slice(0,1):[x]).map(x=>x&&typeof x==='object'?x.medium||x.url||x.imageUrl||x.src||'':x).find(x=>typeof x==='string'&&/^https:/.test(x))||''})}return}}}
   for(const k in o)if(typeof o[k]==='object')ver(o[k])};
  for(const s of doc.querySelectorAll('script')){let t=s.textContent.trim();if(t.length<200)continue;if(!/^[\[{]/.test(t)){const m=/(__INITIAL_STATE__|__STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NEXT_DATA__)["'\]]*\s*=\s*\{/.exec(t);if(!m)continue;t=recorte(t,m.index+m[0].length-1)}try{ver(JSON.parse(t))}catch{}}
  return [...fim.values()]}
