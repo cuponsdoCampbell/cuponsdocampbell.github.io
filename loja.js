@@ -165,7 +165,7 @@ li div{flex:1;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
 <div id="fd" hidden><div id="jn" role="dialog" aria-modal="true" aria-labelledby="jt"><div class="ceu"><div class="d"></div>${SERRA}${LOGO}</div><div class="jc"><p id="jt"></p><p id="js" role="status"></p><div id="br"><i></i></div><p id="jv" hidden></p><div class="ac"><button id="ok" class="v" hidden>Continuar a compra</button><button id="pa" class="n">Parar</button></div></div></div></div>`;
 document.documentElement.append(el);
 const $=s=>R.querySelector(s),plural=n=>n===1?'cupom':'cupons';
-const aba=n=>{$('ul').hidden=n!==1;$('#it').hidden=n!==2;$('#t1').setAttribute('aria-selected',n===1);$('#t2').setAttribute('aria-selected',n===2)};
+const aba=n=>{$('.c').hidden=n===2;$('.ab').style.paddingTop=n===2?'14px':'';$('ul').hidden=n!==1;$('#it').hidden=n!==2;$('#t1').setAttribute('aria-selected',n===1);$('#t2').setAttribute('aria-selected',n===2)};
 const mostrar=a=>{$('#cx').hidden=!a;$('#mini').hidden=a};
 const dizer=t=>{$('#msg').textContent=t};
 const janela=(t,s,p)=>{$('#fd').hidden=false;$('#jt').textContent=t;$('#jn').classList.toggle('gira',p!==undefined);$('#js').textContent=s;$('#br').hidden=p===undefined;if(p!==undefined)$('#br i').style.width=p+'%';$('#jv').hidden=true;$('#ok').hidden=p!==undefined;$('#pa').hidden=p===undefined};
@@ -202,7 +202,7 @@ async function testar(auto){
  const nova=!e;
  if(nova){
   amplo=!auto||chave(loja)==='aliexpress';rodando=true;
-  const falhou=m=>{rodando=false;larga();$('#fd').hidden=true;if(!auto){mostrar(true);dizer(m)}};
+  const falhou=m=>{rodando=false;larga();$('#fd').hidden=true;if(!auto){aba(1);mostrar(true);dizer(m)}};
   const t0=total(),base=()=>lista.filter(c=>!/brinde|amostra|mimo/i.test(c.desc)).filter(c=>!/\b(no|pelo) app\b|aplicativo/i.test(c.tit||'')||/\bsite\b/i.test(c.tit));  // cupom só do app não funciona aqui
   if(t0===null)return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
   // tira os que pedem um valor maior que o da compra e começa pelos que podem descontar mais
@@ -257,11 +257,12 @@ const HORA=36e5,itens=new Map(); // produto -> {nome, preco, url, foto, cupons:[
 let vistos=[],tela=[],abertos={},desenhado='',buscando=false,abriu=false;
 const abre=async()=>(await chrome.storage.local.get({itens:{}})).itens;
 const guarda=async(u,l)=>{const t=await abre();t[u]={em:Date.now(),l:l.slice(0,120)};for(const k in t)if(Date.now()-t[k].em>7*24*HORA)delete t[k];try{await chrome.storage.local.set({itens:t})}catch{}};
-const comLista=()=>lista.filter(c=>{try{const u=new URL(c.url);return raiz(u.hostname)===raiz(host)&&u.pathname.length>1}catch{return false}});
+// só conta como lista de participantes a página que é de um cupom só. Página geral de cupons não prova nada
+const comLista=()=>lista.filter(c=>{try{const u=new URL(c.url);return raiz(u.hostname)===raiz(host)&&u.pathname.length>1&&!/^\/(m\/)?(cupo(m|ns)[\w-]*|quero-cupom|baixe-o-app)\/?$/i.test(u.pathname)&&lista.filter(x=>x.url===c.url).length===1}catch{return false}});
 function junta(t){itens.clear();for(const c of comLista())for(const p of t[c.url]?.l||[]){const a=itens.get(p.k)||{...p,cupons:[]};if(!a.cupons.includes(c))a.cupons.push(c);a.preco=a.preco||p.preco;itens.set(p.k,a)}}
 // preço com o cupom: null quando a descrição não basta para calcular
 function comCupom(c,p){if(!p)return null;const t=c.tit||'',min=t.match(/acima de R\$ ?(\d[\d.,]*)/i),lim=t.match(/at[ée] R\$ ?(\d[\d.,]*)/i),q=(c.desc||'').match(/(\d+) ?%/),v=(c.desc||'').match(/R\$ ?(\d[\d.,]*)/);
- if(min&&p<din(min[1]))return {falta:din(min[1])};const d=v?din(v[1]):q?Math.min(p*q[1]/100,lim?din(lim[1]):Infinity):0;return d>0&&d<p?{por:p-d}:null}
+ if(min&&p<din(min[1]))return {falta:din(min[1])};if(/^at[ée]/i.test(c.desc))return null;const d=v?din(v[1]):q?Math.min(p*q[1]/100,lim?din(lim[1]):Infinity):0;return d>0&&d<p?{por:p-d}:null}
 const no=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
 function linhaItem(p,c){const a=no('a','p'),s=no('span'),pr=no('span','pr');a.href=p.url;if(/^https:/.test(p.foto||'')){const f=no('img');f.src=p.foto;f.alt='';f.loading='lazy';f.onerror=()=>f.remove();a.append(f)}
  const k=c&&comCupom(c,p.preco);if(k?.por){pr.append(no('s','',real(p.preco)),' cerca de '+real(k.por)+' com cupom')}else{pr.textContent=p.preco?real(p.preco):'Ver preço na loja';if(k?.falta)pr.append(no('i','',' (o cupom pede '+real(k.falta)+')'))}
@@ -272,7 +273,7 @@ function grupo(id,titulo,sub,l,c){const g=no('div','g'),h=no('div','gh'),d=no('d
 const sitetodo=()=>lista.filter(c=>/quase todo o site|em todo o site|^acima de R\$ ?[\d.,]+$/i.test(c.tit||'')&&!/\bapp\b/i.test(c.tit));
 function desenha(ja){
  const G=[],aqui=itens.get(chaveItem(location.href));
- for(const c of comLista()){const l=[...itens.values()].filter(p=>p.cupons.includes(c));if(l.length)G.push([c.cod,`${c.cod}: ${c.desc}`,`${c.tit}. ${l.length} ${l.length===1?'item':'itens'}`,l,c])}
+ for(const c of comLista()){const l=[...itens.values()].filter(p=>p.cupons.includes(c)).sort((a,b)=>!!comCupom(c,a.preco)?.falta-!!comCupom(c,b.preco)?.falta||(b===aqui)-(a===aqui));if(l.length)G.push([c.cod,`${c.cod}: ${c.desc}`,`${c.tit}. ${l.length} ${l.length===1?'item':'itens'}`,l,c])}
  if(aqui)G.sort((a,b)=>b[3].includes(aqui)-a[3].includes(aqui)); // o cupom do produto aberto vem primeiro
  if(vistos.length)G.unshift(['_v','Marcados pela loja','Nesta página, a própria loja mostra cupom nestes itens',vistos,null]);
  // lojas que não publicam a lista: cupons que valem em quase todo o site, pelo preço do item na tela

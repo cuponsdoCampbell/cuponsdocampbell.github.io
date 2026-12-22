@@ -41,4 +41,7 @@ function dados(doc,base,max=400){const fim=new Map(),origem=new URL(base).origin
   for(const k in o)if(typeof o[k]==='object')ver(o[k])};
  for(const s of doc.querySelectorAll('script')){let t=s.textContent.trim();if(t.length<200)continue;if(!/^[\[{]/.test(t)){const m=/(__INITIAL_STATE__|__STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NEXT_DATA__)["'\]]*\s*=\s*\{/.exec(t);if(!m)continue;t=recorte(t,m.index+m[0].length-1)}try{ver(JSON.parse(t))}catch{}}
  return [...fim.values()]}
-function participantes(html,base){const doc=new DOMParser().parseFromString(html,'text/html'),m=new Map();for(const x of [...dados(doc,base),...cartoes(doc,base,400,true)]){delete x.cartao;delete x.texto;const a=m.get(x.k);if(!a)m.set(x.k,x);else{a.preco=a.preco||x.preco;a.foto=a.foto||x.foto}}const l=[...m.values()],p=l.filter(x=>EHPROD.test(new URL(x.url).pathname));return p.length>l.length*.6?p:l}
+function participantes(html,base){const doc=new DOMParser().parseFromString(html,'text/html'),m=new Map();for(const x of [...dados(doc,base),...cartoes(doc,base,400,true)]){delete x.cartao;delete x.texto;const a=m.get(x.k);if(!a)m.set(x.k,x);else{a.preco=a.preco||x.preco;a.foto=a.foto||x.foto}}const eu=chaveItem(base);
+ // o cupom vale para um produto só: a página é a dele, e o resto são sugestões
+ if(EHPROD.test(new URL(base).pathname)){const a=m.get(eu);if(a)return [a];const nome=(doc.querySelector('h1')?.textContent||'').replace(/\s+/g,' ').trim();return nome.length>7?[{k:eu,nome:nome.slice(0,140),preco:0,url:base.split(/[?#]/)[0],foto:doc.querySelector('meta[property="og:image"]')?.content||''}]:[]}
+ const l=[...m.values()],p=l.filter(x=>EHPROD.test(new URL(x.url).pathname));return p.length>l.length*.6?p:l}
