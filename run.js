@@ -676,9 +676,9 @@ const ajuda=()=>{const o=$('#dg');o.hidden=false;o.textContent='Detalhes: '+vist
 
 const fichaDe=(e,c)=>{const [m,v]=Object.entries(e.res||{}).sort((a,b)=>a[1]-b[1])[0]||[],ach=m&&e.base-v>.009,feitos=Object.keys(e.res||{}).length,seg=feitos>2?Math.ceil((Date.now()-e.ini)/feitos*(e.cods.length-e.i)/1000):0;
   return {cod:c,num:Math.min(e.i+1,e.cods.length),leg:'de '+e.cods.length,info:[['Melhor até agora',ach?'-'+real(e.base-v)+' com '+m:'Nenhum ainda'],['Tempo restante',seg?seg>75?'Uns '+Math.round(seg/60)+' min':'Até '+Math.ceil(seg/5)*5+' s':'Calculando']]}};
-const VTEX=/(^|\.)(epocacosmeticos|cea|paguemenos|cobasi)\.com\.br$/;
-const FORM='/api/checkout/pub/orderForm';
-async function pedido(cod,id){const r=await fetch(cod===undefined?FORM:FORM+'/'+id+'/coupons',{method:cod===undefined?'GET':'POST',credentials:'same-origin',headers:{accept:'application/json','content-type':'application/json'},body:cod===undefined?undefined:JSON.stringify({text:cod})});
+const VTEX=/(^|\.)(epocacosmeticos|cea|paguemenos|cobasi|decathlon)\.com\.br$/;
+const FORM=/decathlon/.test(host)?'/api/checkout/orderForm':'/api/checkout/pub/orderForm',MEU=()=>{try{const v=/decathlon/.test(host)&&localStorage.getItem('orderFormId');return v?'/'+(v.match(/[0-9a-f]{32}/)||[''])[0]:''}catch{return ''}};
+async function pedido(cod,id){const r=await fetch(cod===undefined?FORM+MEU():FORM+'/'+id+'/coupons',{method:cod===undefined?'GET':'POST',credentials:'same-origin',headers:{accept:'application/json','content-type':'application/json'},body:cod===undefined?undefined:JSON.stringify({text:cod})});
  if(r.status===429)throw 'limite';if(!r.ok||!/json/.test(r.headers.get('content-type')||''))throw 'fora';const j=await r.json();if(!j.orderFormId)throw 'fora';return j}
 async function direto(e){ // devolve true quando deu conta do teste inteiro
  let o;try{o=await pedido()}catch{return false}if(!o.items?.length||!(o.value>0))return false;
