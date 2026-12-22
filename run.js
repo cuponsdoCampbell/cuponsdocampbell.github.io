@@ -281,7 +281,7 @@ const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth(
 async function lerDados(){const d=await chrome.storage.local.get({cupons:CUPONS,caixa:true,auto:true,busca:true,abrir:true,precos:true,mudas:[],esgotados:[]});d.cupons=d.cupons.filter(c=>c.cod&&(!c.val||c.val>=hoje())&&!d.esgotados.some(x=>x.id===chave(c.loja)+':'+c.cod&&Date.now()-x.em<864e5));return d}
 
 // Lê, nas páginas de cupom da própria loja, quais produtos participam. Usado pela aba "Itens com cupom".
-const chaveItem=u=>{try{const x=new URL(u,location.href),p=decodeURIComponent(x.pathname).toLowerCase().replace(/\/+$/,''),m=p.match(/^\/produto\/(\d+)/);return x.hostname.replace(/^www\./,'')+(m?'/produto/'+m[1]:p)}catch{return ''}};
+const chaveItem=u=>{try{const x=new URL(u,location.href),p=decodeURIComponent(x.pathname).toLowerCase().replace(/\/+$/,''),m=p.match(/^\/produto\/(\d+)/),h=p.match(/-(\d{6,})\.html$/);return x.hostname.replace(/^www\./,'')+(m?'/produto/'+m[1]:h?'/item/'+h[1]:p)}catch{return ''}};
 // texto do cartão em ordem, com "R$", "369" e "00" juntos quando vêm separados
 function textoItem(e){const P=[],w=e.ownerDocument.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const p=n.parentElement;if(p&&!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)&&!p.closest('del,s,strike,[data-cc]')&&n.nodeValue.trim())P.push(n.nodeValue.replace(/\s+/g,' ').trim())}
  return P.join('\u0001').replace(/R\$\s*\u0001*\s*(\d[\d.]*)\s*\u0001*\s*,?\s*\u0001+\s*(\d{2})(?=\s*(\u0001(?!\s*%)|$))/g,'R$ $1,$2').replace(/(\d),\u0001(\d{2})(?!\d)/g,'$1,$2').replace(/\u0001/g,' | ')}
@@ -639,9 +639,9 @@ function linhasCarrinho(){const ks=new Set();
  return ks}
 // lojas em que o endereço do produto é o mesmo no carrinho e na lista do cupom (conferido em cada uma)
 const IGUAIS=/(^|\.)(pichau|terabyteshop)\.com\.br$/;
-async function chance(){const {nomes,ks}=doCarrinho(),t=await abre(),pg=new Set([12,20,24,28,30,32,36,40,45,48,50,60,72,96,100,120]),meus=linhasCarrinho(),cl=new Set(comLista());
+async function chance(){const {nomes,ks}=doCarrinho(),t=await abre(),pg=new Set([12,20,24,28,30,32,36,40,45,48,50,60,72,96,100,120]),meus=linhasCarrinho(),cl=new Set(comLista()),baixo=nomes.toLowerCase();
  return c=>{const x=cl.has(c)?t[c.url]:null,v=x?.ks||x?.l?.map(p=>p.k);
-  if(v?.length){if(v.some(k=>meus.has(k)||ks.has(k)))return 3;const toda=x.n?v.length>=x.n:v.length<60&&!pg.has(v.length);if(meus.size)return toda?IGUAIS.test(host)?-1:0:1}
+  if(v?.length){if(v.some(k=>meus.has(k)||ks.has(k))||x.l.some(p=>p.nome.length>19&&baixo.includes(p.nome.toLowerCase().slice(0,70))))return 3;const toda=x.n?v.length>=x.n:v.length<60&&!pg.has(v.length);if(meus.size)return toda?IGUAIS.test(host)?-1:0:1}
   const p=PARES.filter(x=>x[0].test(c.tit||''));return !p.length||!nomes||p.some(x=>x[1].test(nomes))?2:0}}
 // chegaram listas novas no meio do teste: os códigos que faltam mudam de ordem
 let lidas=0;
@@ -723,6 +723,7 @@ async function testar(auto){
   if(t0===null)return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
   // tira os que pedem um valor maior que o da compra e começa pelos que podem descontar mais
   const ch=await chance(),n0=x=>x===Infinity?-1:x,boa=base().map(c=>[c,maximo(c,t0),ch(c)]).filter(x=>x[1]>0).sort((a,b)=>b[2]-a[2]||n0(b[1])-n0(a[1])).slice(0,40),fora=base().length-boa.length;
+  if(!base().length&&lista.length)return falhou('Os cupons desta loja valem só no aplicativo dela. Copie o código e use por lá.');
   if(!boa.length)return falhou('Nenhum cupom desta loja vale para uma compra de '+real(t0)+'. Todos pedem um valor maior.');
   if(!auto&&!campo()&&!tirar()){mostrar(false);janela('Procurando o melhor cupom','Abrindo o campo de cupom',0)}
   e={cods:boa.map(x=>x[0].cod),max:boa.map(x=>n0(x[1])),pr:boa.map(x=>x[2]),fora,ja:'',i:0,ini:Date.now(),base:t0,res:{},pend:null,atual:null,amplo,url:location.href};
@@ -747,7 +748,7 @@ async function testar(auto){
  const melhor=()=>Object.values(e.res).reduce((a,t)=>Math.max(a,e.base-t),0);
  while(e.i<e.cods.length&&!parar&&!e.fim&&!e.volta){
   // pula o que não pode descontar mais do que o melhor já achado
-  await reordena(e);const g=melhor();if(g>.009&&((e.max[e.i]>=0&&e.max[e.i]<=g+.009)||e.pr?.[e.i]<=0)){e.corte=1;e.i++;continue}
+  await reordena(e);const g=melhor();if(g>.009&&((e.max[e.i]>=0&&e.max[e.i]<=g+.009)||e.pr?.[e.i]<=1)){e.corte=1;e.i++;continue}
   if(e.pr?.[e.i]===-1&&Object.keys(e.res).length>3){e.fora++;e.i++;continue} // a lista deste cupom não tem o que está no carrinho
   // o total baixou depois do prazo: o desconto é do código anterior
   {const u=e.cods[e.i-1],t=total();if(u&&e.res[u]===e.base&&!e.atual&&e.preso==null&&t!==null&&t<e.base-.009){e.res[u]=t;e.atual=u}}
