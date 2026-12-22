@@ -356,7 +356,7 @@ const rotulo=e=>(e.innerText||(e.tagName==='INPUT'?e.value:'')||e.getAttribute('
 // travado=true também aceita o campo bloqueado, como algumas lojas deixam depois de aplicar
 const CUPOM=/cupo[mn]|coupon|promo.?code|c[oó]digo (promocional|de desconto)|voucher/i,FORA=/cart[aã]o|card|cvv|cpf|cep|e-?mail|busca|search|telefone|celular|quantidade|quantity/i;
 const PRESENTE=/(cart[aã]o|vale)[- ](de )?presente|gift ?card/gi;
-const agora=()=>performance.now(),RUIDO=/collect|beacon|analytic|track|pixel|metric|telemetr|sentry|newrelic|nr-data|hotjar|clarity|google|facebook|tiktok|criteo|doubleclick|datadog|dynatrace|\/log|\/event|\.(js|css|png|jpe?g|webp|avif|gif|svg|woff2?)(\?|$)/i;
+const agora=()=>performance.now(),RUIDO=/collect|beacon|analytic|track|pixel|metric|telemetr|sentry|newrelic|nr-data|[?&]tid=G-|\/g\/c\?|hotjar|clarity|google|facebook|tiktok|criteo|doubleclick|datadog|dynatrace|\/log|\/event|\.(js|css|png|jpe?g|webp|avif|gif|svg|woff2?)(\?|$)/i;
 const NOSSAS=new Set();let novas=0,rede=0,muda=0,vigias=null,ritmo=900;
 function vigiar(liga){if(!liga){vigias?.forEach(v=>v.disconnect());vigias=null;return}if(vigias)return;vigias=[];
  try{const p=new PerformanceObserver(l=>{for(const x of l.getEntries())if(/fetch|xmlhttprequest/.test(x.initiatorType)&&!RUIDO.test(x.name)&&!NOSSAS.has(x.name))rede=agora()});p.observe({type:'resource'});vigias.push(p)}catch{}
@@ -678,7 +678,7 @@ async function direto(e){ // devolve true quando deu conta do teste inteiro
   const cod=e.cods[e.i];e.mostra(cod);try{const x=await pedido(cod,id);const t=v(x),ok=(x.marketingData?.coupon||'').toUpperCase()===cod.toUpperCase();e.res[cod]=ok&&x.items?.length?t:e.base;certo=ok?cod:''}catch(m){if(m==='limite'){e.limite=1;break}e.res[cod]=e.base;await pausa(300)}await pausa(60)}
  const [m,t]=Object.entries(e.res).sort((a,b)=>a[1]-b[1])[0]||[],bom=m&&t<e.base-.009;try{if((bom?m:ja)!==certo)await pedido(bom?m:ja,id)}catch{}
  delete e.mostra;const fim={em:Date.now(),m:bom?m:'',de:e.base,por:t??e.base,n:Object.keys(e.res).length,corte:e.corte,limite:e.limite,era:!!ja&&bom&&m.toUpperCase()===ja.toUpperCase(),fora:e.fora};if(!bom&&!ja){rodando=false;gravar({...ler(),run:null,feito:Date.now()});await contar(fim,1);return true}
- gravar({...ler(),run:null,feito:Date.now(),fim});location.reload();await pausa(15000);return true}
+ gravar({...ler(),run:null,feito:Date.now(),fim});recarrega();await pausa(15000);return true}
 // resultado de um teste que terminou recarregando a página
 async function contar(f,ja){gravar({...ler(),fim:null});if(Date.now()-f.em>6e4)return;if(!ja)await pronto(VTEX.test(host)&&!noCarrinho()?1200:9000);
  if(f.m){const de=no('s','',real(f.de));mostrar(false);janela(f.era?'Seu cupom já era o melhor':'Melhor cupom aplicado',(f.corte?'Os que faltavam não descontariam mais. ':'')+'Confira antes de pagar.',undefined,{cod:f.m,num:'-'+Math.max(1,Math.round((f.de-f.por)/f.de*100))+'%',leg:'OFF',info:[['Antes',[de]],['Com o cupom',real(f.por)]]});$('#jv').hidden=false;$('#jv').textContent='-'+real(f.de-f.por);
@@ -710,6 +710,8 @@ async function caixas(){
   const {economias=[]}=await chrome.storage.local.get('economias');await chrome.storage.local.set({economias:[...economias.filter(x=>!(x.loja===loja&&Date.now()-x.em<36e5)),{loja,cod:qual,v:Math.round(final*100)/100,em:Date.now()}].slice(-200)})}
  else janela('Nenhum cupom serviu desta vez',n?`Testei ${n} ${plural(n)} deste carrinho e a loja recusou.`:'Nesta loja o cupom vem ligado ao produto, e os deste carrinho não têm nenhum agora. Veja a aba Itens com cupom.');
  dizer($('#jt').textContent+'. '+$('#js').textContent)}
+// recarrega sem repetir um endereço que põe produto no carrinho
+function recarrega(){if(/[?&](skus?|add|item|prod\w*|qty|quant\w*)[=\[]/i.test(location.search))location.replace(location.origin+location.pathname+location.hash);else location.reload()}
 async function testar(auto){
  if(rodando)return;if(!ler().run&&resumo()&&(caixinhas().length||boasVindas(/^(aplicar|remover)$/i)||(/terabyteshop/.test(host)&&!campo())))return caixas();
  let e=ler().run;const salva=()=>{e.em=Date.now();gravar({...ler(),run:e,feito:Date.now()})},larga=()=>gravar({...ler(),run:null});
@@ -760,7 +762,7 @@ async function testar(auto){
   if(!await aplicar(cod)){e.pend=null;break}
   anota(await esperar(total()===null?null:antes,avTexto));await esgotou(cod,av,antes??0);
   // a loja aceitou no pedido repetido, mas a tela não mudou: recarrego uma vez para as duas ficarem iguais
-  if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv){e.dnv=1;delete e.res[cod];e.pend=null;salva();location.reload();await pausa(15000);return}
+  if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv&&!ERRO.test(aviso())){e.dnv=1;delete e.res[cod];e.pend=null;salva();recarrega();await pausa(15000);return}
   e.i++;salva();
   if(!e.turbo&&e.res[cod]>=e.base-.009&&e.cods.length-e.i>2){await turbo(e,cod);salva()}
   // a loja pediu para parar: respeito e uso o melhor até aqui
