@@ -485,6 +485,8 @@ async function esperar(antes,av){
   if(erro&&!novo&&resp>280&&quieto>240)break;              // a mesma recusa de antes, com resposta nova da loja
   if(erro&&!novo&&dt>3000)break;
   if(t===null){if(dt>6000&&campo())break;continue}
+  const q=visto1?.l.find(x=>x.r);if(q&&!q.t)q.t=h;
+  if(q&&t===antes&&quieto>120&&((q.r.st>=400&&q.r.st<500&&q.r.st!==429&&h-q.t>160)||(h-q.t>800&&quieto>350)))break;
   const f=campo();if(f&&!f.value&&quieto>500&&(resp>600||dt>1700))break; // a loja limpou o campo
   if(resp>1500&&quieto>1100)break}                          // respondeu e nada mudou
  (window.DBG??=[]).push([Date.now()-(window.T0||0),'esperar',Math.round(agora()-ini),'rede',rede>ini?Math.round(rede-ini):-1,'muda',Math.round(muda-ini),antes,total(),!!campo(),campo()?.value,ERRO.exec(aviso())?.[0],aviso()===av]);const dur=agora()-ini;ritmo=ritmo*.6+dur*.4;return total()}
@@ -724,7 +726,9 @@ const escala=e=>{if(e.t0&&e.base>e.t0){e.max=e.max.map(m=>m>0?m*e.base/e.t0:m);e
 function recarrega(){if(/[?&](skus?|add|item|prod\w*|qty|quant\w*)[=\[]/i.test(location.search))location.replace(location.origin+location.pathname+location.hash);else location.reload()}
 // a tela diz que o cupom entrou, mas o total ainda é o antigo: espero ele baixar
 const baixou=e=>{const t=total();return t!==null&&t<e.base-.009};
-async function tarde(e,ms){if(baixou(e))return true;const f=campo(true);return !!(tirar()||f?.disabled||/aplicad[oa]|sucesso|parab[eé]ns/i.test(aviso()))&&!ERRO.test(aviso())&&!!await ate(()=>baixou(e),ms,70)}
+// a resposta já trouxe o carrinho com o mesmo total: não há o que esperar
+const mesmo=e=>{const tx=visto1?.l.find(x=>x.r)?.r.tx||'';return tx.length>500&&[e.base.toFixed(2),String(Math.round(e.base*100))].some(v=>tx.includes(v))};
+async function tarde(e,ms){if(baixou(e))return true;if(ms<3000&&mesmo(e))ms=500;const f=campo(true);return !!(tirar()||f?.disabled||/aplicad[oa]|sucesso|parab[eé]ns/i.test(aviso()))&&!ERRO.test(aviso())&&!!await ate(()=>baixou(e),ms,70)}
 async function testar(auto){
  if(rodando)return;if(!ler().run&&resumo()&&(caixinhas().length||boasVindas(/^(aplicar|remover)$/i)||(/terabyteshop/.test(host)&&!campo())))return caixas();
  let e=ler().run;const salva=()=>{e.em=Date.now();gravar({...ler(),run:e,feito:Date.now()})},larga=()=>gravar({...ler(),run:null});
