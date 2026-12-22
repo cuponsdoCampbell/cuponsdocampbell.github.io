@@ -777,9 +777,9 @@ async function testar(auto){
  let fim,sub;
  if(m&&v<e.base-.009){
   // abrir o campo pode recarregar a página: conto as tentativas para nunca ficar indo e voltando
-  if(e.atual!==m&&(e.fim||0)<3){{const f=ficha(m);janela('Aplicando o melhor cupom','',100,{...f,num:'-'+Math.round((e.base-v)/e.base*100)+'%',leg:'OFF',info:null})}e.fim=(e.fim||0)+1;e.i=e.cods.length;salva();if(e.atual&&total()!==null){await retirar();e.preso=null}const a=total();await achar();const av=aviso();e.pend=m;salva();if(await aplicar(m)){anota(await esperar(total()===null?null:a,av));salva()}else e.pend=null}
+  if(e.atual!==m&&(e.fim||0)<3){{const f=ficha(m);janela('Aplicando o melhor cupom','',100,{...f,num:'-'+Math.round((e.base-v)/e.base*100)+'%',leg:'OFF',info:null})}e.fim=(e.fim||0)+1;e.i=e.cods.length;salva();if(e.atual&&total()!==null){await retirar();e.preso=null}const a=total();await achar();const av=aviso();e.pend=m;salva();if(await aplicar(m)){anota(await esperar(total()===null?null:a,avTexto));salva()}else e.pend=null}
   if(total()===null){e.fim=3;salva();await voltar(e)}
-  await tarde(e,5000);const t=total();
+  await tarde(e,5000)||await ate(()=>baixou(e),3000,70);const t=total(); // este cupom já provou que serve: dou tempo ao total
   if(t!==null&&t<e.base-.009){const era=e.ja&&m.toUpperCase()===e.ja.toUpperCase();fim=era?'Seu cupom já era o melhor':'Melhor cupom aplicado';sub=`${m}. O total foi de ${real(e.base)} para ${real(t)}. ${e.corte?'Os que faltavam não descontariam mais. ':''}Confira antes de pagar.`;{const de=document.createElement('s');de.textContent=real(e.base);janela(fim,(e.corte?'Os que faltavam não descontariam mais. ':'')+'Confira antes de pagar.',undefined,{cod:m,num:'-'+Math.max(1,Math.round((e.base-t)/e.base*100))+'%',leg:'OFF',info:[['Antes',[de]],['Com o cupom',real(t)]]});$('#jv').hidden=false;$('#jv').textContent='-'+real(e.base-t)}
    if(!era){const {economias=[]}=await chrome.storage.local.get('economias');await chrome.storage.local.set({economias:[...economias.filter(x=>!(x.loja===loja&&Date.now()-x.em<36e5)),{loja,cod:m,v:Math.round((e.base-t)*100)/100,em:Date.now()}].slice(-200)})}}
   else{fim='Não ficou aplicado';sub=`O melhor foi ${m}. Cole o código no carrinho.`}}
