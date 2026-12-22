@@ -22,7 +22,7 @@ function cartoes(doc,base,max=400,semPreco=false){const fim=new Map(),dono=raiz(
   if(!c)continue;const ks=new Set();for(const x of c.querySelectorAll('a[href]'))try{const y=new URL(x.getAttribute('href'),base);if(serve(y))ks.add(chaveItem(y.href))}catch{}if(ks.size>2)continue;
   const t=textoItem(c),preco=precoItem(t);if(!preco&&!(semPreco&&EHPROD.test(u.pathname)))continue;
   const img=c.querySelector('img'),nomes=[a.getAttribute('title'),...[...c.querySelectorAll('h2,h3,h4,[class*="name" i],[class*="title" i],[class*="nome" i]')].map(x=>x.textContent),img?.getAttribute('alt'),a.textContent].map(x=>(x||'').replace(/\s+/g,' ').trim()).filter(x=>x.length>7&&x.length<190&&!/R\$|^(ver|veja|confira|compre|comprar|aproveite|saiba|clique|adicionar)\b/i.test(x));
-  if(!nomes.length)continue;const foto=[img?.getAttribute('src'),img?.getAttribute('data-src'),(img?.getAttribute('srcset')||'').split(' ')[0]].find(x=>x&&!/^data:/.test(x));
+  if(!nomes.length){const m=t.split(' | ').filter(x=>x.length>14&&x.length<190&&!/R\$|avalia|parcela|frete|juros|cupom/i.test(x)).sort((a,b)=>b.length-a.length)[0];if(!m)continue;nomes.push(m)}const foto=[img?.getAttribute('src'),img?.getAttribute('data-src'),(img?.getAttribute('srcset')||'').split(' ')[0]].find(x=>x&&!/^data:/.test(x));
   fim.set(k,{k,nome:nomes[0].slice(0,140),preco,url:u.origin+u.pathname,foto:foto?new URL(foto,base).href:'',cartao:c,texto:t});if(fim.size>=max)break}
  return [...fim.values()]}
 // lojas que mandam a lista em dados, sem o cartão pronto no HTML
