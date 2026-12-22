@@ -531,26 +531,34 @@ async function turbo(e,cod){
  if(!x)return false;e.turbo=1;e.tent=(e.tent||0)+1;const outra=()=>{if(e.tent<3)e.turbo=0;return false};if(x.r===undefined&&visto1?.cod===cod)await ate(()=>x.r,1500);
  const boa=e.res[cod]<e.base-.009; // o código serviu: os outros são comparados com uma resposta boa
  if(boa?!x.r||x.r.st>=300:x.r&&x.r.st<400&&!assina(x.r.tx,cod).fr.size)return outra(); // não foi recusa: o próximo código serve de modelo
- const gg=e.base-Math.min(e.base,...Object.values(e.res)),pula=i=>e.pr?.[i]===-1||(gg>.009&&((e.max[i]>=0&&e.max[i]<=gg+.009)||e.pr?.[i]<=1)),resto=e.cods.slice(e.i),vai=resto.filter((c,i)=>!pula(e.i+i)),nao=resto.length-vai.length,talvez=[],feitos0=Object.keys(e.res).length;let f=0;if(vai.length<(boa?1:2))return outra();
- // controle: o mesmo código tem que ser recusado do mesmo jeito. Se a loja usa senha de uso único, aqui não bate e sigo pela tela
- const ct=[];await repete(x.d,x.q,cod,x.r?[cod]:[cod,cod],1,o=>ct.push(o));const [a,b]=x.r?[x.r,ct[0]]:ct;if(!a||!b||a.st!==b.st||!b.tx||b.st===429||(b.st>=300&&b.st<400))return false;
- const A=assina(a.tx,cod),B=assina(b.tx,cod),fora=new Set();for(const [k,v] of B.ev)if([...v].some(y=>!A.ev.get(k)?.has(y)))fora.add(k);const firme=A.n===B.n;(window.DBG??=[]).push(['turbo',a.st,b.st,firme,A.n.length,B.n.length,[...A.fr.keys()].join('/').slice(0,300),'##',[...B.fr.keys()].join('/').slice(0,300),fora.size,A.n.slice([...A.n].findIndex((c,i)=>c!==B.n[i])-60).slice(0,160),B.n.slice([...A.n].findIndex((c,i)=>c!==B.n[i])-60).slice(0,160)]);
- if(!firme&&!([...A.fr.keys()].every(y=>B.fr.has(y))&&Math.abs(A.n.length-B.n.length)<A.n.length*.03+60))return false;
- const bs=new Set([e.base.toFixed(2),String(e.base),String(Math.round(e.base*100))]),comTotal=[...A.ev.values()].some(v=>[...v].some(y=>bs.has(y))); // a resposta traz o carrinho com o total
- const tela2=norma(docs().map(d=>d.body?.innerText||'').join(' '),cod),viva=[...A.fr.keys()].filter(y=>b.tx.length<4000||/ (false|0)$/.test(y)||tela2.includes(norma(y,cod))); // a recusa de verdade: está na tela, ou a resposta é curta
- if(boa?[...B.fr.keys()].some(y=>!A.fr.has(y)):(!viva.length&&b.st<400&&!comTotal)||(!x.r&&b.st!==200))return false; // a resposta não diz que recusou: não dá para confiar nela
- const pede=await repete(x.d,x.q,cod,vai,8,o=>{f++;janela('Procurando o melhor cupom','',Math.round((e.i+f)/e.cods.length*100),{cod:o.c,num:feitos0+f,leg:'de '+(feitos0+vai.length),info:[['Já conferidos',feitos0+f+' '+plural(feitos0+f)],['Aceitos pela loja',talvez.length||'Nenhum ainda']]});
-  if(o.st===429||o.st===503)return;if(!o.tx){talvez.push(o.c);return}const S=assina(o.tx,o.c),frN=[...S.fr.keys()].filter(y=>!A.fr.has(y)&&!B.fr.has(y));
-  const nega=boa?!frN.some(y=>OCUPADO.test(y))&&((o.st>=400&&o.st<500)||frN.length>0):!frN.some(y=>OCUPADO.test(y))&&!(b.st>=400&&o.st<300)&&(b.st>=400&&o.st===b.st||viva.length&&viva.some(y=>(S.fr.get(y)||0)>=A.fr.get(y))||!novos(S,A,fora)&&((S.n===A.n||S.n===B.n)||frN.length>0||(!firme&&!viva.length&&[...A.fr.keys()].every(y=>S.fr.has(y)))));
-  if(nega)e.res[o.c]=e.base;else talvez.push(o.c)});
- const vistos2=new Set([...Object.keys(e.res),...talvez]),falta=vai.filter(c=>!vistos2.has(c));if(pede){e.limite=1}
+ const gg=e.base-Math.min(e.base,...Object.values(e.res)),pula=i=>e.pr?.[i]===-1||(gg>.009&&((e.max[i]>=0&&e.max[i]<=gg+.009)||e.pr?.[i]<=1)),resto=e.cods.slice(e.i),vai=resto.filter((c,i)=>!pula(e.i+i)),talvez=[],lidos=[],feitos0=Object.keys(e.res).length;if(vai.length<(boa?1:2))return outra();
+ // pedido com senha de uso único: repetir não adianta. Um só de controle confirma, e sigo pela tela
+ const senha=/[\w.+/=-]{40,}/.test(JSON.stringify(x.q.c.v||'').replaceAll(cod,''))||x.q.headers.some(h=>/token|captcha|csrf|xsrf|signature/i.test(h[0]));if(boa&&senha)return false;
+ const ct=[],primeiro=senha||!x.r;if(primeiro)await repete(x.d,x.q,cod,x.r?[cod]:[cod,cod],1,o=>ct.push(o));
+ let A,B,firme,viva;const fora=new Set();
+ // controle: o mesmo código tem que ser recusado do mesmo jeito, e a resposta tem que dizer que recusou
+ const confere=()=>{const [a,b]=boa?[x.r,x.r]:x.r?[x.r,ct[0]]:ct;if(!a||!b||a.st!==b.st||!b.tx||b.st===429||(b.st>=300&&b.st<400))return false;
+  A=assina(a.tx,cod);B=boa?A:assina(b.tx,cod);for(const [k,v] of B.ev)if([...v].some(y=>!A.ev.get(k)?.has(y)))fora.add(k);firme=A.n===B.n;if(boa)return true;
+  if(!firme&&!([...A.fr.keys()].every(y=>B.fr.has(y))&&Math.abs(A.n.length-B.n.length)<A.n.length*.03+60))return false;
+  const bs=new Set([e.base.toFixed(2),String(e.base),String(Math.round(e.base*100))]),comTotal=[...A.ev.values()].some(v=>[...v].some(y=>bs.has(y))); // a resposta traz o carrinho com o total
+  const tela2=norma(docs().map(d=>d.body?.innerText||'').join(' '),cod);viva=[...A.fr.keys()].filter(y=>b.tx.length<4000||/ (false|0)$/.test(y)||tela2.includes(norma(y,cod))); // a recusa de verdade: está na tela, ou a resposta é curta
+  return !((!viva.length&&b.st<400&&!comTotal)||(!x.r&&b.st!==200))};
+ if((primeiro||boa)&&!confere())return false;
+ const lote=primeiro||boa?vai:[cod,...vai];
+ const pede=await repete(x.d,x.q,cod,lote,8,o=>{if(o.c===cod&&lote[0]===cod&&!ct.length&&!boa){ct.push(o);return}lidos.push(o);
+  janela('Procurando o melhor cupom','',Math.round((e.i+lidos.length)/e.cods.length*100),{cod:o.c,num:feitos0+lidos.length,leg:'de '+(feitos0+vai.length),info:[['Já conferidos',feitos0+lidos.length+' '+plural(feitos0+lidos.length)],['Faltam',vai.length-lidos.length||'Só confirmar']]})});
+ if(!primeiro&&!boa&&!confere())return false;
+ for(const o of lidos){if(o.st===429||o.st===503)continue;if(!o.tx){talvez.push(o.c);continue}const S=assina(o.tx,o.c),frN=[...S.fr.keys()].filter(y=>!A.fr.has(y)&&!B.fr.has(y)),ocupa=frN.some(y=>OCUPADO.test(y));
+  const nega=boa?!ocupa&&((o.st>=400&&o.st<500)||frN.length>0):!ocupa&&!(ct[0]?.st>=400&&o.st<300)&&((ct[0]?.st>=400&&o.st===ct[0].st)||(viva.length&&viva.some(y=>(S.fr.get(y)||0)>=A.fr.get(y)))||(!novos(S,A,fora)&&(S.n===A.n||S.n===B.n||frN.length>0||(!firme&&!viva.length&&[...A.fr.keys()].every(y=>S.fr.has(y))))));
+  if(nega)e.res[o.c]=e.base;else talvez.push(o.c)}
+ const desfaz=()=>{for(const c of vai)delete e.res[c];e.atual=null;return false};
  // quase tudo "aceito" quer dizer que não sei ler esta loja: volto a testar um por um
- if(talvez.length>Math.max(6,vai.length*.6)){for(const c of vai)delete e.res[c];e.turbo=2;return false}
- const ord=vai.filter(c=>talvez.includes(c)).concat(pede?[]:falta),M=Object.fromEntries(e.cods.map((c,i)=>[c,[e.max[i],e.pr[i]]]));
- if(talvez.length)e.atual=null;
- // em algumas lojas um código recusado tira o que estava valendo: o bom é sempre o último pedido. Se não voltar igual, aplico pela tela
- else if(boa){const fc=[];await repete(x.d,x.q,cod,[cod],1,o=>fc.push(o));const F=fc[0]?.tx!==undefined&&assina(fc[0].tx,cod);if(!F||fc[0].st>=300||[...F.fr.keys()].some(y=>!A.fr.has(y))||novos(F,A,fora))e.atual=null}
-e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res),sob=resto.filter(c=>!vai.includes(c)&&!ord.includes(c));e.cods=[...antes,...neg,...ord,...sob];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
+ if(talvez.length>Math.max(6,vai.length*.6)){e.turbo=2;return desfaz()}
+ // em algumas lojas um código recusado tira o que estava valendo: o bom é sempre o último pedido, e serve de controle
+ if(boa&&!talvez.length){const fc=[];await repete(x.d,x.q,cod,[cod],1,o=>fc.push(o));const F=fc[0]?.tx!==undefined&&assina(fc[0].tx,cod);if(!F||fc[0].st>=300||[...F.fr.keys()].some(y=>!A.fr.has(y)))return desfaz();if(novos(F,A,fora))e.atual=null}
+ if(talvez.length)e.atual=null;if(pede)e.limite=1;
+ const lida=new Set([...Object.keys(e.res),...talvez]),ord=vai.filter(c=>talvez.includes(c)).concat(pede?[]:vai.filter(c=>!lida.has(c))),M=Object.fromEntries(e.cods.map((c,i)=>[c,[e.max[i],e.pr[i]]]));
+ e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res),sob=resto.filter(c=>!vai.includes(c)&&!ord.includes(c));e.cods=[...antes,...neg,...ord,...sob];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
 
 // Interface: aba na lateral, painel de cupons e janela de teste no carrinho
 const el=document.createElement('div');el.style.cssText='all:initial;position:fixed;z-index:2147483647;top:0;left:0;width:0;height:0';
