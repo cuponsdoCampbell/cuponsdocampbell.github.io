@@ -238,4 +238,4 @@ const CUPONS=[
 ];
 const chave=s=>String(s??'').normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
 const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-async function lerDados(){const d=await chrome.storage.local.get({cupons:CUPONS,caixa:true,auto:true,busca:true,abrir:true,mudas:[],esgotados:[]});d.cupons=d.cupons.filter(c=>c.cod&&(!c.val||c.val>=hoje())&&!d.esgotados.some(x=>x.id===chave(c.loja)+':'+c.cod&&Date.now()-x.em<864e5));return d}
+async function lerDados(){const d=await chrome.storage.local.get({cupons:CUPONS,caixa:true,auto:true,busca:true,abrir:true,precos:true,mudas:[],esgotados:[]});d.cupons=d.cupons.filter(c=>c.cod&&(!c.val||c.val>=hoje())&&!d.esgotados.some(x=>x.id===chave(c.loja)+':'+c.cod&&Date.now()-x.em<864e5));return d}

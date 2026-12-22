@@ -1,16 +1,16 @@
 // Lê, nas páginas de cupom da própria loja, quais produtos participam. Usado pela aba "Itens com cupom".
 const chaveItem=u=>{try{const x=new URL(u,location.href),p=decodeURIComponent(x.pathname).toLowerCase().replace(/\/+$/,''),m=p.match(/^\/produto\/(\d+)/);return x.hostname.replace(/^www\./,'')+(m?'/produto/'+m[1]:p)}catch{return ''}};
 // texto do cartão em ordem, com "R$", "369" e "00" juntos quando vêm separados
-function textoItem(e){const P=[],w=e.ownerDocument.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const p=n.parentElement;if(p&&!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)&&!p.closest('del,s,strike')&&n.nodeValue.trim())P.push(n.nodeValue.replace(/\s+/g,' ').trim())}
- return P.join('\u0001').replace(/R\$\s*\u0001*\s*(\d[\d.]*)\s*\u0001*\s*,?\s*\u0001+\s*(\d{2})(?=\s*(\u0001|$))/g,'R$ $1,$2').replace(/(\d),\u0001(\d{2})(?!\d)/g,'$1,$2').replace(/\u0001/g,' | ')}
-const PRECO=/R\$[\s|]*(\d{1,3}(?:,\d{3})*\.\d{2}(?!\d)|\d[\d.]*,\d{2}(?!\d))/g; // 1.804,99 ou 1,804.99
-const valor=x=>+(/\.\d{2}$/.test(x)?x.replace(/,/g,''):x.replace(/\./g,'').replace(',','.'));
+function textoItem(e){const P=[],w=e.ownerDocument.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const p=n.parentElement;if(p&&!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)&&!p.closest('del,s,strike,[data-cc]')&&n.nodeValue.trim())P.push(n.nodeValue.replace(/\s+/g,' ').trim())}
+ return P.join('\u0001').replace(/R\$\s*\u0001*\s*(\d[\d.]*)\s*\u0001*\s*,?\s*\u0001+\s*(\d{2})(?=\s*(\u0001(?!\s*%)|$))/g,'R$ $1,$2').replace(/(\d),\u0001(\d{2})(?!\d)/g,'$1,$2').replace(/\u0001/g,' | ')}
+const PRECO=/R\$[\s|]*(\d{1,3}(?:,\d{3})*\.\d{2}(?!\d)|\d[\d.]*,\d{2}(?!\d)|\d{1,3}(?:\.\d{3})+(?![\d.,])|\d+(?![\d.,]))/g; // 1.804,99 ou 1,804.99
+const valor=x=>+(/\.\d{2}$/.test(x)&&!/^\d{1,3}(\.\d{3})+$/.test(x)?x.replace(/,/g,''):x.replace(/\./g,'').replace(',','.'));
 // domínio da loja: produto.loja.com.br e www.loja.com.br contam como a mesma
 const raiz=h=>h.split('.').slice(/\.br$/.test(h)?-3:-2).join('.');
 const NAOPROD=/^\/(sacola|carrinho|cart|checkout|login|minha-?conta|conta|cadastro|cupo(m|ns)|institucional|ajuda|atendimento|search|busca|pesquisa)\b/i,EHPROD=/\/(p|produto|dp|product)\/|\/p$/i;
 // menor preço à vista do cartão: ignora parcela ("10x de R$ 9,90"), preço antigo e valores de economia
 function precoItem(t){const v=[];for(const m of t.matchAll(PRECO)){const a=t.slice(Math.max(0,m.index-26),m.index).toLowerCase(),d=t.slice(m.index+m[0].length,m.index+m[0].length+12).toLowerCase();
-  if(/(\d\s*x[\s|]*(de)?|parcelas? de|economi[a-z]*( de)?|frete[^|]*|acima de|ganhe|cashback|cupom( de)?|até|desconto de|(^|[\s|])de:?)[\s|]*$/.test(a)||/^[\s|]*(off|de desconto|de cashback)/.test(d))continue;v.push(valor(m[1]))}
+  if(/(\d\s*x[\s|]*(de)?|parcelas? de|economi[a-z]*( de)?|frete[^|]*|acima de|ganhe|cashback|cupom( de)?|até|desconto de|(^|[\s|])de:?)[\s|]*$/.test(a)||/^[\s|]*(off|de desconto|de cashback|de volta|com cupom|no cart|cart[aã]o)/.test(d))continue;v.push(valor(m[1]))}
  return v.filter(x=>x>1).sort((a,b)=>a-b)[0]||0}
 // cartões de produto: o menor bloco com link, preço e um só produto dentro
 function cartoes(doc,base,max=400,semPreco=false){const fim=new Map(),dono=raiz(new URL(base).hostname),eu=chaveItem(base),serve=u=>raiz(u.hostname)===dono&&u.pathname.length>5&&!NAOPROD.test(u.pathname)&&chaveItem(u.href)!==eu;
