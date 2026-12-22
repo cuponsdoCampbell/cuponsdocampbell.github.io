@@ -1,0 +1,6 @@
+.gradle
+build
+*.apk
+*.pem
+local.properties
+__pycache__

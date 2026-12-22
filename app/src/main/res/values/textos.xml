@@ -1,0 +1,9 @@
+<resources>
+    <string name="app">Cupons do Campbell</string>
+    <string name="compartilhar">Abrir com cupons</string>
+    <color name="fundo">#080B1E</color><color name="barra">#0C1026</color><color name="tinta">#F8EEDD</color><color name="suave">#B9B6D2</color><color name="ambar">#FFB55A</color><color name="laranja">#FF5436</color><color name="escuro">#1F0500</color><color name="botao">#1B2150</color>
+    <style name="Campbell" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fundo</item><item name="android:statusBarColor">@color/fundo</item><item name="android:navigationBarColor">@color/barra</item>
+        <item name="android:colorAccent">@color/ambar</item><item name="android:colorPrimary">@color/barra</item><item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
