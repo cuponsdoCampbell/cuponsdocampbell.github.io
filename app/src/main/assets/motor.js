@@ -449,8 +449,8 @@ let rodando=false,parar=false;
 // comandos dos botões do aplicativo
 const VISTO='cupons-campbell-visto',jaVi=s=>{try{const v=JSON.parse(localStorage.getItem(VISTO))||{};return v.s===s&&Date.now()-v.em<432e5}catch{return false}},anotei=s=>{try{localStorage.setItem(VISTO,JSON.stringify({s,em:Date.now()}))}catch{}};
 const REC=/(^|[\/.#])(cart|carrinho|sacola|basket|bag|shoppingcart|minha-?sacola|meu-?carrinho)([\/?#.]|$)/i;
-const linkCarrinho=()=>[...document.querySelectorAll('a[href]')].find(a=>{try{const u=new URL(a.href);return raiz(u.hostname)===raiz(host)&&REC.test(u.hostname.split('.')[0]+'.'+u.pathname+u.hash)&&!/\/(add|adicionar)|[?&](skus?|add)/i.test(u.pathname+u.search)}catch{return false}});
-const ENDERECO={};
+const linkCarrinho=()=>{const L=[...document.querySelectorAll('a[href]')],mesma=a=>{try{return raiz(new URL(a.href).hostname)===raiz(host)}catch{return false}};return L.find(a=>{try{const u=new URL(a.href);return raiz(u.hostname)===raiz(host)&&REC.test(u.hostname.split('.')[0]+'.'+u.pathname+u.hash)&&!/\/(add|adicionar)|[?&](skus?|add)/i.test(u.pathname+u.search)}catch{return false}})||L.find(a=>mesma(a)&&/carrinho|sacola|cart\\b/i.test((a.getAttribute('aria-label')||'')+' '+a.id+' '+a.className)&&!/adicionar|add/i.test(a.getAttribute('aria-label')||''))};
+const ENDERECO={"Terabyte": "https://www.terabyteshop.com.br/Identificacao.obj?fcart=1"};
 function irCarrinho(){gravar({...ler(),feito:0});ultima='';const a=ENDERECO[loja]||linkCarrinho()?.href;if(a)location.href=a;else APP.diz({op:'aviso',t:'Toque no carrinho da loja. Os cupons são testados lá.'})}
 // número que a loja mostra em cima do ícone do carrinho
 function noBadge(){for(const e of document.querySelectorAll('a[href*=cart i],a[href*=carrinho i],a[href*=sacola i],a[href*=basket i],a[href*=bag i],button[aria-label*=carrinho i],button[aria-label*=sacola i],[data-testid*=cart i],[class*=minicart i]')){if(!aparece(e))continue;const t=((e.innerText||'')+' '+(e.getAttribute('aria-label')||'')).replace(/R\$ ?[\d.,]+/g,'').trim();if(t.length>70)continue;const m=t.match(/(?:^|\D)(\d{1,2})(?:\D|$)/);if(m&&+m[1]>0)return +m[1]}return 0}
@@ -580,7 +580,7 @@ async function testar(auto){
  if(e&&!(Date.now()-e.em<9e4)){larga();e=null;if(auto)return}
  const nova=!e;
  if(nova){
-  amplo=!auto||chave(loja)==='aliexpress';rodando=true;
+  amplo=true;rodando=true;
   const falhou=m=>{vigiar(false);if(!auto)ajuda();rodando=false;larga();$('#fd').hidden=true;if(!auto){aba(1);mostrar(true);dizer(m)}};
   let t0=total(),longe=false;if(t0===null&&!auto&&VTEX.test(host)){rodando=true;try{const o=await pedido();if(o.items?.length&&o.value>0){t0=o.value/100;longe=true}}catch{}}
   const base=()=>lista.filter(c=>!/brinde|amostra|mimo/i.test(c.desc)).filter(c=>!/\b(no|pelo) app\b|aplicativo/i.test(c.tit||'')||/\bsite\b/i.test(c.tit));  // cupom só do app não funciona aqui
@@ -756,7 +756,7 @@ if(ler().fim)contar(ler().fim);
 if(ler().run)return testar(true);
 setInterval(()=>{ // lojas que trocam de página sem recarregar
  if(!cfg.auto||rodando||!el.isConnected||!noCarrinho()||location.href===ultima||Date.now()-(ler().feito||0)<6e5)return;
- if((total()!==null||caixinhas().length)&&(campo()||abrir()||tirar()||caixinhas().length||(chave(loja)==='aliexpress'&&portas().length))){ultima=location.href;testar(true)}},700);
+ if((total()!==null||caixinhas().length)&&(campo()||abrir()||tirar()||caixinhas().length||portas().length)){ultima=location.href;testar(true)}},700);
 })();
 
 };

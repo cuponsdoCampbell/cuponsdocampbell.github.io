@@ -4,29 +4,42 @@ on:
     branches: [app]
 permissions:
   contents: write
+concurrency: { group: app, cancel-in-progress: true }
 jobs:
   montar:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: '17' }
       - name: Montar
         run: |
-          chmod +x gradlew
-          set -o pipefail
-          mkdir -p saida
-          ./gradlew --no-daemon assembleRelease assembleDebug 2>&1 | tail -60 | tee saida/montagem.txt
+          chmod +x gradlew; mkdir -p saida; set -o pipefail
+          ./gradlew --no-daemon assembleRelease assembleDebug 2>&1 | grep -v '^$' | tail -60 | tee saida/montagem.txt
           cp app/build/outputs/apk/release/*.apk saida/sem-assinatura.apk
           cp app/build/outputs/apk/debug/app-debug.apk teste.apk
-      - name: Testar em um Android
-        if: success()
-        continue-on-error: true
-        timeout-minutes: 25
-        run: bash teste/android.sh 2>&1 | tee saida/teste.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: teste, path: teste.apk }
       - name: Guardar o resultado
         if: always()
         run: |
           git config user.name "Cupons do Campbell"; git config user.email "372320948+cuponsdoCampbell@users.noreply.github.com"
-          git checkout --orphan app-pronto && git rm -rqf --cached . && git add -f saida && git commit -qm "Aplicativo montado" && git push -qf origin app-pronto
+          git checkout --orphan app-pronto && git rm -rqf --cached . && git add -f saida && git commit -qm "Aplicativo montado de $GITHUB_SHA" && git push -qf origin app-pronto
+  testar:
+    needs: montar
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: teste }
+      - name: Testar em um Android
+        continue-on-error: true
+        timeout-minutes: 22
+        run: mkdir -p saida; bash teste/android.sh 2>&1 | while IFS= read -r l; do echo "$(date +%T) $l"; done > saida/teste.txt
+      - name: Guardar o resultado
+        if: always()
+        run: |
+          git config user.name "Cupons do Campbell"; git config user.email "372320948+cuponsdoCampbell@users.noreply.github.com"
+          git checkout --orphan app-teste && git rm -rqf --cached . && git add -f saida && git commit -qm "Teste de $GITHUB_SHA" && git push -qf origin app-teste

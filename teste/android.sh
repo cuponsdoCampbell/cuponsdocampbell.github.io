@@ -2,7 +2,7 @@
 set -x
 sudo chmod 666 /dev/kvm || true
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
-IMG="system-images;android-34;google_apis;x86_64"
+IMG="system-images;android-34;google_apis;x86_64"; nproc; free -g | head -2; ls -la /dev/kvm
 yes | sdkmanager --install "$IMG" emulator platform-tools > /dev/null
 echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force
 (emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 3072 > saida/emulador.txt 2>&1 &)
