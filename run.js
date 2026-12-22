@@ -516,7 +516,7 @@ function ouve(d){if(ouvidos.has(d))return;ouvidos.add(d);d.addEventListener('cdc
 const fala=(d,o)=>d.dispatchEvent(new CustomEvent('cdc-ext',{detail:JSON.stringify(o)}));
 function olha(cod){visto1={cod,l:[]};try{sessionStorage.removeItem('cupons-pedido')}catch{}for(const d of docs()){ouve(d);fala(d,{t:'olha',cod})}}
 // resumo de uma resposta: texto sem o código e sem números, frases de recusa e valores
-const RECUSA=/v[aá]lid[oa]s? (somente|apenas|s[oó]\b|em\b|para\b|acima|a partir)|inv[aá]lid|expirad|esgotad|vencid|encerrad|incorret|indispon|recusad|n[aã]o |not[_ -]?(found|valid|eligible|applicable|allowed|exist)|invalid|expired|unavailable/i,OCUPADO=/j[aá] (existe|possui|tem|h[aá]|foi aplicad)|(apenas|somente) (um|1) cupom|um cupom por|remova o cupom/i;
+const RECUSA=/v[aá]lid[oa]s? (somente|apenas|s[oó]\b|em\b|para\b|acima|a partir)|inv[aá]lid|expirad|esgotad|vencid|encerrad|incorret|indispon|recusad|n[aã]o |not[_ -]?(found|valid|eligible|applicable|allowed|exist)|invalid|expired|unavailable|could ?n[o']t|cannot|can't|unable|failed|\berror\b|_error/i,OCUPADO=/j[aá] (existe|possui|tem|h[aá]|foi aplicad)|(apenas|somente) (um|1) cupom|um cupom por|remova o cupom/i;
 function assina(tx,cod){const t=tx.replace(/\\u00([0-9a-f]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))).replace(new RegExp(cod.replace(/[^\w]/g,'\\$&'),'gi'),'¤'),fr=new Map(),ev=new Map(),poe=x=>fr.set(x,(fr.get(x)||0)+1);
  for(const m of t.matchAll(/[^"'<>{}\[\]\\\n]{4,260}/g))if(RECUSA.test(m[0])||OCUPADO.test(m[0]))poe(m[0].trim().replace(/\d+/g,'#'));
  for(const m of t.matchAll(/"((?:is_?)?(?:ok|success|succeeded|sucesso|valid|valido|applied|aplicado|accepted))\\*"\s*:\s*(false|0)\b/gi))poe(m[1]+' '+m[2]);
