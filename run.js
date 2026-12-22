@@ -531,7 +531,7 @@ async function turbo(e,cod){
  if(boa?!x.r||x.r.st>=300:x.r&&x.r.st<400&&!assina(x.r.tx,cod).fr.size)return outra(); // não foi recusa: o próximo código serve de modelo
  // controle: o mesmo código tem que ser recusado do mesmo jeito. Se a loja usa senha de uso único, aqui não bate e sigo pela tela
  const ct=[];await repete(x.d,x.q,cod,x.r?[cod]:[cod,cod],1,o=>ct.push(o));const [a,b]=x.r?[x.r,ct[0]]:ct;if(!a||!b||a.st!==b.st||!b.tx||b.st===429||(b.st>=300&&b.st<400))return false;
- const A=assina(a.tx,cod),B=assina(b.tx,cod),fora=new Set();for(const [k,v] of B.ev)if([...v].some(y=>!A.ev.get(k)?.has(y)))fora.add(k);const firme=A.n===B.n;
+ const A=assina(a.tx,cod),B=assina(b.tx,cod),fora=new Set();for(const [k,v] of B.ev)if([...v].some(y=>!A.ev.get(k)?.has(y)))fora.add(k);const firme=A.n===B.n;(window.DBG??=[]).push(['turbo',a.st,b.st,firme,A.n.length,B.n.length,[...A.fr.keys()].join('/').slice(0,300),'##',[...B.fr.keys()].join('/').slice(0,300),fora.size,A.n.slice([...A.n].findIndex((c,i)=>c!==B.n[i])-60).slice(0,160),B.n.slice([...A.n].findIndex((c,i)=>c!==B.n[i])-60).slice(0,160)]);
  if(!firme&&!([...A.fr.keys()].every(y=>B.fr.has(y))&&Math.abs(A.n.length-B.n.length)<A.n.length*.03+60))return false;
  const bs=new Set([e.base.toFixed(2),String(e.base),String(Math.round(e.base*100))]),comTotal=[...A.ev.values()].some(v=>[...v].some(y=>bs.has(y))); // a resposta traz o carrinho com o total
  const tela2=norma(docs().map(d=>d.body?.innerText||'').join(' '),cod),viva=[...A.fr.keys()].filter(y=>b.tx.length<4000||tela2.includes(norma(y,cod))); // a recusa de verdade: está na tela, ou a resposta é curta
