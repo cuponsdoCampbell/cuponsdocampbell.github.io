@@ -1,0 +1,1 @@
+{"name": "Cupons do Campbell", "short_name": "Cupons", "lang": "pt-BR", "start_url": "./", "display": "standalone", "background_color": "#0d1440", "theme_color": "#080d2c", "icons": [{"src": "icone128.png", "sizes": "128x128", "type": "image/png"}, {"src": "icone512.png", "sizes": "512x512", "type": "image/png"}]}
