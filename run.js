@@ -290,10 +290,13 @@ function dados(doc,base,max=400){const fim=new Map(),origem=new URL(base).origin
   for(const k in o)if(typeof o[k]==='object')ver(o[k])};
  for(const s of doc.querySelectorAll('script')){let t=s.textContent.trim();if(t.length<200)continue;if(!/^[\[{]/.test(t)){const m=/(__INITIAL_STATE__|__STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NEXT_DATA__)["'\]]*\s*=\s*\{/.exec(t);if(!m)continue;t=recorte(t,m.index+m[0].length-1)}try{ver(JSON.parse(t))}catch{}}
  return [...fim.values()]}
+// quantos produtos a página diz ter, para saber se a lista lida está completa. 0 quando ela não diz
+function quantos(doc,html){let n=0;for(const m of html.matchAll(/total_?(?:count|products|results|items)\\*"\s*:\s*(\d+)/gi))n=Math.max(n,+m[1]);
+ for(const e of doc.querySelectorAll('p,span,div,h1,h2,strong,b')){const t=e.textContent||'';if(t.length>70)continue;const m=t.match(/(\d[\d.]*)\s+(?:resultados|produtos|itens)\b/i);if(m)n=Math.max(n,+m[1].replace(/\./g,''))}return n}
 function participantes(html,base){const doc=new DOMParser().parseFromString(html,'text/html'),m=new Map();for(const x of [...dados(doc,base),...cartoes(doc,base,400,true)]){delete x.cartao;delete x.texto;const a=m.get(x.k);if(!a)m.set(x.k,x);else{a.preco=a.preco||x.preco;a.foto=a.foto||x.foto}}const eu=chaveItem(base);
  // o cupom vale para um produto só: a página é a dele, e o resto são sugestões
  if(EHPROD.test(new URL(base).pathname)){const a=m.get(eu);if(a)return [a];const nome=(doc.querySelector('h1')?.textContent||'').replace(/\s+/g,' ').trim();return nome.length>7?[{k:eu,nome:nome.slice(0,140),preco:0,url:base.split(/[?#]/)[0],foto:doc.querySelector('meta[property="og:image"]')?.content||''}]:[]}
- const l=[...m.values()],p=l.filter(x=>EHPROD.test(new URL(x.url).pathname));return p.length>l.length*.6?p:l}
+ const l=[...m.values()],p=l.filter(x=>EHPROD.test(new URL(x.url).pathname)),r=p.length>l.length*.6?p:l;r.n=quantos(doc,html);return r}
 
 // Caixa de cupons nas lojas e teste automático no carrinho.
 // Só mexe no campo de cupom e no botão de aplicar. Nunca finaliza compra nem lê dados de pagamento.
@@ -319,9 +322,9 @@ const rotulo=e=>(e.innerText||(e.tagName==='INPUT'?e.value:'')||e.getAttribute('
 const CUPOM=/cupo[mn]|coupon|promo.?code|c[oó]digo (promocional|de desconto)|voucher/i,FORA=/cart[aã]o|card|cvv|cpf|cep|e-?mail|busca|search|telefone|celular|quantidade|quantity/i;
 const PRESENTE=/(cart[aã]o|vale)[- ](de )?presente|gift ?card/gi;
 const agora=()=>performance.now(),RUIDO=/collect|beacon|analytic|track|pixel|metric|telemetr|sentry|newrelic|nr-data|hotjar|clarity|google|facebook|tiktok|criteo|doubleclick|datadog|dynatrace|\/log|\/event|\.(js|css|png|jpe?g|webp|avif|gif|svg|woff2?)(\?|$)/i;
-let rede=0,muda=0,vigias=null,ritmo=900;
+const NOSSAS=new Set();let novas=0,rede=0,muda=0,vigias=null,ritmo=900;
 function vigiar(liga){if(!liga){vigias?.forEach(v=>v.disconnect());vigias=null;return}if(vigias)return;vigias=[];
- try{const p=new PerformanceObserver(l=>{for(const x of l.getEntries())if(/fetch|xmlhttprequest/.test(x.initiatorType)&&!RUIDO.test(x.name))rede=agora()});p.observe({type:'resource'});vigias.push(p)}catch{}
+ try{const p=new PerformanceObserver(l=>{for(const x of l.getEntries())if(/fetch|xmlhttprequest/.test(x.initiatorType)&&!RUIDO.test(x.name)&&!NOSSAS.has(x.name))rede=agora()});p.observe({type:'resource'});vigias.push(p)}catch{}
  const m=new MutationObserver(()=>{muda=agora()});m.observe(document.documentElement,{childList:true,subtree:true,characterData:true});vigias.push(m)}
 // espera curta: volta assim que a condição vale
 async function ate(cond,ms,passo=60){const i=agora();for(;;){const v=cond();if(v)return v;if(agora()-i>=ms)return null;await pausa(passo)}}
@@ -551,9 +554,22 @@ function doCarrinho(){const nomes=new Set(),ks=new Set();
  for(const a of document.querySelectorAll('main a[href],section a[href],div a[href]'))if(EHPROD.test(a.pathname||'')&&!a.closest('header,nav,footer'))ks.add(chaveItem(a.href));
  return {nomes:[...nomes].join(' | ').slice(0,6000),ks}}
 // 3: o produto está na lista do cupom. 2: combina ou vale para tudo. 0: parece de outra categoria. -1: a lista completa do cupom não tem o produto
-async function chance(l){const {nomes,ks}=doCarrinho(),t=await abre(),pg=new Set([12,20,24,28,30,32,36,40,45,48,50,60,72,96,100,120]);
- return c=>{const v=comLista().includes(c)?t[c.url]?.l:null;if(v?.length&&ks.size){if(v.some(p=>ks.has(p.k)))return 3;if(v.length<60&&!pg.has(v.length)&&[...ks].length<12)return -1}
+// linhas do carrinho: produto com preço e controle de quantidade ou de remover por perto
+const QTD='input[type=number],input[inputmode=numeric],select,[aria-label*="quantidade" i],[aria-label*="diminuir" i],[aria-label*="remover" i],[aria-label*="excluir" i],[class*="quantity" i],[class*="quantidade" i],[class*="qtd" i],[data-testid*="quantity" i],[name*="quant" i]';
+function linhasCarrinho(){const ks=new Set();
+ for(const a of document.querySelectorAll('a[href]')){if(a.closest('header,nav,footer')||raiz(a.hostname||'')!==raiz(host)||a.pathname.length<6||NAOPROD.test(a.pathname)||!aparece(a))continue;
+  for(let p=a.parentElement,i=0;i<8&&p&&p.tagName!=='BODY';i++,p=p.parentElement){const t=p.textContent||'';if(t.length>900)break;if(/R\$/.test(t)&&p.querySelector(QTD)){ks.add(chaveItem(a.href));break}}}
+ return ks}
+// lojas em que o endereço do produto é o mesmo no carrinho e na lista do cupom (conferido em cada uma)
+const IGUAIS=/(^|\.)(pichau|terabyteshop)\.com\.br$/;
+async function chance(){const {nomes,ks}=doCarrinho(),t=await abre(),pg=new Set([12,20,24,28,30,32,36,40,45,48,50,60,72,96,100,120]),meus=linhasCarrinho(),cl=new Set(comLista());
+ return c=>{const x=cl.has(c)?t[c.url]:null,v=x?.ks||x?.l?.map(p=>p.k);
+  if(v?.length){if(v.some(k=>meus.has(k)||ks.has(k)))return 3;const toda=x.n?v.length>=x.n:v.length<60&&!pg.has(v.length);if(toda&&meus.size)return IGUAIS.test(host)?-1:0}
   const p=PARES.filter(x=>x[0].test(c.tit||''));return !p.length||!nomes||p.some(x=>x[1].test(nomes))?2:0}}
+// chegaram listas novas no meio do teste: os códigos que faltam mudam de ordem
+let lidas=0;
+async function reordena(e){if(lidas===novas)return;lidas=novas;const ch=await chance(),r=[];for(let i=e.i;i<e.cods.length;i++){const c=lista.find(c=>c.cod===e.cods[i]);r.push([e.cods[i],e.max[i],c&&e.cods[i]!==e.ja?ch(c):e.pr[i]])}
+ r.sort((a,b)=>b[2]-a[2]);r.forEach((x,k)=>{e.cods[e.i+k]=x[0];e.max[e.i+k]=x[1];e.pr[e.i+k]=x[2]})}
 // fecha a tela do cupom e volta para onde o total aparece
 async function voltar(e){
  if(total()!==null)return true;
@@ -605,7 +621,7 @@ async function testar(auto){
   const base=()=>lista.filter(c=>!/brinde|amostra|mimo/i.test(c.desc)).filter(c=>!/\b(no|pelo) app\b|aplicativo/i.test(c.tit||'')||/\bsite\b/i.test(c.tit));  // cupom só do app não funciona aqui
   if(t0===null)return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
   // tira os que pedem um valor maior que o da compra e começa pelos que podem descontar mais
-  const ch=await chance(),n0=x=>x===Infinity?-1:x,boa=base().map(c=>[c,maximo(c,t0),ch(c)]).filter(x=>x[1]>0&&x[2]>=0).sort((a,b)=>b[2]-a[2]||n0(b[1])-n0(a[1])).slice(0,40),fora=base().length-boa.length;
+  const ch=await chance(),n0=x=>x===Infinity?-1:x,boa=base().map(c=>[c,maximo(c,t0),ch(c)]).filter(x=>x[1]>0).sort((a,b)=>b[2]-a[2]||n0(b[1])-n0(a[1])).slice(0,40),fora=base().length-boa.length;
   if(!boa.length)return falhou('Nenhum cupom desta loja vale para uma compra de '+real(t0)+'. Todos pedem um valor maior.');
   if(!auto&&!campo()&&!tirar()){mostrar(false);janela('Procurando o melhor cupom','Abrindo o campo de cupom',0)}
   e={cods:boa.map(x=>x[0].cod),max:boa.map(x=>n0(x[1])),pr:boa.map(x=>x[2]),fora,ja:'',i:0,ini:Date.now(),base:t0,res:{},pend:null,atual:null,amplo,url:location.href};
@@ -630,7 +646,8 @@ async function testar(auto){
  const melhor=()=>Object.values(e.res).reduce((a,t)=>Math.max(a,e.base-t),0);
  while(e.i<e.cods.length&&!parar&&!e.fim&&!e.volta){
   // pula o que não pode descontar mais do que o melhor já achado
-  const g=melhor();if(g>.009&&((e.max[e.i]>=0&&e.max[e.i]<=g+.009)||e.pr?.[e.i]===0)){e.corte=1;e.i++;continue}
+  await reordena(e);const g=melhor();if(g>.009&&((e.max[e.i]>=0&&e.max[e.i]<=g+.009)||e.pr?.[e.i]<=0)){e.corte=1;e.i++;continue}
+  if(e.pr?.[e.i]===-1&&Object.keys(e.res).length>3){e.fora++;e.i++;continue} // a lista deste cupom não tem o que está no carrinho
   // o total baixou depois do prazo: o desconto é do código anterior
   {const u=e.cods[e.i-1],t=total();if(u&&e.res[u]===e.base&&!e.atual&&e.preso==null&&t!==null&&t<e.base-.009){e.res[u]=t;e.atual=u}}
   const cod=e.cods[e.i];passo(cod);
@@ -664,7 +681,7 @@ async function testar(auto){
 const HORA=36e5,itens=new Map(); // produto -> {nome, preco, url, foto, cupons:[]}
 let vistos=[],tela=[],abertos={},desenhado='',buscando=false,abriu=false;
 const abre=async()=>(await chrome.storage.local.get({itens:{}})).itens;
-const guarda=async(u,l)=>{const t=await abre();t[u]={em:Date.now(),l:l.slice(0,120)};for(const k in t)if(Date.now()-t[k].em>7*24*HORA)delete t[k];try{await chrome.storage.local.set({itens:t})}catch{}};
+const guarda=async(u,l)=>{const t=await abre();t[u]={em:Date.now(),l:l.slice(0,120),n:l.n||0,ks:l.slice(0,400).map(p=>p.k)};novas++;for(const k in t)if(Date.now()-t[k].em>7*24*HORA)delete t[k];try{await chrome.storage.local.set({itens:t})}catch{}};
 // só conta como lista de participantes a página que é de um cupom só. Página geral de cupons não prova nada
 const comLista=()=>lista.filter(c=>{try{const u=new URL(c.url);return raiz(u.hostname)===raiz(host)&&u.pathname.length>1&&!/^\/(m\/)?(cupo(m|ns)[\w-]*|quero-cupom|baixe-o-app)\/?$/i.test(u.pathname)&&lista.filter(x=>x.url===c.url).length===1}catch{return false}});
 function junta(t){itens.clear();for(const c of comLista())for(const p of t[c.url]?.l||[]){const a=itens.get(p.k)||{...p,cupons:[]};if(!a.cupons.includes(c))a.cupons.push(c);a.preco=a.preco||p.preco;itens.set(p.k,a)}}
@@ -742,12 +759,15 @@ function selos(){tela=cartoes(document,location.href,300);vistos=[];
   const s=document.createElement('span');s.dataset.cc='selo';s.textContent=`Cupom ${q.cupons[0].cod}: ${q.cupons[0].desc}`;s.style.cssText='all:initial;position:absolute;top:6px;left:6px;z-index:4;max-width:calc(100% - 12px);box-sizing:border-box;background:#ff5436;color:#1f0500;font:700 12px/1.3 "DM Sans",system-ui,sans-serif;padding:4px 8px;border-radius:7px;pointer-events:none;box-shadow:0 2px 6px #0004';p.cartao.append(s)}
  precos()}
 async function procurar(){
- const l=[...new Set(comLista().map(c=>c.url))],t=await abre(),mostra=()=>{junta(t);selos();desenha();abrirSozinha()};
+ const l=[...new Set(comLista().map(c=>c.url))],t=await abre(),mostra=()=>{if(rodando)return;junta(t);selos();desenha();abrirSozinha()};
  // lista que só aparece montada na tela: aprendo quando a pessoa abre a página do cupom
  const aprende=async()=>{const u=l.find(u=>{const x=new URL(u);return x.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'')&&(!x.search||location.search.includes(x.search.slice(1)))});if(u&&!t[u]?.l.length&&tela.length>2){t[u]={em:Date.now(),l:tela.map(({cartao,texto,...p})=>p)};await guarda(u,t[u].l);mostra()}};
  const velhas=l.filter(u=>new URL(u).hostname===host&&!(t[u]&&Date.now()-t[u].em<(t[u].l.length?8:3)*HORA)).slice(0,30);
  buscando=!!velhas.length;mostra();
- for(const u of velhas){if(!el.isConnected)return;try{const r=await fetch(u,{priority:'low'});if(r.ok){const p=participantes(await r.text(),r.url||u);t[u]={em:Date.now(),l:p};await guarda(u,p);mostra()}else if(r.status===403||r.status===429)break}catch{}await pausa(700)}
+ // na loja, uma página por vez e com calma. No carrinho ou durante o teste, três ao mesmo tempo
+ const turno=async n=>{for(;velhas.length&&el.isConnected;){if(n&&!(rodando||noCarrinho())){await pausa(500);continue}
+  const u=velhas.shift();NOSSAS.add(u);try{const r=await fetch(u,{priority:'low'});NOSSAS.add(r.url);if(r.ok){const p=participantes(await r.text(),r.url||u);t[u]={em:Date.now(),l:p};await guarda(u,p);mostra()}else if(r.status===403||r.status===429)velhas.length=0}catch{}await pausa(rodando||noCarrinho()?30:700)}};
+ await Promise.all([0,1,2].map(turno));
  buscando=false;mostra();await aprende();
  let fila;new MutationObserver(()=>{clearTimeout(fila);fila=setTimeout(async()=>{if(rodando||!el.isConnected)return;selos();desenha();abrirSozinha();await aprende()},1500)}).observe(document.body,{childList:true,subtree:true})}
 // abre a aba de itens ao entrar na loja, uma vez a cada 3 horas
