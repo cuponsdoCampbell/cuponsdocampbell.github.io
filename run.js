@@ -527,23 +527,24 @@ const repete=(d,q,de,cods,k,ao)=>new Promise(f=>{const vez=Math.random().toStrin
 async function turbo(e,cod){
  let x=visto1?.cod===cod?visto1.l.filter(x=>x.q.method!=='GET')[0]||visto1.l[0]:null;if(!x)try{const g=JSON.parse(sessionStorage.getItem('cupons-pedido')||'null');if(g?.cod===cod&&Date.now()-g.em<6e4)x={q:g.q,d:document}}catch{}
  if(!x)return false;e.turbo=1;e.tent=(e.tent||0)+1;const outra=()=>{if(e.tent<3)e.turbo=0;return false};if(x.r===undefined&&visto1?.cod===cod)await ate(()=>x.r,1500);
- if(x.r&&x.r.st<400&&!assina(x.r.tx,cod).fr.size)return outra(); // não foi recusa: o próximo código serve de modelo
+ const boa=e.res[cod]<e.base-.009; // o código serviu: os outros são comparados com uma resposta boa
+ if(boa?!x.r||x.r.st>=300:x.r&&x.r.st<400&&!assina(x.r.tx,cod).fr.size)return outra(); // não foi recusa: o próximo código serve de modelo
  // controle: o mesmo código tem que ser recusado do mesmo jeito. Se a loja usa senha de uso único, aqui não bate e sigo pela tela
  const ct=[];await repete(x.d,x.q,cod,x.r?[cod]:[cod,cod],1,o=>ct.push(o));const [a,b]=x.r?[x.r,ct[0]]:ct;if(!a||!b||a.st!==b.st||!b.tx||b.st===429||(b.st>=300&&b.st<400))return false;
  const A=assina(a.tx,cod),B=assina(b.tx,cod),fora=new Set();for(const [k,v] of B.ev)if([...v].some(y=>!A.ev.get(k)?.has(y)))fora.add(k);const firme=A.n===B.n;
  if(!firme&&!([...A.fr.keys()].every(y=>B.fr.has(y))&&Math.abs(A.n.length-B.n.length)<A.n.length*.03+60))return false;
  const tela2=norma(docs().map(d=>d.body?.innerText||'').join(' '),cod),viva=[...A.fr.keys()].filter(y=>b.tx.length<4000||tela2.includes(norma(y,cod))); // a recusa de verdade: está na tela, ou a resposta é curta
- if((!viva.length&&b.st<400)||(!x.r&&b.st!==200))return false; // a resposta não diz que recusou: não dá para confiar nela
- const resto=e.cods.slice(e.i),vai=resto.filter((c,i)=>e.pr?.[e.i+i]!==-1),nao=resto.length-vai.length,talvez=[],feitos0=Object.keys(e.res).length;let f=0;if(vai.length<2)return false;
+ if(boa?[...B.fr.keys()].some(y=>!A.fr.has(y)):(!viva.length&&b.st<400)||(!x.r&&b.st!==200))return false; // a resposta não diz que recusou: não dá para confiar nela
+ const gg=e.base-Math.min(e.base,...Object.values(e.res)),pula=i=>e.pr?.[i]===-1||(gg>.009&&((e.max[i]>=0&&e.max[i]<=gg+.009)||e.pr?.[i]<=1)),resto=e.cods.slice(e.i),vai=resto.filter((c,i)=>!pula(e.i+i)),nao=resto.length-vai.length,talvez=[],feitos0=Object.keys(e.res).length;let f=0;if(vai.length<(boa?1:2))return outra();
  const pede=await repete(x.d,x.q,cod,vai,8,o=>{f++;janela('Procurando o melhor cupom','',Math.round((e.i+f)/e.cods.length*100),{cod:o.c,num:feitos0+f,leg:'de '+(feitos0+vai.length),info:[['Já conferidos',feitos0+f+' '+plural(feitos0+f)],['Aceitos pela loja',talvez.length||'Nenhum ainda']]});
   if(o.st===429||o.st===503)return;if(!o.tx){talvez.push(o.c);return}const S=assina(o.tx,o.c),frN=[...S.fr.keys()].filter(y=>!A.fr.has(y)&&!B.fr.has(y));
-  const nega=!frN.some(y=>OCUPADO.test(y))&&!(b.st>=400&&o.st<300)&&(b.st>=400&&o.st===b.st||viva.length&&viva.some(y=>(S.fr.get(y)||0)>=A.fr.get(y))||!novos(S,A,fora)&&((S.n===A.n||S.n===B.n)||frN.length>0||(!firme&&!viva.length&&[...A.fr.keys()].every(y=>S.fr.has(y)))));
+  const nega=boa?!frN.some(y=>OCUPADO.test(y))&&((o.st>=400&&o.st<500)||frN.length>0):!frN.some(y=>OCUPADO.test(y))&&!(b.st>=400&&o.st<300)&&(b.st>=400&&o.st===b.st||viva.length&&viva.some(y=>(S.fr.get(y)||0)>=A.fr.get(y))||!novos(S,A,fora)&&((S.n===A.n||S.n===B.n)||frN.length>0||(!firme&&!viva.length&&[...A.fr.keys()].every(y=>S.fr.has(y)))));
   if(nega)e.res[o.c]=e.base;else talvez.push(o.c)});
  const vistos2=new Set([...Object.keys(e.res),...talvez]),falta=vai.filter(c=>!vistos2.has(c));if(pede){e.limite=1}
  // quase tudo "aceito" quer dizer que não sei ler esta loja: volto a testar um por um
  if(talvez.length>Math.max(6,vai.length*.6)){for(const c of vai)delete e.res[c];e.turbo=2;return false}
  const ord=vai.filter(c=>talvez.includes(c)).concat(pede?[]:falta),M=Object.fromEntries(e.cods.map((c,i)=>[c,[e.max[i],e.pr[i]]]));
- e.fora+=nao;e.atual=null;e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res);e.cods=[...antes,...neg,...ord];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
+ e.fora+=gg>.009?0:nao;if(gg>.009&&nao)e.corte=1;if(talvez.length)e.atual=null;e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res),sob=resto.filter(c=>!vai.includes(c)&&!ord.includes(c));e.cods=[...antes,...neg,...ord,...sob];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
 
 // Interface: aba na lateral, painel de cupons e janela de teste no carrinho
 const el=document.createElement('div');el.style.cssText='all:initial;position:fixed;z-index:2147483647;top:0;left:0;width:0;height:0';
@@ -770,7 +771,7 @@ async function testar(auto){
   // a loja aceitou no pedido repetido, mas a tela não mudou: recarrego uma vez para as duas ficarem iguais
   if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv&&g<.009&&!ERRO.test(aviso())&&!tirar()&&!/aplicad|sucesso/i.test(aviso())){e.dnv=1;delete e.res[cod];e.pend=null;salva();recarrega();await pausa(15000);return}
   e.i++;salva();
-  if(!e.turbo&&cod!==e.ja&&e.res[cod]>=e.base-.009&&e.cods.length-e.i>1){await turbo(e,cod);salva()}
+  if(!e.turbo&&(cod!==e.ja||e.res[cod]<e.base-.009)&&e.cods.length-e.i>0){await turbo(e,cod);salva()}
   // a loja pediu para parar: respeito e uso o melhor até aqui
   if(limitou()){e.limite=1;break}}
  if(total()===null&&!e.fim){e.volta=1;salva();janela('Procurando o melhor cupom','Voltando ao pagamento',100);await voltar(e)}
