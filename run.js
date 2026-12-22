@@ -758,16 +758,19 @@ function selos(){tela=cartoes(document,location.href,300);vistos=[];
   p.cartao.dataset.ccSelo='1';if(getComputedStyle(p.cartao).position==='static')p.cartao.style.position='relative';
   const s=document.createElement('span');s.dataset.cc='selo';s.textContent=`Cupom ${q.cupons[0].cod}: ${q.cupons[0].desc}`;s.style.cssText='all:initial;position:absolute;top:6px;left:6px;z-index:4;max-width:calc(100% - 12px);box-sizing:border-box;background:#ff5436;color:#1f0500;font:700 12px/1.3 "DM Sans",system-ui,sans-serif;padding:4px 8px;border-radius:7px;pointer-events:none;box-shadow:0 2px 6px #0004';p.cartao.append(s)}
  precos()}
+const velhasDe=(l,t)=>l.filter(u=>new URL(u).hostname===host&&!(t[u]&&Date.now()-t[u].em<(t[u].l.length?8:3)*HORA)).slice(0,30);
+async function baixa(velhas,t,mostra){
+ // na loja, uma página por vez e com calma. No carrinho ou durante o teste, três ao mesmo tempo
+ const turno=async n=>{for(;velhas.length&&el.isConnected;){if(n&&!(rodando||noCarrinho())){await pausa(500);continue}
+  const u=velhas.shift();NOSSAS.add(u);try{const r=await fetch(u,{priority:'low'});NOSSAS.add(r.url);if(r.ok){const p=participantes(await r.text(),r.url||u);t[u]={em:Date.now(),l:p};await guarda(u,p);mostra()}else if(r.status===403||r.status===429)velhas.length=0}catch{}await pausa(rodando||noCarrinho()?30:700)}};
+ await Promise.all([0,1,2].map(turno))}
 async function procurar(){
  const l=[...new Set(comLista().map(c=>c.url))],t=await abre(),mostra=()=>{if(rodando)return;junta(t);selos();desenha();abrirSozinha()};
  // lista que só aparece montada na tela: aprendo quando a pessoa abre a página do cupom
  const aprende=async()=>{const u=l.find(u=>{const x=new URL(u);return x.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'')&&(!x.search||location.search.includes(x.search.slice(1)))});if(u&&!t[u]?.l.length&&tela.length>2){t[u]={em:Date.now(),l:tela.map(({cartao,texto,...p})=>p)};await guarda(u,t[u].l);mostra()}};
- const velhas=l.filter(u=>new URL(u).hostname===host&&!(t[u]&&Date.now()-t[u].em<(t[u].l.length?8:3)*HORA)).slice(0,30);
+ const velhas=velhasDe(l,t);
  buscando=!!velhas.length;mostra();
- // na loja, uma página por vez e com calma. No carrinho ou durante o teste, três ao mesmo tempo
- const turno=async n=>{for(;velhas.length&&el.isConnected;){if(n&&!(rodando||noCarrinho())){await pausa(500);continue}
-  const u=velhas.shift();NOSSAS.add(u);try{const r=await fetch(u,{priority:'low'});NOSSAS.add(r.url);if(r.ok){const p=participantes(await r.text(),r.url||u);t[u]={em:Date.now(),l:p};await guarda(u,p);mostra()}else if(r.status===403||r.status===429)velhas.length=0}catch{}await pausa(rodando||noCarrinho()?30:700)}};
- await Promise.all([0,1,2].map(turno));
+ await baixa(velhas,t,mostra);
  buscando=false;mostra();await aprende();
  let fila;new MutationObserver(()=>{clearTimeout(fila);fila=setTimeout(async()=>{if(rodando||!el.isConnected)return;selos();desenha();abrirSozinha();await aprende()},1500)}).observe(document.body,{childList:true,subtree:true})}
 // abre a aba de itens ao entrar na loja, uma vez a cada 3 horas
@@ -776,6 +779,7 @@ async function abrirSozinha(){
  const {entrou={}}=await chrome.storage.local.get('entrou');if(Date.now()-(entrou[chave(loja)]||0)<3*HORA)return;
  await chrome.storage.local.set({entrou:{...entrou,[chave(loja)]:Date.now()}});aba(2);mostrar(true)}
 if(!noCarrinho())setTimeout(()=>procurar(),600);
+else setTimeout(async()=>{const l=[...new Set(comLista().map(c=>c.url))],t=await abre();await baixa(velhasDe(l,t),t,()=>{})},250); // no carrinho as listas chegam antes do teste
 
 if(ler().fim)contar(ler().fim);
 if(ler().run)return testar(true);
