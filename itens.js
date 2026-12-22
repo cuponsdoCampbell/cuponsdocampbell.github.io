@@ -21,7 +21,7 @@ function cartoes(doc,base,max=400,semPreco=false){const fim=new Map(),dono=raiz(
   if(!c&&semPreco&&EHPROD.test(u.pathname))c=a.closest('article,li,[class*="card" i]')||a;
   if(!c)continue;const ks=new Set();for(const x of c.querySelectorAll('a[href]'))try{const y=new URL(x.getAttribute('href'),base);if(serve(y))ks.add(chaveItem(y.href))}catch{}if(ks.size>2)continue;
   const t=textoItem(c),preco=precoItem(t);if(!preco&&!(semPreco&&EHPROD.test(u.pathname)))continue;
-  const img=c.querySelector('img'),nomes=[a.getAttribute('title'),...[...c.querySelectorAll('h2,h3,h4,[class*="name" i],[class*="title" i],[class*="nome" i]')].map(x=>x.textContent),img?.getAttribute('alt'),a.textContent].map(x=>(x||'').replace(/\s+/g,' ').trim()).filter(x=>x.length>7&&x.length<190&&!/R\$/.test(x));
+  const img=c.querySelector('img'),nomes=[a.getAttribute('title'),...[...c.querySelectorAll('h2,h3,h4,[class*="name" i],[class*="title" i],[class*="nome" i]')].map(x=>x.textContent),img?.getAttribute('alt'),a.textContent].map(x=>(x||'').replace(/\s+/g,' ').trim()).filter(x=>x.length>7&&x.length<190&&!/R\$|^(ver|veja|confira|compre|comprar|aproveite|saiba|clique|adicionar)\b/i.test(x));
   if(!nomes.length)continue;const foto=[img?.getAttribute('src'),img?.getAttribute('data-src'),(img?.getAttribute('srcset')||'').split(' ')[0]].find(x=>x&&!/^data:/.test(x));
   fim.set(k,{k,nome:nomes[0].slice(0,140),preco,url:u.origin+u.pathname,foto:foto?new URL(foto,base).href:'',cartao:c,texto:t});if(fim.size>=max)break}
  return [...fim.values()]}
@@ -41,4 +41,4 @@ function dados(doc,base,max=400){const fim=new Map(),origem=new URL(base).origin
   for(const k in o)if(typeof o[k]==='object')ver(o[k])};
  for(const s of doc.querySelectorAll('script')){let t=s.textContent.trim();if(t.length<200)continue;if(!/^[\[{]/.test(t)){const m=/(__INITIAL_STATE__|__STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NEXT_DATA__)["'\]]*\s*=\s*\{/.exec(t);if(!m)continue;t=recorte(t,m.index+m[0].length-1)}try{ver(JSON.parse(t))}catch{}}
  return [...fim.values()]}
-function participantes(html,base){const doc=new DOMParser().parseFromString(html,'text/html'),m=new Map();for(const x of [...dados(doc,base),...cartoes(doc,base,400,true)]){delete x.cartao;delete x.texto;const a=m.get(x.k);if(!a)m.set(x.k,x);else{a.preco=a.preco||x.preco;a.foto=a.foto||x.foto}}return [...m.values()]}
+function participantes(html,base){const doc=new DOMParser().parseFromString(html,'text/html'),m=new Map();for(const x of [...dados(doc,base),...cartoes(doc,base,400,true)]){delete x.cartao;delete x.texto;const a=m.get(x.k);if(!a)m.set(x.k,x);else{a.preco=a.preco||x.preco;a.foto=a.foto||x.foto}}const l=[...m.values()],p=l.filter(x=>EHPROD.test(new URL(x.url).pathname));return p.length>l.length*.6?p:l}
