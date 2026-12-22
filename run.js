@@ -518,7 +518,7 @@ const RECUSA=/v[aá]lid[oa]s? (somente|apenas|s[oó]\b|em\b|para\b|acima|a parti
 function assina(tx,cod){const t=tx.replace(/\\u00([0-9a-f]{2})/gi,(m,h)=>String.fromCharCode(parseInt(h,16))).replace(new RegExp(cod.replace(/[^\w]/g,'\\$&'),'gi'),'¤'),fr=new Map(),ev=new Map(),poe=x=>fr.set(x,(fr.get(x)||0)+1);
  for(const m of t.matchAll(/[^"'<>{}\[\]\\\n]{4,260}/g))if(RECUSA.test(m[0])||OCUPADO.test(m[0]))poe(m[0].trim().replace(/\d+/g,'#'));
  for(const m of t.matchAll(/"((?:is_?)?(?:ok|success|succeeded|sucesso|valid|valido|applied|aplicado|accepted))\\*"\s*:\s*(false|0)\b/gi))poe(m[1]+' '+m[2]);
- for(const m of t.matchAll(/"([\w.-]*(?:desc|disc|total|amount|valor|price|value|preco|saving|econom|cents|final|sale)[\w.-]*)\\*"\s*:\s*\\*"?(-?\d[\d.,]*)/gi)){const a=ev.get(m[1])||new Set();a.add(m[2]);ev.set(m[1],a)}
+ for(const m of t.matchAll(/"([\w.-]*(?:desc|disc|total|amount|valor|price|value|preco|saving|econom|cents|final|sale)[\w.-]*)\\*"\s*:\s*\\*"?(-?\d[\d.,]*)/gi)){const a=ev.get(m[1])||new Set();a.add(m[2].replace(/[.,]+$/,''));ev.set(m[1],a)}
  return {n:t.replace(/[0-9a-f-]{12,}/gi,'@').replace(/\d+/g,'#'),fr,ev}}
 const norma=(t,cod)=>t.toLowerCase().replaceAll(cod.toLowerCase(),'¤').replace(/\d+/g,'#').replace(/\s+/g,' ').trim();
 const novos=(a,b,fora)=>[...a.ev].some(([k,v])=>!fora.has(k)&&[...v].some(x=>!b.ev.get(k)?.has(x)));
