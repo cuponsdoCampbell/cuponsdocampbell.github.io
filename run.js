@@ -627,7 +627,7 @@ const din=x=>+x.replace(/\.(?=\d{3})/g,'').replace(',','.').replace(/[.,]$/,'');
 function maximo(c,base){const t=c.tit||'',min=t.match(/acima de R\$ ?(\d[\d.,]*)/i),lim=t.match(/at[ée] R\$ ?(\d[\d.,]*)/i),p=(c.desc||'').match(/(\d+) ?%/),v=(c.desc||'').match(/R\$ ?(\d[\d.,]*)/);
  if(min&&din(min[1])>base*1.2)return 0;  // folga: o total pode já ter desconto do Pix
  if(!v&&!p&&/^frete/i.test(c.desc||''))return .01; // frete grátis não baixa o total: só vale se nenhum outro servir
- if(v)return din(v[1]);if(p)return Math.min(base*1.2*p[1]/100,lim?din(lim[1]):Infinity);return Infinity}
+ if(v)return din(v[1]);if(p)return Math.min(base*p[1]/100+.02,lim?din(lim[1]):Infinity);return Infinity}
 // produtos do carrinho: nomes perto das fotos e endereços, para começar pelos cupons que combinam
 const PARES=[[/perfum/i,/perfum|col[oô]nia|parfum|body splash|desodorante/i],[/brinquedo|lego/i,/brinquedo|lego|bonec|pel[uú]cia|hot wheels|quebra-cabe|carrinho de/i],[/automotiv|ferrament|pneu/i,/pneu|automotiv|ve[ií]cul|carro\b|moto\b|ferrament|furadeira|parafusadeira|chave |compressor|[oó]leo/i],[/\bmoda\b|roupa|blusa|camis|cal[cç]ad|sand[aá]lia|bolsa/i,/camis|cal[cç]a|t[eê]nis|sapat|sand[aá]l|chinelo|vestido|bolsa|mochila|jaqueta|short|bermuda|blusa|meia|rel[oó]gio|cueca|bon[eé]/i],[/supermercado|aliment/i,/arroz|caf[eé]|leite|chocolate|biscoito|a[cç][uú]car|azeite|cerveja|vinho|whey|sab[aã]o|detergente|fralda|papel/i],[/m[oó]ve(l|is)|sof[aá]|cadeira|guarda-roupa|decora|\bcasa\b|constru|cozinha|jardim/i,/sof[aá]|mesa|cadeira|cama|guarda-roupa|arm[aá]rio|estante|colch[aã]o|tapete|cortina|panela|l[aâ]mpada|lumin[aá]ria|torneira|piso|tinta|vaso|banco|poltrona|rack|painel/i],[/livro/i,/livro|mang[aá]|hq\b|edi[cç][aã]o/i],[/celular|smartphone|\btvs?\b|\bpcs?\b|tecnolog|notebook/i,/celular|smartphone|iphone|galaxy|moto g|redmi|\btv\b|televis|notebook|monitor|ssd|placa|fone|headset|mouse|teclado|c[aâ]mera|caixa de som|android|tablet|console|computador/i],[/cabelo|maquiagem|\bmake\b/i,/shampoo|condicionador|cabelo|capilar|batom|base |r[ií]mel|m[aá]scara|p[oó] compacto|maquiagem|sombra/i],[/c[aã]o\b|cachorro|gato|pet\b|antipulga|areia/i,/c[aã](o|es)|cachorro|gato|pet|ra[cç][aã]o|petisco|areia|antipulga|coleira/i],[/esporte|fitness|suplement/i,/bola|bicicleta|halter|whey|creatina|esteira|raquete|t[eê]nis|fitness|academia|suplement/i],[/\bjogos?\b|games?\b/i,/jogo|game|ps5|ps4|xbox|switch|playstation/i]];
 function doCarrinho(){const nomes=new Set(),ks=new Set();
@@ -677,7 +677,7 @@ async function pedido(cod,id){const r=await fetch(cod===undefined?FORM:FORM+'/'+
 async function direto(e){ // devolve true quando deu conta do teste inteiro
  let o;try{o=await pedido()}catch{return false}if(!o.items?.length||!(o.value>0))return false;
  const id=o.orderFormId,v=x=>x.value/100,ja=o.marketingData?.coupon||'';if(ja){try{o=await pedido('',id)}catch{return false}if(!e.cods.some(c=>c.toUpperCase()===ja.toUpperCase())){e.cods.unshift(ja);e.max.unshift(-1);e.pr.unshift(3)}}
- e.base=v(o);e.ja=ja;let certo='';const melhor=()=>Object.values(e.res).reduce((a,t)=>Math.max(a,e.base-t),0);
+ e.base=v(o);escala(e);e.ja=ja;let certo='';const melhor=()=>Object.values(e.res).reduce((a,t)=>Math.max(a,e.base-t),0);
  for(;e.i<e.cods.length&&!parar;e.i++){const g=melhor();if(g>.009&&((e.max[e.i]>=0&&e.max[e.i]<=g+.009)||e.pr[e.i]===0)){e.corte=1;continue}
   const cod=e.cods[e.i];e.mostra(cod);try{const x=await pedido(cod,id);const t=v(x),ok=(x.marketingData?.coupon||'').toUpperCase()===cod.toUpperCase();e.res[cod]=ok&&x.items?.length?t:e.base;certo=ok?cod:''}catch(m){if(m==='limite'){e.limite=1;break}e.res[cod]=e.base;await pausa(300)}await pausa(60)}
  const [m,t]=Object.entries(e.res).sort((a,b)=>a[1]-b[1])[0]||[],bom=m&&t<e.base-.009;try{if((bom?m:ja)!==certo)await pedido(bom?m:ja,id)}catch{}
@@ -714,6 +714,8 @@ async function caixas(){
   const {economias=[]}=await chrome.storage.local.get('economias');await chrome.storage.local.set({economias:[...economias.filter(x=>!(x.loja===loja&&Date.now()-x.em<36e5)),{loja,cod:qual,v:Math.round(final*100)/100,em:Date.now()}].slice(-200)})}
  else janela('Nenhum cupom serviu desta vez',n?`Testei ${n} ${plural(n)} deste carrinho e a loja recusou.`:'Nesta loja o cupom vem ligado ao produto, e os deste carrinho não têm nenhum agora. Veja a aba Itens com cupom.');
  dizer($('#jt').textContent+'. '+$('#js').textContent)}
+// o total mudou ao tirar o cupom que já estava lá: os limites em % acompanham
+const escala=e=>{if(e.t0&&e.base>e.t0){e.max=e.max.map(m=>m>0?m*e.base/e.t0:m);e.t0=e.base}};
 // recarrega sem repetir um endereço que põe produto no carrinho
 function recarrega(){if(/[?&](skus?|add|item|prod\w*|qty|quant\w*)[=\[]/i.test(location.search))location.replace(location.origin+location.pathname+location.hash);else location.reload()}
 // a tela diz que o cupom entrou, mas o total ainda é o antigo: espero ele baixar
@@ -735,7 +737,7 @@ async function testar(auto){
   if(!base().length&&lista.length)return falhou('Os cupons desta loja valem só no aplicativo dela. Copie o código e use por lá.');
   if(!boa.length)return falhou('Nenhum cupom desta loja vale para uma compra de '+real(t0)+'. Todos pedem um valor maior.');
   if(!auto&&!campo()&&!tirar()){mostrar(false);janela('Procurando o melhor cupom','Abrindo o campo de cupom',0)}
-  e={cods:boa.map(x=>x[0].cod),max:boa.map(x=>n0(x[1])),pr:boa.map(x=>x[2]),fora,ja:'',i:0,ini:Date.now(),base:t0,res:{},pend:null,atual:null,amplo,url:location.href};
+  e={cods:boa.map(x=>x[0].cod),max:boa.map(x=>n0(x[1])),pr:boa.map(x=>x[2]),fora,ja:'',i:0,ini:Date.now(),t0,base:t0,res:{},pend:null,atual:null,amplo,url:location.href};
   // lojas com resposta direta: testa sem mexer nos campos da página
   if(VTEX.test(host)){vigiar(false);mostrar(false);janela('Procurando o melhor cupom','Preparando o carrinho',0);const c={...e,cods:[...e.cods],max:[...e.max],pr:[...e.pr],res:{}};c.mostra=x=>janela('Procurando o melhor cupom','',Math.round(c.i/c.cods.length*100),fichaDe(c,x));parar=false;if(await direto(c))return;if(longe)return falhou('A loja não respondeu agora. Abra o carrinho e toque em Testar cupons.')}
   salva(); // abrir o campo pode trocar de página
@@ -752,7 +754,7 @@ async function testar(auto){
  const anota=t=>{if(e.preso!=null&&(t===null||t>=e.preso-.009)){e.res[e.pend]=e.base}else{e.res[e.pend]=t??e.base;e.atual=t!==null&&t<e.base-.009?e.pend:null}e.pend=null};
  if(!nova){if(e.pend&&!e.fim)passo(e.pend);else janela(e.fim?'Aplicando o melhor cupom':'Procurando o melhor cupom',e.fim?'':'Abrindo o campo de cupom',Math.round(e.i/e.cods.length*100)); // a loja recarregou ou trocou de página
   if(!await pronto(noCarrinho()?9000:3000)){larga();rodando=false;$('#fd').hidden=true;return}}
- if(e.base===null){janela('Procurando o melhor cupom','Preparando o carrinho',0);salva();if(e.ja)await retirar();e.base=total();salva()}
+ if(e.base===null){janela('Procurando o melhor cupom','Preparando o carrinho',0);salva();if(e.ja)await retirar();e.base=total();escala(e);salva()}
  if(e.pend){if(!nova)await ate(()=>{const t=total();return t!==null?t<e.base-.009:ERRO.test(aviso())},1500,80);if(!nova)await pausa(90);const pc=e.pend;anota(total());e.i++;salva();if(!nova&&!e.turbo&&e.res[pc]>=e.base-.009&&e.cods.length-e.i>2){await turbo(e,pc);salva()}}
  const melhor=()=>Object.values(e.res).reduce((a,t)=>Math.max(a,e.base-t),0);
  while(e.i<e.cods.length&&!parar&&!e.fim&&!e.volta){
