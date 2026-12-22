@@ -310,7 +310,7 @@ function demo(el){const cs=live().filter(c=>c.cod&&c.cod.length<=12&&sk(c.loja)=
 const PONTE=window.CampbellPonte,fala=o=>PONTE.postMessage(JSON.stringify(o)),DROID=/Android/i.test(navigator.userAgent),IOS=/iPhone|iPad/i.test(navigator.userAgent);
 function celular(){const raiz=document.documentElement;$('cel').hidden=!(DROID||IOS)||!!PONTE;$('pc').hidden=!$('cel').hidden;$('cdr').hidden=IOS;$('cio').hidden=!IOS;if(IOS){raiz.classList.add('ios');$('ch').textContent='Cupons no iPhone';$('cp').hidden=true}
  if(DROID&&!PONTE){raiz.classList.add('droid');$('navX').textContent='Aplicativo';$('bh').textContent='Leve os cupons no celular';$('bp').textContent='Abra a loja pelo aplicativo e vá ao carrinho. Os cupons são testados sozinhos e o melhor fica aplicado.';$('ba').textContent='Conhecer o aplicativo'}
- if(!PONTE)return;raiz.classList.add('app');$('hp').textContent='Toque em uma loja. No carrinho, os cupons são testados sozinhos e o melhor fica aplicado.';$('eh').textContent='Abra uma loja';$('pn').before($('eh').parentElement,$('pop'));
+ if(!PONTE)return;raiz.classList.add('app');document.querySelector('#v-economia .note').textContent='Favoritos e economia ficam guardados só neste celular.';$('hp').textContent='Toque em uma loja. No carrinho, os cupons são testados sozinhos e o melhor fica aplicado.';$('eh').textContent='Abra uma loja';$('pn').before($('eh').parentElement,$('pop'));
  // economia dos testes feitos no aplicativo entra na soma
  const junta=()=>fala({op:'le',id:1,ks:['economias']});
  PONTE.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch{return}if(o.acao==='nova')$('nova').hidden=false;else if(o.acao==='voltou')junta();

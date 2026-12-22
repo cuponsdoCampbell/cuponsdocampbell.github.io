@@ -1,48 +1,48 @@
-mercadolivre.com.br
-amazon.com.br
-kabum.com.br
-aliexpress.com
-shopee.com.br
-magazineluiza.com.br
-br.shein.com
-casasbahia.com.br
-americanas.com.br
-netshoes.com.br
-centauro.com.br
-nike.com.br
-adidas.com.br
-lojasrenner.com.br
-pichau.com.br
-terabyteshop.com.br
-samsung.com
-boticario.com.br
-natura.com.br
-drogasil.com.br
-ifood.com.br
-booking.com
-petz.com.br
-cea.com.br
-olx.com.br
-paguemenos.com.br
-drogaraia.com.br
-carrefour.com.br
-fastshop.com.br
-pontofrio.com.br
-extra.com.br
-dafiti.com.br
-riachuelo.com.br
-decathlon.com.br
-sephora.com.br
-marisa.com.br
-zattini.com.br
-olympikus.com.br
-br.puma.com
-belezanaweb.com.br
-epocacosmeticos.com.br
-cobasi.com.br
-leroymerlin.com.br
-madeiramadeira.com.br
-cacaushow.com.br
-havaianas.com.br
-eudora.com.br
-quemdisseberenice.com.br
+mercadolivre.com.br|Mercado Livre
+amazon.com.br|Amazon
+kabum.com.br|KaBuM!
+aliexpress.com|AliExpress
+shopee.com.br|Shopee
+magazineluiza.com.br|Magalu
+br.shein.com|Shein
+casasbahia.com.br|Casas Bahia
+americanas.com.br|Americanas
+netshoes.com.br|Netshoes
+centauro.com.br|Centauro
+nike.com.br|Nike
+adidas.com.br|Adidas
+lojasrenner.com.br|Renner
+pichau.com.br|Pichau
+terabyteshop.com.br|Terabyte
+samsung.com|Samsung
+boticario.com.br|O Boticário
+natura.com.br|Natura
+drogasil.com.br|Drogasil
+ifood.com.br|iFood
+booking.com|Booking.com
+petz.com.br|Petz
+cea.com.br|C&A
+olx.com.br|OLX
+paguemenos.com.br|Pague Menos
+drogaraia.com.br|Droga Raia
+carrefour.com.br|Carrefour
+fastshop.com.br|Fast Shop
+pontofrio.com.br|Ponto
+extra.com.br|Extra
+dafiti.com.br|Dafiti
+riachuelo.com.br|Riachuelo
+decathlon.com.br|Decathlon
+sephora.com.br|Sephora
+marisa.com.br|Marisa
+zattini.com.br|Zattini
+olympikus.com.br|Olympikus
+br.puma.com|Puma
+belezanaweb.com.br|Beleza na Web
+epocacosmeticos.com.br|Época Cosméticos
+cobasi.com.br|Cobasi
+leroymerlin.com.br|Leroy Merlin
+madeiramadeira.com.br|MadeiraMadeira
+cacaushow.com.br|Cacau Show
+havaianas.com.br|Havaianas
+eudora.com.br|Eudora
+quemdisseberenice.com.br|Quem Disse, Berenice?

@@ -40,8 +40,10 @@ for i in range(4):
 time.sleep(2);js('cuponsdocampbell',"location.hash='economia'");time.sleep(2);foto('7-economia')
 print('economia',js('cuponsdocampbell',"document.getElementById('tot').textContent+' '+document.getElementById('totn').textContent"))
 # produto compartilhado de outro aplicativo, em uma loja de verdade
-adb('shell','am','start','-n',P+'/io.github.cuponsdocampbell.Principal','-a','android.intent.action.SEND','-t','text/plain','--es','android.intent.extra.TEXT','Olha:https://www.quemdisseberenice.com.br/');time.sleep(16);foto('8-loja-real')
-print('loja real',js('quemdisse',"JSON.stringify({t:document.title,motor:!!window.__cdm,ponte:!!window.CampbellPonte,h:!!document.querySelector('header')})"))
+adb('shell','am','start','-n',P+'/io.github.cuponsdocampbell.Principal','-a','android.intent.action.SEND','-t','text/plain','--es','android.intent.extra.TEXT','Olha:https://www.quemdisseberenice.com.br/');time.sleep(32);foto('8-loja-real')
+print('loja real',js('quemdisse',"JSON.stringify({t:document.title,motor:!!window.__cdm,ponte:!!window.CampbellPonte,h:!!document.querySelector('header'),u:location.href})"))
+# botão principal fora do carrinho leva ao carrinho
+adb('shell','input','tap',str(int(W*.7)),str(int(H-58*dens)));time.sleep(12);foto('8b-sacola');print('sacola',js('quemdisse','location.href'))
 # sem internet
 adb('shell','am','force-stop',P);adb('shell','svc','wifi','disable');adb('shell','svc','data','disable');time.sleep(3)
 adb('shell','am','start','-W','-n',P+'/io.github.cuponsdocampbell.Principal');time.sleep(8);foto('9-sem-internet')

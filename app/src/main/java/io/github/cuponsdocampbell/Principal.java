@@ -74,6 +74,7 @@ public class Principal extends Activity {
     private String uaCelular, novaVersao = "";
     private boolean computador, painelAberto, noCarrinho, testando;
     private Set<String> lojas;
+    private final java.util.Map<String, String> nomes = new java.util.HashMap<>();
     private Typeface cartaz, texto;
 
     @Override
@@ -84,7 +85,7 @@ public class Principal extends Activity {
         cartaz = getResources().getFont(R.font.anton);
         texto = getResources().getFont(R.font.dmsans);
         lojas = new HashSet<>();
-        for (String d : Dados.asset(this, "lojas.txt").split("\\s+")) { lojas.add("https://" + d); lojas.add("https://*." + d); }
+        for (String l : Dados.asset(this, "lojas.txt").split("\n")) { String[] d = l.split("\\|"); if (d.length == 2) { nomes.put(d[0], d[1]); lojas.add("https://" + d[0]); lojas.add("https://*." + d[0]); } }
         if (BuildConfig.DEBUG) WebView.setWebContentsDebuggingEnabled(true);
         FrameLayout raiz = new FrameLayout(this);
         raiz.setBackgroundColor(getColor(R.color.fundo));
@@ -187,14 +188,14 @@ public class Principal extends Activity {
         topo.setGravity(Gravity.CENTER_VERTICAL);
         topo.setPadding(px(4), px(2), px(4), px(2));
         topo.addView(icone(R.drawable.i_fechar, "Voltar aos cupons", v -> fecha()));
-        LinearLayout nomes = new LinearLayout(this);
-        nomes.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout textos = new LinearLayout(this);
+        textos.setOrientation(LinearLayout.VERTICAL);
         titulo = letra("", 19, R.color.tinta, cartaz);
         endereco = letra("", 13, R.color.suave, texto);
-        nomes.addView(titulo);
+        textos.addView(titulo);
         LinearLayout.LayoutParams e = new LinearLayout.LayoutParams(-2, -2); e.topMargin = px(3);
-        nomes.addView(endereco, e);
-        topo.addView(nomes, new LinearLayout.LayoutParams(0, -2, 1));
+        textos.addView(endereco, e);
+        topo.addView(textos, new LinearLayout.LayoutParams(0, -2, 1));
         topo.addView(icone(R.drawable.i_mais, "Mais opções", this::menu));
         telaLoja.addView(topo, new LinearLayout.LayoutParams(-1, px(56)));
         anda = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
@@ -255,10 +256,10 @@ public class Principal extends Activity {
         if (h == null) return;
         h = h.replaceFirst("^(www|m)\\.", "");
         endereco.setText(h);
-        boolean atendida = false;
-        for (String d : lojas) if (h.equals(d.substring(8)) || h.endsWith("." + d.substring(8))) { atendida = true; break; }
-        barra.setVisibility(atendida ? View.VISIBLE : View.GONE);
-        if (titulo.getText().length() == 0 || !atendida) titulo.setText(atendida ? h.split("\\.")[0] : h);
+        String nome = null;
+        for (String d : nomes.keySet()) if (h.equals(d) || h.endsWith("." + d)) { nome = nomes.get(d); break; }
+        barra.setVisibility(nome != null ? View.VISIBLE : View.GONE);
+        titulo.setText(nome != null ? nome : h);
     }
 
     private void botoes(String nome, int n, boolean carrinho) {

@@ -457,7 +457,7 @@ const linkCarrinho=()=>{const L=[...document.querySelectorAll('a[href]')],mesma=
 const ENDERECO={"Terabyte": "https://www.terabyteshop.com.br/Entrega.obj"};
 function irCarrinho(){gravar({...ler(),feito:0});ultima='';const a=ENDERECO[loja]||linkCarrinho()?.href;if(a)location.href=a;else APP.diz({op:'aviso',t:'Toque no carrinho da loja. Os cupons são testados lá.'})}
 // número que a loja mostra em cima do ícone do carrinho
-function noBadge(){for(const e of document.querySelectorAll('a[href*=cart i],a[href*=carrinho i],a[href*=sacola i],a[href*=basket i],a[href*=bag i],button[aria-label*=carrinho i],button[aria-label*=sacola i],[data-testid*=cart i],[class*=minicart i]')){if(!aparece(e))continue;const t=((e.innerText||'')+' '+(e.getAttribute('aria-label')||'')).replace(/R\$ ?[\d.,]+/g,'').trim();if(t.length>70)continue;const m=t.match(/(?:^|\D)(\d{1,2})(?:\D|$)/);if(m&&+m[1]>0)return +m[1]}return 0}
+function noBadge(){for(const e of [linkCarrinho(),...document.querySelectorAll('button[aria-label*=carrinho i],button[aria-label*=sacola i],button[id*=cart i],[class*=minicart i]')]){if(!e||!aparece(e))continue;const t=((e.innerText||'')+' '+(e.getAttribute('aria-label')||'')).replace(/R\$ ?[\d.,]+/g,'').replace(/\s+/g,' ').trim();if(t.length>45||/adicionar|de \d|\d+ ?[x%]/i.test(t))continue;const m=t.match(/(?:^|\D)(\d{1,2})(?:\D|$)/);if(m)return +m[1]}return 0}
 APP.ao('testar',()=>{if(rodando)return;$('#fd').hidden=true;if(noCarrinho()||VTEX.test(host)&&!daVez||total()!==null&&campo())testar();else irCarrinho()});
 APP.ao('painel',()=>{if(rodando)return;$('#fd').hidden=true;if($('#cx').hidden){aba(1);mostrar(true)}else mostrar(false)});
 APP.ao('fecha',()=>mostrar(false));
