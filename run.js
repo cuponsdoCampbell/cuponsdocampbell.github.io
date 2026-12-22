@@ -282,21 +282,22 @@ function precoDado(o,f=0){if(!o||typeof o!=='object'||f>4)return 0;
  for(const k of ['price','prices','offers','offer','priceRange','commertialOffer','sellers','items','sellingPrice','salesPrice','installments'])if(o[k]&&typeof o[k]==='object'){const v=precoDado(Array.isArray(o[k])?o[k][0]:o[k],f+1);if(v>1)return v}return 0}
 // recorta o objeto que começa em i, respeitando textos entre aspas
 function recorte(t,i){let n=0,a=false;for(let j=i;j<t.length;j++){const c=t[j];if(a){if(c==='\\')j++;else if(c==='"')a=false}else if(c==='"')a=true;else if(c==='{')n++;else if(c==='}'&&!--n)return t.slice(i,j+1)}return ''}
-function dados(doc,base,max=400){const fim=new Map(),origem=new URL(base).origin,dono=raiz(new URL(base).hostname);let passos=0;
+function dados(doc,base,max=400){const fim=new Map(),sem=fim.sem=new Set(),origem=new URL(base).origin,dono=raiz(new URL(base).hostname);let passos=0;
  const ver=o=>{if(!o||typeof o!=='object'||fim.size>=max||++passos>9e4)return;
   if(!Array.isArray(o)){const nome=o.name||o.productName||o.title||o.nome||o.displayName;
    if(typeof nome==='string'&&nome.length>7){const l=o.code&&o.friendlyName?`/produto/${o.code}/${o.friendlyName}`:o.linkText?`/${o.linkText}/p`:[o.productSlug,o.url,o.link,o.productUrl,o.href,o.permalink,o.path,o.offers?.url,o.slug&&/\//.test(o.slug)?o.slug:''].find(x=>typeof x==='string'&&/^(https?:\/\/|\/)/.test(x)),p=l&&precoDado(o);
+    if(l&&!p&&typeof l==='string'&&fim.sem)try{const u=new URL(l,origem);if(raiz(u.hostname)===dono&&u.pathname.length>5&&!NAOPROD.test(u.pathname))fim.sem.add(chaveItem(u.href))}catch{}
     if(l&&p){let u;try{u=new URL(l,origem)}catch{}if(u&&raiz(u.hostname)===dono&&u.pathname.length>5&&!NAOPROD.test(u.pathname)){const k=chaveItem(u.href),ja=fim.get(k);if(ja)ja.preco=Math.min(ja.preco,p);else fim.set(k,{k,nome:nome.replace(/<[^>]+>/g,'').slice(0,140),preco:p,url:u.origin+u.pathname,foto:[o.thumbnail,o.image,o.photo,o.imageUrl,o.images,o.photos].flatMap(x=>Array.isArray(x)?x.slice(0,1):[x]).map(x=>x&&typeof x==='object'?x.medium||x.url||x.imageUrl||x.src||'':x).find(x=>typeof x==='string'&&/^https:/.test(x))||''})}return}}}
   for(const k in o)if(typeof o[k]==='object')ver(o[k])};
  for(const s of doc.querySelectorAll('script')){let t=s.textContent.trim();if(t.length<200)continue;if(!/^[\[{]/.test(t)){const m=/(__INITIAL_STATE__|__STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NEXT_DATA__)["'\]]*\s*=\s*\{/.exec(t);if(!m)continue;t=recorte(t,m.index+m[0].length-1)}try{ver(JSON.parse(t))}catch{}}
- return [...fim.values()]}
+ const r=[...fim.values()];r.sem=[...sem];return r}
 // quantos produtos a página diz ter, para saber se a lista lida está completa. 0 quando ela não diz
 function quantos(doc,html){let n=0;for(const m of html.matchAll(/total_?(?:count|products|results|items)\\*"\s*:\s*(\d+)/gi))n=Math.max(n,+m[1]);
  for(const e of doc.querySelectorAll('p,span,div,h1,h2,strong,b')){const t=e.textContent||'';if(t.length>70)continue;const m=t.match(/(\d[\d.]*)\s+(?:resultados|produtos|itens)\b/i);if(m)n=Math.max(n,+m[1].replace(/\./g,''))}return n}
-function participantes(html,base){const doc=new DOMParser().parseFromString(html,'text/html'),m=new Map();for(const x of [...dados(doc,base),...cartoes(doc,base,400,true)]){delete x.cartao;delete x.texto;const a=m.get(x.k);if(!a)m.set(x.k,x);else{a.preco=a.preco||x.preco;a.foto=a.foto||x.foto}}const eu=chaveItem(base);
+function participantes(html,base){const doc=new DOMParser().parseFromString(html,'text/html'),m=new Map(),dd=dados(doc,base);for(const x of [...dd,...cartoes(doc,base,400,true)]){delete x.cartao;delete x.texto;const a=m.get(x.k);if(!a)m.set(x.k,x);else{a.preco=a.preco||x.preco;a.foto=a.foto||x.foto}}const eu=chaveItem(base);
  // o cupom vale para um produto só: a página é a dele, e o resto são sugestões
  if(EHPROD.test(new URL(base).pathname)){const a=m.get(eu);if(a)return [a];const nome=(doc.querySelector('h1')?.textContent||'').replace(/\s+/g,' ').trim();return nome.length>7?[{k:eu,nome:nome.slice(0,140),preco:0,url:base.split(/[?#]/)[0],foto:doc.querySelector('meta[property="og:image"]')?.content||''}]:[]}
- const l=[...m.values()],p=l.filter(x=>EHPROD.test(new URL(x.url).pathname)),r=p.length>l.length*.6?p:l;r.n=quantos(doc,html);return r}
+ const l=[...m.values()],p=l.filter(x=>EHPROD.test(new URL(x.url).pathname)),r=p.length>l.length*.6?p:l;r.n=quantos(doc,html);r.sem=dd.sem;return r}
 
 // Caixa de cupons nas lojas e teste automático no carrinho.
 // Só mexe no campo de cupom e no botão de aplicar. Nunca finaliza compra nem lê dados de pagamento.
@@ -564,7 +565,7 @@ function linhasCarrinho(){const ks=new Set();
 const IGUAIS=/(^|\.)(pichau|terabyteshop)\.com\.br$/;
 async function chance(){const {nomes,ks}=doCarrinho(),t=await abre(),pg=new Set([12,20,24,28,30,32,36,40,45,48,50,60,72,96,100,120]),meus=linhasCarrinho(),cl=new Set(comLista());
  return c=>{const x=cl.has(c)?t[c.url]:null,v=x?.ks||x?.l?.map(p=>p.k);
-  if(v?.length){if(v.some(k=>meus.has(k)||ks.has(k)))return 3;const toda=x.n?v.length>=x.n:v.length<60&&!pg.has(v.length);if(toda&&meus.size)return IGUAIS.test(host)?-1:0}
+  if(v?.length){if(v.some(k=>meus.has(k)||ks.has(k)))return 3;const toda=x.n?v.length>=x.n:v.length<60&&!pg.has(v.length);if(meus.size)return toda?IGUAIS.test(host)?-1:0:1}
   const p=PARES.filter(x=>x[0].test(c.tit||''));return !p.length||!nomes||p.some(x=>x[1].test(nomes))?2:0}}
 // chegaram listas novas no meio do teste: os códigos que faltam mudam de ordem
 let lidas=0;
@@ -682,7 +683,7 @@ const HORA=36e5,itens=new Map(); // produto -> {nome, preco, url, foto, cupons:[
 let vistos=[],tela=[],abertos={},desenhado='',buscando=false,abriu=false;
 const abre=async()=>(await chrome.storage.local.get({itens:{}})).itens;
 let vez=Promise.resolve();const guarda=(u,l)=>vez=vez.then(()=>grava1(u,l)); // uma gravação por vez
-const grava1=async(u,l)=>{const t=await abre();t[u]={em:Date.now(),l:l.slice(0,120),n:l.n||0,ks:l.slice(0,400).map(p=>p.k)};novas++;for(const k in t)if(Date.now()-t[k].em>7*24*HORA)delete t[k];try{await chrome.storage.local.set({itens:t})}catch{}};
+const grava1=async(u,l)=>{const t=await abre();t[u]={em:Date.now(),l:l.slice(0,120),n:l.n||0,ks:[...new Set([...l.map(p=>p.k),...(l.sem||[])])].slice(0,500)};novas++;for(const k in t)if(Date.now()-t[k].em>7*24*HORA)delete t[k];try{await chrome.storage.local.set({itens:t})}catch{}};
 // só conta como lista de participantes a página que é de um cupom só. Página geral de cupons não prova nada
 const comLista=()=>lista.filter(c=>{try{const u=new URL(c.url);return raiz(u.hostname)===raiz(host)&&u.pathname.length>1&&!/^\/(m\/)?(cupo(m|ns)[\w-]*|quero-cupom|baixe-o-app)\/?$/i.test(u.pathname)&&lista.filter(x=>x.url===c.url).length===1}catch{return false}});
 function junta(t){itens.clear();for(const c of comLista())for(const p of t[c.url]?.l||[]){const a=itens.get(p.k)||{...p,cupons:[]};if(!a.cupons.includes(c))a.cupons.push(c);a.preco=a.preco||p.preco;itens.set(p.k,a)}}
