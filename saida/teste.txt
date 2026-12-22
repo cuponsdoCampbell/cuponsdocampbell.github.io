@@ -1,0 +1,54 @@
+20:36:51 == modo lavapipe
+20:36:51 * daemon not running; starting now at tcp:5037
+20:36:51 * daemon started successfully
+20:37:14 ligou
+20:37:27     versionName=124.0.6367.219
+20:37:30 Performing Streamed Install
+20:37:30 Success
+20:37:32 Performing Streamed Install
+20:37:32 Success
+20:37:32 Starting: Intent { cmp=io.github.cuponsdocampbell.teste/io.github.cuponsdocampbell.Principal }
+20:37:35 Status: ok
+20:37:35 LaunchState: COLD
+20:37:35 Activity: io.github.cuponsdocampbell.teste/io.github.cuponsdocampbell.Principal
+20:37:35 TotalTime: 3166
+20:37:35 WaitTime: 3171
+20:37:35 Complete
+20:37:59 foto 1-inicio
+20:38:04 site {"ponte":true,"app":"app","n":"192 cupons","cena":"on","letra":true}
+20:38:04 foto 2-lojas
+20:38:05 1  |  | https://www.netshoes.com.br/
+20:38:06 2 Procurando o melhor cupom |  | https://www.netshoes.com.br/cart
+20:38:08 4 Procurando o melhor cupom |  | https://www.netshoes.com.br/cart
+20:38:09 foto 3-andamento3
+20:38:10 6 Melhor cupom aplicado | -R$ 45,00 | https://www.netshoes.com.br/cart
+20:38:12 foto 4-resultado
+20:38:14 foto 5-cupons
+20:38:15 foto 6-fechou-painel
+20:38:21 foto 7-economia
+20:38:54 economia R$ 45,00 1 compra com cupom
+20:38:54 foto 8-loja-real
+20:39:07 loja real {"t":"Quem disse, Berenice? | Aproveite descontos 12/12","motor":true,"ponte":true,"h":true,"u":"https://www.quemdisseberenice.com.br/"}
+20:39:07 foto 8b-sacola
+20:39:22 sacola https://www.quemdisseberenice.com.br/sacola
+20:39:22 foto 9-sem-internet
+20:39:22 sem internet 192 cupons
+20:39:29 WARNING: A restricted method in java.lang.System has been called
+20:39:29 WARNING: java.lang.System::loadLibrary has been called by org.conscrypt.NativeLibraryUtil in an unnamed module (file:/usr/local/lib/android/sdk/build-tools/37.0.0/lib/apksigner.jar)
+20:39:29 WARNING: Use --enable-native-access=ALL-UNNAMED to avoid a warning for callers in this module
+20:39:29 WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+20:39:29 
+20:39:29 Verifies
+20:39:29 Verified using v1 scheme (JAR signing): false
+20:39:29 Verified using v2 scheme (APK Signature Scheme v2): true
+20:39:29 Verified using v3 scheme (APK Signature Scheme v3): false
+20:39:29 Starting: Intent { cmp=io.github.cuponsdocampbell/.Principal }
+20:39:30 Status: ok
+20:39:30 LaunchState: COLD
+20:39:30 Activity: io.github.cuponsdocampbell/.Principal
+20:39:30 TotalTime: 811
+20:39:30 WaitTime: 838
+20:39:30 Complete
+20:39:51 4960
+20:39:51     versionName=1.0
+20:39:51 terminou no modo lavapipe

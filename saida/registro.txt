@@ -1,0 +1,60 @@
+12-22 20:38:59.814  3475  3475 I chromium: Issue: The email format for your events does not match the format supported. This can impact Advanced Matching and your ad performance.
+12-22 20:38:59.814  3475  3475 I chromium: Suggestion: Go to your source code and update the format of your shared emails. It should follow 'xxx@xxx.com' format. See https://ads.tiktok.com/marketing_api/docs?id=1739585700402178 for more information.", source: https://www.quemdisseberenice.com.br/sacola (2)
+12-22 20:38:59.816  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:38:59.816  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:38:59.816  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:38:59.816  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:38:59.816  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:38:59.816  3475  3475 I chromium: [INFO:CONSOLE(1275)] "Uncaught TypeError: Cannot read properties of undefined (reading 'ecommerce')", source: https://cdn.evgnet.com/beacon/boticarioproductos/qdb/scripts/evergage.min.js (1275)
+12-22 20:38:59.941  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:38:59.942  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:38:59.942  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:38:59.942  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:00.353  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:00.353  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:00.353  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:00.657  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:00.878  3475  3475 I chromium: [INFO:CONSOLE(1275)] "Uncaught TypeError: Cannot read properties of undefined (reading 'ecommerce')", source: https://cdn.evgnet.com/beacon/boticarioproductos/qdb/scripts/evergage.min.js (1275)
+12-22 20:39:00.932  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:00.933  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:01.897  3475  3475 I chromium: [INFO:CONSOLE(1275)] "Uncaught TypeError: Cannot read properties of undefined (reading 'ecommerce')", source: https://cdn.evgnet.com/beacon/boticarioproductos/qdb/scripts/evergage.min.js (1275)
+12-22 20:39:02.273  3475  3475 I chromium: [INFO:CONSOLE(0)] "requestStorageAccess: Permission denied.", source: https://www.google.com/recaptcha/api2/anchor?ar=1&k=6Ldm4tQZAAAAACnbPWcXR8qQDZyDvwMWoFrDSWSm&co=aHR0cHM6Ly93d3cucXVlbWRpc3NlYmVyZW5pY2UuY29tLmJyOjQ0Mw..&hl=en&v=HzvUlBBhftrPtgXS-eyBM8Au&size=invisible&anchor-ms=20000&execute-ms=30000&ovv=CADq00gF&cb=3uzfbr1dp3jf (0)
+12-22 20:39:02.375  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:02.747  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:02.748  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:02.752  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:02.752  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:02.783  3475  3475 I chromium: [INFO:CONSOLE(1275)] "Uncaught TypeError: Cannot read properties of undefined (reading 'ecommerce')", source: https://cdn.evgnet.com/beacon/boticarioproductos/qdb/scripts/evergage.min.js (1275)
+12-22 20:39:02.783  3475  3475 I chromium: [INFO:CONSOLE(2)] "evg:  [object Object]", source: https://www.quemdisseberenice.com.br/sacola (2)
+12-22 20:39:02.800  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:02.826  3475  3475 I chromium: [INFO:CONSOLE(1)] "[object Object]", source: https://www.quemdisseberenice.com.br/l_2BrP/GbVJ/ieJT/ZwAv/n5vI72/wf7rV6hYO5/Ak1COlkB/WwMc/YxBQWgkBAg?v=d156c04a-7057-efa5-ea84-21059431170b (1)
+12-22 20:39:02.828  3535  3601 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-22 20:39:02.832  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:02.860  3535  3601 I chromium: [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 4360
+12-22 20:39:03.063  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:03.068  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:03.068  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:03.132  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:03.132  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:03.758  3475  3475 I chromium: [INFO:CONSOLE(0)] "Third-party cookie will be blocked. Learn more in the Issues tab.", source: https://www.quemdisseberenice.com.br/sacola (0)
+12-22 20:39:10.956  4758  4796 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-22 20:39:11.216  4784  4811 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-22 20:39:11.871  4784  4811 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-22 20:39:29.263  4960  4983 I chromium: [1222/203929.256781:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-22 20:39:29.263  4960  4983 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-22 20:39:29.354  4960  5008 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-22 20:39:29.383  4960  4991 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-22 20:39:29.383  4960  4992 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-22 20:39:29.642  4995  5005 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-22 20:39:29.642  4995  5005 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-22 20:39:30.177  4995  5005 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-22 20:39:31.841  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:31.841  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:35.962  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:35.978  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:38.378  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:41.012  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:42.290  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:46.093  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:48.870  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
+12-22 20:39:49.282  4960  4960 E chromium: [ERROR:page_load_metrics_update_dispatcher.cc(195)] Invalid first_paint 2.14 s for first_meaningful_paint 1.313 s
