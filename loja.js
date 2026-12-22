@@ -316,7 +316,7 @@ const curto=n=>real(n).replace(/,00$/,'').replace(/\s/g,' ');
 // bloco do preço dentro do cartão, para a etiqueta entrar logo abaixo dele
 function blocoPreco(raizEl,preco){let a=null;
  for(const e of raizEl.querySelectorAll('span,div,p,strong,b,ins,h2,h3,h4')){const b=e.textContent||'';if(b.length>60||!/R\$/.test(b)||e.closest('del,s,strike,[data-cc]')||!aparece(e))continue;
-  const m=textoItem(e).replace(/ \| /g,' ').trim().match(/^R\$ ?([\d.,]+)(?: ?-?\d+ ?%(?: OFF)?)?$/i);if(m&&Math.abs(valor(m[1])-preco)<.011){a=e;break}}
+  const m=textoItem(e).replace(/ \| /g,' ').trim().match(/^R\$ ?([\d.,]+)(?: ?(?:desconto:? ?)?-? ?\d+ ?%(?: OFF)?)?$/i);if(m&&Math.abs(valor(m[1])-preco)<.011){a=e;break}}
  for(let i=0;a&&i<6&&a.parentElement&&a.parentElement!==raizEl;i++){const q=a.parentElement,s=getComputedStyle(q),linha=(/flex/.test(s.display)&&!/^column/.test(s.flexDirection))||/^inline/.test(s.display)||/^inline/.test(getComputedStyle(a).display);if(!linha||(q.textContent||'').length>170)break;a=q}
  return a}
 function etiqueta(raizEl,preco,por,texto){
@@ -325,6 +325,8 @@ function etiqueta(raizEl,preco,por,texto){
  const x=document.createElement('span'),y=document.createElement('span'),o=preco-por,q=Math.round(o/preco*100);
  x.style.cssText=f+'background:#d6e6ff;color:#1f4fb8';x.textContent=curto(por)+' '+texto;
  y.style.cssText=f+'background:#00a650;color:#fff';y.textContent=(q>0?q+'% OFF, ':'')+'-'+curto(o);d.append(x,y);a.insertAdjacentElement('afterend',d);
+ // cartão de altura fixa: deixo crescer o necessário
+ if(raizEl.scrollHeight>raizEl.clientHeight+2&&raizEl.clientHeight>120){raizEl.style.minHeight=raizEl.clientHeight+'px';raizEl.style.height='auto';raizEl.style.maxHeight='none'}
  // cartão de altura fixa que cortaria a etiqueta: tiro, e fica só o selo de cima
  const r=d.getBoundingClientRect(),c=raizEl.getBoundingClientRect();if(/hidden|clip/.test(getComputedStyle(raizEl).overflow)&&r.bottom>c.bottom+2)d.remove()}
 function precos(){if(!cfg.precos)return;const geral=sitetodo().filter(c=>!/primeira/i.test(c.tit));
