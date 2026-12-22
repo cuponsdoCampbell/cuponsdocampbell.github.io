@@ -714,6 +714,9 @@ async function caixas(){
  dizer($('#jt').textContent+'. '+$('#js').textContent)}
 // recarrega sem repetir um endereço que põe produto no carrinho
 function recarrega(){if(/[?&](skus?|add|item|prod\w*|qty|quant\w*)[=\[]/i.test(location.search))location.replace(location.origin+location.pathname+location.hash);else location.reload()}
+// a tela diz que o cupom entrou, mas o total ainda é o antigo: espero ele baixar
+const baixou=e=>{const t=total();return t!==null&&t<e.base-.009};
+async function tarde(e,ms){if(baixou(e))return true;const f=campo(true);return !!(tirar()||f?.disabled||/aplicad[oa]|sucesso|parab[eé]ns/i.test(aviso()))&&!ERRO.test(aviso())&&!!await ate(()=>baixou(e),ms,70)}
 async function testar(auto){
  if(rodando)return;if(!ler().run&&resumo()&&(caixinhas().length||boasVindas(/^(aplicar|remover)$/i)||(/terabyteshop/.test(host)&&!campo())))return caixas();
  let e=ler().run;const salva=()=>{e.em=Date.now();gravar({...ler(),run:e,feito:Date.now()})},larga=()=>gravar({...ler(),run:null});
@@ -762,7 +765,7 @@ async function testar(auto){
   if(!campo()){salva();if(!await achar()&&!tirar()){if(antes!==null||!await voltar(e)||!await achar())break}}
   e.pend=cod;salva();
   if(!await aplicar(cod)){e.pend=null;break}
-  anota(await esperar(total()===null?null:antes,avTexto));await esgotou(cod,av,antes??0);
+  anota(await esperar(total()===null?null:antes,avTexto));if(!(e.res[cod]<e.base-.009)&&await tarde(e,2200)){e.res[cod]=total();e.atual=cod}await esgotou(cod,av,antes??0);
   // a loja aceitou no pedido repetido, mas a tela não mudou: recarrego uma vez para as duas ficarem iguais
   if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv&&g<.009&&!ERRO.test(aviso())&&!tirar()&&!/aplicad|sucesso/i.test(aviso())){e.dnv=1;delete e.res[cod];e.pend=null;salva();recarrega();await pausa(15000);return}
   e.i++;salva();
@@ -776,7 +779,7 @@ async function testar(auto){
   // abrir o campo pode recarregar a página: conto as tentativas para nunca ficar indo e voltando
   if(e.atual!==m&&(e.fim||0)<3){{const f=ficha(m);janela('Aplicando o melhor cupom','',100,{...f,num:'-'+Math.round((e.base-v)/e.base*100)+'%',leg:'OFF',info:null})}e.fim=(e.fim||0)+1;e.i=e.cods.length;salva();if(e.atual&&total()!==null){await retirar();e.preso=null}const a=total();await achar();const av=aviso();e.pend=m;salva();if(await aplicar(m)){anota(await esperar(total()===null?null:a,av));salva()}else e.pend=null}
   if(total()===null){e.fim=3;salva();await voltar(e)}
-  const t=total();
+  await tarde(e,5000);const t=total();
   if(t!==null&&t<e.base-.009){const era=e.ja&&m.toUpperCase()===e.ja.toUpperCase();fim=era?'Seu cupom já era o melhor':'Melhor cupom aplicado';sub=`${m}. O total foi de ${real(e.base)} para ${real(t)}. ${e.corte?'Os que faltavam não descontariam mais. ':''}Confira antes de pagar.`;{const de=document.createElement('s');de.textContent=real(e.base);janela(fim,(e.corte?'Os que faltavam não descontariam mais. ':'')+'Confira antes de pagar.',undefined,{cod:m,num:'-'+Math.max(1,Math.round((e.base-t)/e.base*100))+'%',leg:'OFF',info:[['Antes',[de]],['Com o cupom',real(t)]]});$('#jv').hidden=false;$('#jv').textContent='-'+real(e.base-t)}
    if(!era){const {economias=[]}=await chrome.storage.local.get('economias');await chrome.storage.local.set({economias:[...economias.filter(x=>!(x.loja===loja&&Date.now()-x.em<36e5)),{loja,cod:m,v:Math.round((e.base-t)*100)/100,em:Date.now()}].slice(-200)})}}
   else{fim='Não ficou aplicado';sub=`O melhor foi ${m}. Cole o código no carrinho.`}}
