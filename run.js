@@ -624,6 +624,7 @@ $('#go').onclick=()=>testar();$('#t1').onclick=()=>aba(1);$('#t2').onclick=()=>{
 const din=x=>+x.replace(/\.(?=\d{3})/g,'').replace(',','.').replace(/[.,]$/,'');
 function maximo(c,base){const t=c.tit||'',min=t.match(/acima de R\$ ?(\d[\d.,]*)/i),lim=t.match(/at[ée] R\$ ?(\d[\d.,]*)/i),p=(c.desc||'').match(/(\d+) ?%/),v=(c.desc||'').match(/R\$ ?(\d[\d.,]*)/);
  if(min&&din(min[1])>base*1.2)return 0;  // folga: o total pode já ter desconto do Pix
+ if(!v&&!p&&/^frete/i.test(c.desc||''))return .01; // frete grátis não baixa o total: só vale se nenhum outro servir
  if(v)return din(v[1]);if(p)return Math.min(base*1.2*p[1]/100,lim?din(lim[1]):Infinity);return Infinity}
 // produtos do carrinho: nomes perto das fotos e endereços, para começar pelos cupons que combinam
 const PARES=[[/perfum/i,/perfum|col[oô]nia|parfum|body splash|desodorante/i],[/brinquedo|lego/i,/brinquedo|lego|bonec|pel[uú]cia|hot wheels|quebra-cabe|carrinho de/i],[/automotiv|ferrament|pneu/i,/pneu|automotiv|ve[ií]cul|carro\b|moto\b|ferrament|furadeira|parafusadeira|chave |compressor|[oó]leo/i],[/\bmoda\b|roupa|blusa|camis|cal[cç]ad|sand[aá]lia|bolsa/i,/camis|cal[cç]a|t[eê]nis|sapat|sand[aá]l|chinelo|vestido|bolsa|mochila|jaqueta|short|bermuda|blusa|meia|rel[oó]gio|cueca|bon[eé]/i],[/supermercado|aliment/i,/arroz|caf[eé]|leite|chocolate|biscoito|a[cç][uú]car|azeite|cerveja|vinho|whey|sab[aã]o|detergente|fralda|papel/i],[/m[oó]ve(l|is)|sof[aá]|cadeira|guarda-roupa|decora|\bcasa\b|constru|cozinha|jardim/i,/sof[aá]|mesa|cadeira|cama|guarda-roupa|arm[aá]rio|estante|colch[aã]o|tapete|cortina|panela|l[aâ]mpada|lumin[aá]ria|torneira|piso|tinta|vaso|banco|poltrona|rack|painel/i],[/livro/i,/livro|mang[aá]|hq\b|edi[cç][aã]o/i],[/celular|smartphone|\btvs?\b|\bpcs?\b|tecnolog|notebook/i,/celular|smartphone|iphone|galaxy|moto g|redmi|\btv\b|televis|notebook|monitor|ssd|placa|fone|headset|mouse|teclado|c[aâ]mera|caixa de som|android|tablet|console|computador/i],[/cabelo|maquiagem|\bmake\b/i,/shampoo|condicionador|cabelo|capilar|batom|base |r[ií]mel|m[aá]scara|p[oó] compacto|maquiagem|sombra/i],[/c[aã]o\b|cachorro|gato|pet\b|antipulga|areia/i,/c[aã](o|es)|cachorro|gato|pet|ra[cç][aã]o|petisco|areia|antipulga|coleira/i],[/esporte|fitness|suplement/i,/bola|bicicleta|halter|whey|creatina|esteira|raquete|t[eê]nis|fitness|academia|suplement/i],[/\bjogos?\b|games?\b/i,/jogo|game|ps5|ps4|xbox|switch|playstation/i]];
@@ -763,7 +764,7 @@ async function testar(auto){
   if(!await aplicar(cod)){e.pend=null;break}
   anota(await esperar(total()===null?null:antes,avTexto));await esgotou(cod,av,antes??0);
   // a loja aceitou no pedido repetido, mas a tela não mudou: recarrego uma vez para as duas ficarem iguais
-  if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv&&!ERRO.test(aviso())&&!tirar()&&!/aplicad|sucesso/i.test(aviso())){e.dnv=1;delete e.res[cod];e.pend=null;salva();recarrega();await pausa(15000);return}
+  if(e.ver?.includes(cod)&&!(e.res[cod]<e.base-.009)&&!e.dnv&&g<.009&&!ERRO.test(aviso())&&!tirar()&&!/aplicad|sucesso/i.test(aviso())){e.dnv=1;delete e.res[cod];e.pend=null;salva();recarrega();await pausa(15000);return}
   e.i++;salva();
   if(!e.turbo&&cod!==e.ja&&e.res[cod]>=e.base-.009&&e.cods.length-e.i>1){await turbo(e,cod);salva()}
   // a loja pediu para parar: respeito e uso o melhor até aqui
