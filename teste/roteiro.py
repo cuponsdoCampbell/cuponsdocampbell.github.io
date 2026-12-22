@@ -16,7 +16,7 @@ def js(url,x):
                 r=json.loads(w.recv())
                 if r.get('id')==1:w.close();return r['result'].get('result',{}).get('value',r['result'])
     return None
-adb('shell','am','start','-W','-n',P+'/io.github.cuponsdocampbell.Principal');time.sleep(14);foto('1-inicio')
+foto('1-inicio')
 print('site',js('cuponsdocampbell','JSON.stringify({ponte:!!window.CampbellPonte,app:document.documentElement.className,n:document.getElementById("count").textContent,cena:document.getElementById("cena").className,letra:document.fonts.check("20px Anton")})'))
 js('cuponsdocampbell',"location.hash='lojas'");time.sleep(2);foto('2-lojas')
 # loja simulada: abrir a página inicial deve levar ao carrinho e testar sem nenhum toque

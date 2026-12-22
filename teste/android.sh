@@ -1,18 +1,29 @@
 # Liga um Android de verdade (emulador), instala a versão de teste e fotografa as telas
-set -x
-sudo chmod 666 /dev/kvm || true
 export PATH=$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator
-IMG="system-images;android-34;google_apis;x86_64"; nproc; free -g | head -2; ls -la /dev/kvm
 export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME
-yes | sdkmanager --install "$IMG" emulator platform-tools > /dev/null
-echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force
-(emulator -avd t -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot -memory 3072 > saida/emulador.txt 2>&1 &)
-timeout 240 adb wait-for-device || exit 1
-for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
-adb shell settings put global window_animation_scale 0; adb shell settings put secure immersive_mode_confirmations confirmed
-adb shell dumpsys package com.google.android.webview | grep versionName | head -1
-adb install -r teste.apk
-if [ -f teste/assinado.apk ]; then $(ls -d $ANDROID_HOME/build-tools/* | tail -1)/apksigner verify --verbose --print-certs --min-sdk-version 26 teste/assinado.apk; adb install -r teste/assinado.apk; adb shell pm list packages | grep campbell; fi
+sudo chmod 666 /dev/kvm
+API=${1:-35}
+IMG="system-images;android-$API;google_apis;x86_64"
+(yes | sdkmanager --install "$IMG" emulator platform-tools) > /dev/null 2>&1
+echo no | avdmanager create avd -n t -k "$IMG" -d pixel_6 --force > /dev/null
 python3 -m pip install -q websocket-client
-python3 teste/roteiro.py
-adb logcat -d -s AndroidRuntime:E chromium:E chromium:I | grep -v "deprecated" | tail -60 > saida/registro.txt
+P=io.github.cuponsdocampbell
+for modo in lavapipe swangle_indirect guest swiftshader_indirect sem-3d; do
+  echo "== modo $modo"
+  g=$modo; [ $modo = sem-3d ] && g=swiftshader_indirect
+  emulator -avd t -no-window -no-audio -no-boot-anim -gpu $g -no-snapshot -wipe-data -memory 4096 -cores 4 > saida/emulador-$modo.txt 2>&1 &
+  E=$!
+  timeout 150 adb wait-for-device || { kill -9 $E; tail -5 saida/emulador-$modo.txt; continue; }
+  for i in $(seq 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; kill -0 $E 2>/dev/null || break; sleep 3; done
+  kill -0 $E 2>/dev/null || { echo caiu ligando; continue; }
+  echo "ligou"; sleep 12
+  adb shell dumpsys package com.google.android.webview | grep versionName | head -1
+  [ $modo = sem-3d ] && adb shell "echo '_ --disable-webgl' > /data/local/tmp/webview-command-line"
+  adb install -r teste/assinado.apk; adb install -r teste.apk
+  adb shell am start -W -n $P.teste/$P.Principal
+  sleep 22
+  if ! kill -0 $E 2>/dev/null; then echo "caiu com o aplicativo aberto"; tail -5 saida/emulador-$modo.txt; continue; fi
+  python3 teste/roteiro.py
+  adb logcat -d -s AndroidRuntime:E chromium:E chromium:I | grep -v deprecated | tail -60 > saida/registro.txt
+  echo "terminou no modo $modo"; break
+done

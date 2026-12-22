@@ -251,7 +251,11 @@ function porLinha(){
  const a=e.getBoundingClientRect(),y=a.top+a.height/2,v=[];
  for(const x of document.querySelectorAll('div,span,p,strong,b,td,dd')){if((x.textContent||'').length>60||!/R\$/.test(x.textContent))continue;const q=x.getBoundingClientRect();if(q.width<3||q.left<a.left||Math.abs(q.top+q.height/2-y)>14)continue;const m=escrito(x).match(/R\$ ?([\d.]+,\d{2}|\d[\d.]*)$/);if(m)v.push([q.right,+m[1].replace(/\./g,'').replace(',','.')])}
  return v.length?v.sort((a,b)=>b[0]-a[0])[0][1]:null}
-const total=()=>soma(/^((valor|estimativa|pre[çc]o|soma) )?(total|final|a pagar)\b/i,/^(valor )?total (de |dos |em )?(produtos|itens|desconto|frete)/i,'t')??porLinha()??soma(/^sub ?total\b/i,/^$/,'s')
+// resumo que só mostra o subtotal: tiro dele a linha "Cupom R$ x"
+function semTotal(){const s=soma(/^sub ?total\b/i,/^$/,'s');if(s===null)return null;let c=0;
+ for(const e of document.querySelectorAll('div,span,p,li,tr,dl')){const b=e.textContent||'';if(b.length>90||!/cupo[mn]/i.test(b)||!/\d,\d{2}/.test(b)||!visivel(e))continue;const m=escrito(e).match(/^(?:desconto )?(?:d[eo] )?cupo(?:m|ns):? ?[-–]? ?R\$ ?[-–]? ?([\d.]+,\d{2})$/i);if(m){c=+m[1].replace(/\./g,'').replace(',','.');break}}
+ return c>0&&c<s?Math.round((s-c)*100)/100:s}
+const total=()=>soma(/^((valor|estimativa|pre[çc]o|soma) )?(total|final|a pagar)\b/i,/^(valor )?total (de |dos |em )?(produtos|itens|desconto|frete)/i,'t')??porLinha()??semTotal()
 // abre o campo. Para se aparecer um cupom já aplicado no lugar dele, e desiste cedo de uma linha que não reage ao toque
 async function achar(){let f=campo();if(f)return f;vigiar(true);for(const a of amplo?portas():[abrir()]){if(!a||!a.isConnected)continue;const i=agora();tocar(a);f=await ate(()=>campo()||(tirar()?1:agora()-i>900&&muda<i&&rede<i?2:0),amplo?1900:2400);if(f===1)return null;if(f&&f!==2)return f}return null}
 function digitar(f,v){f.focus();Object.getOwnPropertyDescriptor((f.ownerDocument.defaultView||window).HTMLInputElement.prototype,'value').set.call(f,v);f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}))}
