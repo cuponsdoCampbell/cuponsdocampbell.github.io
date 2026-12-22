@@ -1,0 +1,715 @@
+window.CCD=window.CCD||{auto:false,abrir:false};
+window.CCI=()=>{const chrome={storage:{local:{get:async k=>{const o={};if(typeof k==="string"){if(k in CCD)o[k]=CCD[k]}else for(const x in k)o[x]=x in CCD?CCD[x]:k[x];return structuredClone(o)},set:async o=>{Object.assign(CCD,structuredClone(o))}}},runtime:{sendMessage:async()=>"",getManifest:()=>({version:"teste"}),onMessage:{addListener(){}}}};
+// Letra dos títulos: Anton, de The Anton Project Authors, licença SIL OFL 1.1 (scripts.sil.org/OFL).
+{const b=atob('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');new FontFace('Cartaz',Uint8Array.from(b,c=>c.charCodeAt(0))).load().then(f=>document.fonts.add(f)).catch(()=>{})}
+
+// Lojas atendidas e cupons iniciais.
+const LOJAS=[
+["Mercado Livre", "mercadolivre.com.br"],
+["Amazon", "amazon.com.br"],
+["KaBuM!", "kabum.com.br"],
+["AliExpress", "aliexpress.com"],
+["Shopee", "shopee.com.br"],
+["Magalu", "magazineluiza.com.br"],
+["Shein", "br.shein.com"],
+["Casas Bahia", "casasbahia.com.br"],
+["Americanas", "americanas.com.br"],
+["Netshoes", "netshoes.com.br"],
+["Centauro", "centauro.com.br"],
+["Nike", "nike.com.br"],
+["Adidas", "adidas.com.br"],
+["Renner", "lojasrenner.com.br"],
+["Pichau", "pichau.com.br"],
+["Terabyte", "terabyteshop.com.br"],
+["Samsung", "samsung.com"],
+["O Boticário", "boticario.com.br"],
+["Natura", "natura.com.br"],
+["Drogasil", "drogasil.com.br"],
+["iFood", "ifood.com.br"],
+["Booking.com", "booking.com"],
+["Petz", "petz.com.br"],
+["C&A", "cea.com.br"],
+["OLX", "olx.com.br"],
+["Pague Menos", "paguemenos.com.br"],
+["Droga Raia", "drogaraia.com.br"],
+["Carrefour", "carrefour.com.br"],
+["Fast Shop", "fastshop.com.br"],
+["Ponto", "pontofrio.com.br"],
+["Extra", "extra.com.br"],
+["Dafiti", "dafiti.com.br"],
+["Riachuelo", "riachuelo.com.br"],
+["Decathlon", "decathlon.com.br"],
+["Sephora", "sephora.com.br"],
+["Marisa", "marisa.com.br"],
+["Zattini", "zattini.com.br"],
+["Olympikus", "olympikus.com.br"],
+["Puma", "br.puma.com"],
+["Beleza na Web", "belezanaweb.com.br"],
+["Época Cosméticos", "epocacosmeticos.com.br"],
+["Cobasi", "cobasi.com.br"],
+["Leroy Merlin", "leroymerlin.com.br"],
+["MadeiraMadeira", "madeiramadeira.com.br"],
+["Cacau Show", "cacaushow.com.br"],
+["Havaianas", "havaianas.com.br"],
+["Eudora", "eudora.com.br"],
+["Quem Disse, Berenice?", "quemdisseberenice.com.br"]
+];
+const CUPONS=[
+{"loja": "Netshoes", "desc": "15% OFF", "tit": "Em roupas de treino e corrida da lista", "cod": "15TREINO", "val": "2026-12-31", "url": "https://www.netshoes.com.br/lst/mi-treino", "st": "carrinho"},
+{"loja": "O Boticário", "desc": "10% OFF", "tit": "Em perfumaria, até R$ 20 de desconto", "cod": "PERFUMARIA", "val": "2026-12-28", "url": "https://www.boticario.com.br/produto?departamento-categoria=perfumaria", "st": "carrinho"},
+{"loja": "Centauro", "desc": "5% OFF", "tit": "Na primeira compra pelo site", "cod": "BOASVINDAS", "val": "", "url": "https://www.centauro.com.br", "st": "carrinho"},
+{"loja": "Renner", "desc": "25% OFF", "tit": "Extra em seleção de blusas femininas", "cod": "BLUSAS25", "val": "2026-12-28", "url": "https://www.lojasrenner.com.br/lst/-/N-1hpf7qq", "st": "carrinho"},
+{"loja": "Pichau", "desc": "20% OFF", "tit": "Em headsets, fones e mouses selecionados", "cod": "DINGOBELLS", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/DINGOBELLS", "st": "oficial"},
+{"loja": "Pichau", "desc": "15% OFF", "tit": "Em raquetes de beach tennis e itens esportivos", "cod": "ESPORTES15", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/ESPORTES15", "st": "oficial"},
+{"loja": "Pichau", "desc": "12% OFF", "tit": "Em gabinetes selecionados", "cod": "CASESDESUCESSO", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/CASESDESUCESSO", "st": "oficial"},
+{"loja": "Pichau", "desc": "12% OFF", "tit": "Em mouses selecionados", "cod": "MIRANODESCONTO", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/MIRANODESCONTO", "st": "oficial"},
+{"loja": "Pichau", "desc": "10% OFF", "tit": "Em placas-mãe, SSDs e outros itens selecionados", "cod": "NATALPICHAU", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/NATALPICHAU", "st": "oficial"},
+{"loja": "Pichau", "desc": "10% OFF", "tit": "Em ventoinhas selecionadas", "cod": "PROJETOVERAO", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/PROJETOVERAO", "st": "oficial"},
+{"loja": "Pichau", "desc": "10% OFF", "tit": "Em mouses e periféricos Marvo", "cod": "MARVO10OFF", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/MARVO10OFF", "st": "oficial"},
+{"loja": "Pichau", "desc": "10% OFF", "tit": "Em microfones e suportes selecionados", "cod": "MICROFONE10", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/MICROFONE10", "st": "oficial"},
+{"loja": "Pichau", "desc": "10% OFF", "tit": "Em webcams selecionadas", "cod": "WEBCAM10", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/WEBCAM10", "st": "oficial"},
+{"loja": "Pichau", "desc": "10% OFF", "tit": "Em cadeiras Pichau Free Fire", "cod": "FF10", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/ff10", "st": "oficial"},
+{"loja": "Pichau", "desc": "10% OFF", "tit": "Na cadeira Pichau Omega S Skorpion", "cod": "SKRP10", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/SKRP10", "st": "oficial"},
+{"loja": "Pichau", "desc": "8% OFF", "tit": "Em caixas de som selecionadas", "cod": "AUDIOGAMER", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/AUDIOGAMER", "st": "oficial"},
+{"loja": "Pichau", "desc": "8% OFF", "tit": "Em mesas e móveis DT3", "cod": "DT3DOSEUJEITO", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/DT3DOSEUJEITO", "st": "oficial"},
+{"loja": "Pichau", "desc": "5% OFF", "tit": "Em placas de vídeo selecionadas", "cod": "INTOTHEFRAMES", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/INTOTHEFRAMES", "st": "oficial"},
+{"loja": "Pichau", "desc": "5% OFF", "tit": "Em monitores AOC selecionados", "cod": "TELAQUENTE", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/TELAQUENTE", "st": "oficial"},
+{"loja": "Pichau", "desc": "5% OFF", "tit": "Em fontes selecionadas", "cod": "FONTE5", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/FONTE5", "st": "oficial"},
+{"loja": "Pichau", "desc": "5% OFF", "tit": "Em controles selecionados", "cod": "CONTROLE5", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/CONTROLE5", "st": "oficial"},
+{"loja": "Pichau", "desc": "5% OFF", "tit": "Em cartas Pokémon", "cod": "TEMOSQUEPEGAR", "val": "", "url": "https://www.pichau.com.br/promocao/cupons/TEMOSQUEPEGAR", "st": "oficial"},
+{"loja": "Terabyte", "desc": "R$ 150 OFF", "tit": "Em cadeiras Elements selecionadas", "cod": "PRO-HLXO-PMXL-RFZ", "val": "2027-01-04", "url": "https://www.terabyteshop.com.br/cupons/codigo/PRO-HLXO-PMXL-RFZ", "st": "oficial"},
+{"loja": "Terabyte", "desc": "10% OFF", "tit": "Em gabinetes selecionados", "cod": "NATALCOMRGB", "val": "2026-12-28", "url": "https://www.terabyteshop.com.br/cupons/codigo/NATALCOMRGB", "st": "oficial"},
+{"loja": "Terabyte", "desc": "R$ 50 OFF", "tit": "Em 5 produtos da página do cupom", "cod": "50OFFPROHOME", "val": "2027-01-04", "url": "https://www.terabyteshop.com.br/cupons/codigo/50OFFPROHOME", "st": "oficial"},
+{"loja": "Terabyte", "desc": "R$ 30 OFF", "tit": "Em SSDs selecionados", "cod": "30OFFSSD", "val": "2026-12-28", "url": "https://www.terabyteshop.com.br/cupons/codigo/30OFFSSD", "st": "oficial"},
+{"loja": "Terabyte", "desc": "R$ 30 OFF", "tit": "Em memórias DDR4 selecionadas", "cod": "30OFFDDR4", "val": "2026-12-28", "url": "https://www.terabyteshop.com.br/cupons/codigo/30OFFDDR4", "st": "oficial"},
+{"loja": "Terabyte", "desc": "R$ 30 OFF", "tit": "Em memórias DDR5 selecionadas", "cod": "30OFFDDR5", "val": "2026-12-28", "url": "https://www.terabyteshop.com.br/cupons/codigo/30OFFDDR5", "st": "oficial"},
+{"loja": "Terabyte", "desc": "R$ 30 OFF", "tit": "Em monitores selecionados", "cod": "SUPERPROMOMN", "val": "2026-12-27", "url": "https://www.terabyteshop.com.br/cupons/codigo/SUPERPROMOMN", "st": "oficial"},
+{"loja": "Terabyte", "desc": "5% OFF", "tit": "Em fontes selecionadas", "cod": "ENERGIANATALINA", "val": "2026-12-28", "url": "https://www.terabyteshop.com.br/cupons/codigo/ENERGIANATALINA", "st": "oficial"},
+{"loja": "Terabyte", "desc": "5% OFF", "tit": "Em cadeiras DT3 selecionadas", "cod": "DT3ZIN", "val": "2027-01-04", "url": "https://www.terabyteshop.com.br/cupons/codigo/DT3ZIN", "st": "oficial"},
+{"loja": "Terabyte", "desc": "5% OFF", "tit": "Em placas-mãe selecionadas", "cod": "PLMPROMAXINSTA", "val": "2027-01-04", "url": "https://www.terabyteshop.com.br/cupons/codigo/PLMPROMAXINSTA", "st": "oficial"},
+{"loja": "Terabyte", "desc": "5% OFF", "tit": "Em itens de refrigeração selecionados", "cod": "TP2-DEZ-5", "val": "2026-12-31", "url": "https://www.terabyteshop.com.br/cupons/codigo/TP2-DEZ-5", "st": "oficial"},
+{"loja": "Terabyte", "desc": "R$ 15 OFF", "tit": "Em itens de armazenamento selecionados", "cod": "15OFFDRIVE", "val": "2026-12-28", "url": "https://www.terabyteshop.com.br/cupons/codigo/15OFFDRIVE", "st": "oficial"},
+{"loja": "Terabyte", "desc": "3% OFF", "tit": "Em ventoinhas selecionadas", "cod": "FAN4-DEZ-3", "val": "2026-12-31", "url": "https://www.terabyteshop.com.br/cupons/codigo/FAN4-DEZ-3", "st": "oficial"},
+{"loja": "Terabyte", "desc": "3% OFF", "tit": "Em water coolers selecionados", "cod": "WC4-DEZ-3", "val": "2026-12-31", "url": "https://www.terabyteshop.com.br/cupons/codigo/WC4-DEZ-3", "st": "oficial"},
+{"loja": "Terabyte", "desc": "3% OFF", "tit": "Em air coolers selecionados", "cod": "AIR1-DEZ-3", "val": "2027-01-01", "url": "https://www.terabyteshop.com.br/cupons/codigo/AIR1-DEZ-3", "st": "oficial"},
+{"loja": "Terabyte", "desc": "R$ 4,90 OFF", "tit": "Em filamentos eSUN selecionados", "cod": "eSOL", "val": "2027-01-14", "url": "https://www.terabyteshop.com.br/cupons/codigo/eSOL", "st": "oficial"},
+{"loja": "Beleza na Web", "desc": "20% OFF", "tit": "Em Bruna Tavares, acima de R$ 79,90", "cod": "QUEROBT20", "val": "2027-01-01", "url": "https://www.belezanaweb.com.br/bruna-tavares", "st": "oficial"},
+{"loja": "Beleza na Web", "desc": "15% OFF", "tit": "Em produtos selecionados", "cod": "15SELECAO", "val": "", "url": "https://www.belezanaweb.com.br/selecao-escolha-seu-cupom", "st": "oficial"},
+{"loja": "Beleza na Web", "desc": "15% OFF", "tit": "Em perfumes selecionados, acima de R$ 499", "cod": "AMOLUXO", "val": "2026-12-28", "url": "https://www.belezanaweb.com.br/selecao-dl", "st": "oficial"},
+{"loja": "Beleza na Web", "desc": "10% OFF", "tit": "Em seleção, acima de R$ 150", "cod": "10EXTRA", "val": "2027-01-01", "url": "https://www.belezanaweb.com.br/blz-descoberta-especial?vendido-por=beleza", "st": "oficial"},
+{"loja": "Beleza na Web", "desc": "10% OFF", "tit": "Na primeira compra, só no app", "cod": "APP10", "val": "", "url": "https://www.belezanaweb.com.br/baixe-o-app", "st": "oficial"},
+{"loja": "Beleza na Web", "desc": "Frete grátis", "tit": "Na primeira compra acima de R$ 99,99", "cod": "FRETEGRATIS99", "val": "", "url": "https://www.belezanaweb.com.br/presente-especial", "st": "oficial"},
+{"loja": "Beleza na Web", "desc": "Até 3 brindes", "tit": "1 acima de R$ 99, 2 acima de R$ 149, mais uma mini acima de R$ 199", "cod": "BRINDES", "val": "2027-01-05", "url": "https://www.belezanaweb.com.br/blz-principal?vendido-por=beleza", "st": "oficial"},
+{"loja": "Beleza na Web", "desc": "3 brindes", "tit": "Em compras acima de R$ 299", "cod": "3MIMOS", "val": "2026-12-24", "url": "https://www.belezanaweb.com.br/blz-principal?vendido-por=beleza", "st": "oficial"},
+{"loja": "Eudora", "desc": "15% OFF e frete", "tit": "Na primeira compra", "cod": "BEMVINDA15", "val": "", "url": "https://www.eudora.com.br/bem-vinda", "st": "oficial"},
+{"loja": "Eudora", "desc": "15% OFF", "tit": "Extra em presentes de Natal", "cod": "NATAL15", "val": "2026-12-26", "url": "https://www.eudora.com.br/presentes-de-natal/", "st": "oficial"},
+{"loja": "Eudora", "desc": "10% OFF e frete", "tit": "Na primeira compra, em todo o site", "cod": "BEMVINDA10", "val": "", "url": "https://www.eudora.com.br/site-todo", "st": "oficial"},
+{"loja": "Quem Disse, Berenice?", "desc": "R$ 50 OFF", "tit": "Em compras acima de R$ 250", "cod": "50TINHA", "val": "2026-12-23", "url": "https://www.quemdisseberenice.com.br/presentes-de-natal/", "st": "oficial"},
+{"loja": "Quem Disse, Berenice?", "desc": "15% OFF", "tit": "Na primeira compra, em todo o site", "cod": "BEMVINDO", "val": "", "url": "https://www.quemdisseberenice.com.br/bem-vindo/", "st": "oficial"},
+{"loja": "Quem Disse, Berenice?", "desc": "Frete grátis", "tit": "Em compras acima de R$ 79", "cod": "BEREFRETE", "val": "2026-12-24", "url": "https://www.quemdisseberenice.com.br/frete-gratis/", "st": "oficial"},
+{"loja": "Quem Disse, Berenice?", "desc": "Brinde", "tit": "Uma paleta de sombras em compras acima de R$ 299", "cod": "BRINDEVIP", "val": "2026-12-28", "url": "https://www.quemdisseberenice.com.br/promocao/", "st": "oficial"},
+{"loja": "Quem Disse, Berenice?", "desc": "Brinde", "tit": "Mimo surpresa em compras acima de R$ 159", "cod": "SURPRESA", "val": "2026-12-28", "url": "https://www.quemdisseberenice.com.br/ganhe-presente/", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em guarda-roupas", "cod": "GRDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/grdez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em móveis para cozinha", "cod": "COZDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/cozdez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em móveis para sala de jantar", "cod": "JANTARDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/jantardez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em sofás e estofados", "cod": "SOFADEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/sofadez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em móveis para sala", "cod": "ESTARDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/estardez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em móveis para escritório", "cod": "ESCDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/escdez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em móveis para banheiro", "cod": "BANDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/bandez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em itens de jardim, varanda e área de serviço", "cod": "JARDIMDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/jardimdez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em móveis para quarto infantil e de bebê", "cod": "INFDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/infdez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em itens para reforma", "cod": "REFDEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/refdez", "st": "oficial"},
+{"loja": "MadeiraMadeira", "desc": "10% OFF", "tit": "Em móveis para quarto", "cod": "QUARTODEZ", "val": "2027-01-05", "url": "https://www.madeiramadeira.com.br/hotsite/quartodez", "st": "oficial"},
+{"loja": "Cobasi", "desc": "10% OFF", "tit": "Na primeira compra", "cod": "DESCONTO10", "val": "", "url": "https://www.cobasi.com.br/institucional/cupom-de-desconto", "st": "oficial"},
+{"loja": "Cobasi", "desc": "8% OFF", "tit": "Em petiscos para cachorro e gato", "cod": "PETISCO8", "val": "", "url": "https://www.cobasi.com.br/pesquisa?hotsite=petiscos-cao", "st": "oficial"},
+{"loja": "Cobasi", "desc": "8% OFF", "tit": "Em antipulgas para cachorro e gato", "cod": "ANTIPULGAS8", "val": "", "url": "https://www.cobasi.com.br/pesquisa?hotsite=antipulgas-cachorro", "st": "oficial"},
+{"loja": "Cobasi", "desc": "8% OFF", "tit": "Em tapetes higiênicos", "cod": "TAPETE8", "val": "", "url": "https://www.cobasi.com.br/pesquisa?hotsite=tapete-higienico", "st": "oficial"},
+{"loja": "Cobasi", "desc": "8% OFF", "tit": "Em brinquedos para cachorro e gato", "cod": "BRINQUEDOS8", "val": "", "url": "https://www.cobasi.com.br/pesquisa?hotsite=brinquedos", "st": "oficial"},
+{"loja": "Cobasi", "desc": "8% OFF", "tit": "Em areia higiênica para gato", "cod": "AREIA8", "val": "", "url": "https://www.cobasi.com.br/pesquisa?hotsite=areia-higienica", "st": "oficial"},
+{"loja": "Cobasi", "desc": "8% OFF", "tit": "Em produtos de limpeza", "cod": "LIMPEZA8", "val": "", "url": "https://www.cobasi.com.br/pesquisa?hotsite=limpador-aromatizador", "st": "oficial"},
+{"loja": "Cobasi", "desc": "8% OFF", "tit": "Em vasos para plantas", "cod": "VASO8", "val": "", "url": "https://www.cobasi.com.br/pesquisa?hotsite=vasos-cachepos", "st": "oficial"},
+{"loja": "Cobasi", "desc": "8% OFF", "tit": "Em cloro para piscina", "cod": "CLORO8", "val": "", "url": "https://www.cobasi.com.br/pesquisa?hotsite=cloros", "st": "oficial"},
+{"loja": "Época Cosméticos", "desc": "20% OFF", "tit": "Extra em Neutrogena", "cod": "NEUTROGENA20", "val": "2026-12-23", "url": "https://www.epocacosmeticos.com.br/quero-cupom", "st": "oficial"},
+{"loja": "Época Cosméticos", "desc": "15% OFF", "tit": "Extra em Cadiveu, acima de R$ 149", "cod": "CADIVEU15", "val": "2026-12-24", "url": "https://www.epocacosmeticos.com.br/quero-cupom", "st": "oficial"},
+{"loja": "Época Cosméticos", "desc": "10 amostras", "tit": "Em compras acima de R$ 299", "cod": "AMOAMOSTRAS", "val": "2026-12-26", "url": "https://www.epocacosmeticos.com.br/quero-cupom", "st": "oficial"},
+{"loja": "Decathlon", "desc": "15% OFF", "tit": "Em produtos selecionados da página do cupom", "cod": "CORRE15", "val": "", "url": "https://www.decathlon.com.br/campanha/decathlon-partners/cupom-corre15", "st": "oficial"},
+{"loja": "Decathlon", "desc": "10% OFF", "tit": "Em produtos selecionados da página do cupom", "cod": "CORRIDA10", "val": "", "url": "https://www.decathlon.com.br/campanha/ofertas-decathlon-com-cupom/cupom-corrida10", "st": "oficial"},
+{"loja": "Decathlon", "desc": "10% OFF", "tit": "Em equipamentos selecionados", "cod": "EQUIPAMENTO10", "val": "", "url": "https://www.decathlon.com.br/campanha/ofertas-decathlon-com-cupom/cupom-equipamento10", "st": "oficial"},
+{"loja": "Riachuelo", "desc": "10% OFF", "tit": "Retirando a compra em uma loja", "cod": "RETIRA10", "val": "", "url": "https://www.riachuelo.com.br", "st": "oficial"},
+{"loja": "C&A", "desc": "10% OFF", "tit": "Na primeira compra pelo site. No app, 15%", "cod": "PRIMEIRA", "val": "", "url": "https://www.cea.com.br", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "30% OFF", "tit": "No fone sem fio Sony Pulse Explore", "cod": "VOLUME30", "val": "", "url": "https://www.kabum.com.br/produto/528781", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "10% OFF", "tit": "Em microfones, luzes e acessórios Elgato", "cod": "ELGATO10", "val": "", "url": "https://www.kabum.com.br/promocao/ELGATO10", "st": "oficial"},
+{"loja": "Renner", "desc": "20% OFF", "tit": "Extra em tênis e moda de marcas parceiras", "cod": "GANHE20", "val": "2027-01-03", "url": "https://www.lojasrenner.com.br/lst/-/N-yhneus", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "8% OFF", "tit": "Em headsets e fones Edifier", "cod": "EDIFIER8OFF", "val": "", "url": "https://www.kabum.com.br/promocao/EDIFIER8OFF", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "40% OFF", "tit": "No adaptador USB Sony PS Link", "cod": "TOMA40", "val": "", "url": "https://www.kabum.com.br/produto/528782", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "30% OFF", "tit": "No jogo Metroid Prime 4 para Nintendo Switch", "cod": "METROID30", "val": "", "url": "https://www.kabum.com.br/produto/952752", "st": "oficial"},
+{"loja": "Renner", "desc": "15% OFF", "tit": "Extra em marcas parceiras da lista", "cod": "GANHE15", "val": "2027-01-03", "url": "https://www.lojasrenner.com.br/lst/-/N-1a0oc48", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "5% OFF", "tit": "Em TVs Samsung selecionadas", "cod": "GTANATV", "val": "", "url": "https://www.kabum.com.br/promocao/GTANATV", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "5% OFF", "tit": "Em celulares selecionados", "cod": "MAGA5OFF", "val": "", "url": "https://www.kabum.com.br/promocao/MAGA5OFF", "st": "oficial"},
+{"loja": "Renner", "desc": "10% OFF", "tit": "Extra em marcas parceiras da lista", "cod": "GANHE10", "val": "2027-01-03", "url": "https://www.lojasrenner.com.br/lst/-/N-1d4fvr5", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "5% OFF", "tit": "No monitor Husky Boreal OLED 27\"", "cod": "OBRABO5", "val": "", "url": "https://www.kabum.com.br/produto/987422", "st": "oficial"},
+{"loja": "C&A", "desc": "30% OFF", "tit": "Levando 3 peças ou mais com a etiqueta do cupom", "cod": "MAISPROMO", "val": "2026-12-28", "url": "https://www.cea.com.br", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "7% OFF", "tit": "Em periféricos e acessórios da página do cupom", "cod": "ACHADINHO", "val": "", "url": "https://www.kabum.com.br/promocao/ACHADINHO", "st": "oficial"},
+{"loja": "O Boticário", "desc": "15% OFF", "tit": "Na primeira compra, em todo o site", "cod": "BEMVINDO15", "val": "", "url": "https://www.boticario.com.br/cupom-de-desconto/primeira-compra/", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "5% OFF", "tit": "Na primeira compra, em quase todo o site", "cod": "TONOKABUM", "val": "", "url": "https://www.kabum.com.br/", "st": "oficial"},
+{"loja": "Natura", "desc": "10% OFF", "tit": "Na primeira compra pelo site", "cod": "PRIMEIRACOMPRA", "val": "", "url": "https://www.natura.com.br/c/especial-primeira-compra", "st": "oficial"},
+{"loja": "Casas Bahia", "desc": "Até R$ 150 OFF", "tit": "Em eletroportáteis da seleção", "cod": "12DO12", "val": "", "url": "https://www.casasbahia.com.br/c?Filtro=D98824", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "5% OFF", "tit": "Em milhares de itens com a etiqueta do cupom", "cod": "PRESENTE", "val": "", "url": "https://www.kabum.com.br/promocao/PRESENTE", "st": "oficial"},
+{"loja": "Netshoes", "desc": "30% OFF", "tit": "Em botas da lista", "cod": "BOTA30", "val": "2027-01-04", "url": "https://www.netshoes.com.br/cupom-netshoes", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "10% OFF", "tit": "Em placas de vídeo selecionadas", "cod": "ZAFADINHO10", "val": "", "url": "https://www.kabum.com.br/promocao/CP1ZAFADINHO10", "st": "oficial"},
+{"loja": "Netshoes", "desc": "20% OFF", "tit": "Em infantil da lista", "cod": "KIDS20", "val": "2027-01-15", "url": "https://www.netshoes.com.br/cupom-netshoes", "st": "oficial"},
+{"loja": "Renner", "desc": "15% OFF", "tit": "Em básicos de verão femininos, acima de R$ 99", "cod": "BASICOS15", "val": "2026-12-28", "url": "https://www.lojasrenner.com.br/lst/-/N-76x656Z1hwylc0", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "50% OFF", "tit": "Em jogos selecionados", "cod": "GARANTEJA", "val": "", "url": "https://www.kabum.com.br/promocao/GARANTEJA", "st": "oficial"},
+{"loja": "O Boticário", "desc": "10% OFF", "tit": "Em maquiagem, até R$ 15 de desconto", "cod": "MAKE", "val": "2026-12-28", "url": "https://www.boticario.com.br/produto?departamento-categoria=maquiagem", "st": "oficial"},
+{"loja": "Netshoes", "desc": "R$ 20 OFF", "tit": "Em Reebok da lista, acima de R$ 40", "cod": "REEBOK20", "val": "2027-01-04", "url": "https://www.netshoes.com.br/cupom-netshoes", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "20% OFF", "tit": "Em produtos para casa selecionados", "cod": "CASATECH20", "val": "", "url": "https://www.kabum.com.br/promocao/CASATECH20", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "15% OFF", "tit": "Em ar-condicionado selecionado", "cod": "FRIOZINHO", "val": "", "url": "https://www.kabum.com.br/promocao/FRIOZINHO", "st": "oficial"},
+{"loja": "Netshoes", "desc": "20% OFF", "tit": "Em Converse da lista", "cod": "CONVERSE20", "val": "2026-12-31", "url": "https://www.netshoes.com.br/cupom-netshoes", "st": "oficial"},
+{"loja": "O Boticário", "desc": "10% OFF", "tit": "Em produtos para cabelos", "cod": "CABELOS", "val": "2026-12-28", "url": "https://www.boticario.com.br/produto?departamento-categoria=cabelos", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "10% OFF", "tit": "Em SSDs selecionados", "cod": "SSDPROMO", "val": "", "url": "https://www.kabum.com.br/promocao/CP1SSDPROMO", "st": "oficial"},
+{"loja": "Netshoes", "desc": "15% OFF", "tit": "Em The North Face da lista", "cod": "NORTH15", "val": "2027-01-04", "url": "https://www.netshoes.com.br/cupom-netshoes", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "10% OFF", "tit": "Em headsets HyperX selecionados", "cod": "HYPERX10", "val": "", "url": "https://www.kabum.com.br/promocao/CP1HYPERX10", "st": "oficial"},
+{"loja": "Renner", "desc": "30% OFF", "tit": "Levando 2 acessórios da seleção", "cod": "ESPECIAL30", "val": "2026-12-28", "url": "https://www.lojasrenner.com.br/lst/-/N-1toyje5", "st": "oficial"},
+{"loja": "O Boticário", "desc": "10% OFF", "tit": "Em corpo e banho", "cod": "CORPO", "val": "2026-12-28", "url": "https://www.boticario.com.br/produto?departamento-categoria=corpo-e-banho", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "10% OFF", "tit": "Em cadeiras selecionadas", "cod": "CONFORTO10", "val": "", "url": "https://www.kabum.com.br/promocao/CONFORTO10", "st": "oficial"},
+{"loja": "Netshoes", "desc": "60% OFF", "tit": "Em Alpha Co da lista", "cod": "ALPHA60", "val": "2027-01-04", "url": "https://www.netshoes.com.br/cupom-netshoes", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "12% OFF", "tit": "Em processadores AMD selecionados", "cod": "AMDNATALINO", "val": "", "url": "https://www.kabum.com.br/promocao/AMDNATALINO", "st": "oficial"},
+{"loja": "Renner", "desc": "20% OFF", "tit": "Extra em curve e plus size", "cod": "ASHUA20", "val": "2026-12-26", "url": "https://www.lojasrenner.com.br/lst/-/N-1eczz12Z1hwylc0", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "12% OFF", "tit": "Em processadores Intel selecionados", "cod": "INTELNOEL", "val": "", "url": "https://www.kabum.com.br/promocao/INTELNOEL", "st": "oficial"},
+{"loja": "Netshoes", "desc": "R$ 20 OFF", "tit": "Em Champion da lista, acima de R$ 40", "cod": "20CHAMPION", "val": "2028-01-04", "url": "https://www.netshoes.com.br/cupom-netshoes", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "5% OFF", "tit": "Em monitores ASUS ROG selecionados", "cod": "INSANOS", "val": "2026-12-31", "url": "https://www.kabum.com.br/promocao/INSANOS", "st": "oficial"},
+{"loja": "KaBuM!", "desc": "10% OFF", "tit": "Em cabos de rede selecionados", "cod": "CONEC10", "val": "2026-12-31", "url": "https://www.kabum.com.br/promocao/CONEC10", "st": "oficial"},
+{"loja": "O Boticário", "desc": "15% OFF", "tit": "Para quem volta a comprar", "cod": "VOLTEI15", "val": "2026-12-29", "url": "https://www.boticario.com.br/cupons-de-descontos/", "st": "oficial"},
+{"loja": "Netshoes", "desc": "10% OFF", "tit": "Na primeira compra, só no app", "cod": "PRIMEIRA10", "val": "", "url": "https://www.netshoes.com.br/lst/mi-tarjas", "st": "oficial"},
+{"loja": "Renner", "desc": "5% OFF", "tit": "Na primeira compra, só no app", "cod": "VOUDEAPP", "val": "", "url": "https://www.lojasrenner.com.br/cupom-de-desconto", "st": "oficial"},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em livros e jogos, acima de R$ 80, até R$ 30", "cod": "MELI11", "val": "2026-12-29", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "10% OFF", "tit": "Na seleção Projeto Verão, acima de R$ 299, até R$ 80", "cod": "41MELI", "val": "2026-12-29", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 40 OFF", "tit": "Acima de R$ 399", "cod": "MELI5L", "val": "2026-12-25", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "Até R$ 500 OFF", "tit": "Em poucos produtos selecionados", "cod": "CUPOMESPECIAL25", "val": "2026-12-25", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "Até R$ 500 OFF", "tit": "Em poucos produtos selecionados", "cod": "DESCONTOEXTRA25", "val": "2026-12-25", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "Até R$ 500 OFF", "tit": "Em poucos produtos selecionados", "cod": "CUPOMNAHORA25", "val": "2026-12-25", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Pague Menos", "desc": "R$ 30 OFF", "tit": "Acima de R$ 200, junto com o código de consultor nerdofertas", "cod": "NATAL2026", "val": "2026-12-29", "url": "https://www.paguemenos.com.br", "st": ""},
+{"loja": "Mercado Livre", "desc": "35% OFF", "tit": "Em brinquedos, acima de R$ 150, até R$ 56", "cod": "NATALDIVERTIDO", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Pague Menos", "desc": "R$ 25 OFF", "tit": "Acima de R$ 180, junto com o código de consultor nerdofertas", "cod": "DOMINGO25", "val": "2026-12-27", "url": "https://www.paguemenos.com.br", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 160 OFF", "tit": "Acima de R$ 999, em quase todo o site", "cod": "MELIZV", "val": "2026-12-27", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 60 OFF", "tit": "Acima de R$ 399, em quase todo o site", "cod": "ZUMELI", "val": "2026-12-27", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 20 OFF", "tit": "Acima de R$ 119, em quase todo o site", "cod": "MELIZN", "val": "2026-12-27", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 40 OFF", "tit": "Acima de R$ 399", "cod": "MELI3E", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "25% OFF", "tit": "Em queima de estoque, acima de R$ 79, até R$ 50", "cod": "HSMELI", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 200 OFF", "tit": "Em celulares, PCs e tecnologia, acima de R$ 1.599", "cod": "AJMELI", "val": "2026-12-27", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em automotivo e ferramentas, acima de R$ 89, até R$ 40", "cod": "JCMELI", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em perfumes, acima de R$ 159, até R$ 40", "cod": "1WMELI", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em decoração e eletros, acima de R$ 299, até R$ 60", "cod": "MELIHC", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "10% OFF", "tit": "Em moda e bem-estar, acima de R$ 159, até R$ 40", "cod": "ICMELI", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em entregas Full, acima de R$ 89, até R$ 20", "cod": "MELITD", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em kits de presente", "cod": "KITSDEPRESENTE", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "8% OFF", "tit": "Em esportes", "cod": "ESPORTE1212", "val": "2026-12-28", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em ideias de presente, acima de R$ 200, até R$ 80", "cod": "MELIIO", "val": "2026-12-27", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "10% OFF", "tit": "Em móveis, acima de R$ 299, até R$ 80", "cod": "MELI36", "val": "2026-12-27", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em casa e construção, acima de R$ 249, até R$ 80", "cod": "6LMELI", "val": "2026-12-27", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em supermercado", "cod": "NATAL15MERCADO", "val": "2026-12-27", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 100 OFF", "tit": "Acima de R$ 999, em quase todo o site", "cod": "JSDNFIR", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 40 OFF", "tit": "Acima de R$ 399, em quase todo o site", "cod": "MEL1POK", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 20 OFF", "tit": "Acima de R$ 119, em quase todo o site", "cod": "MELI63N", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "10% OFF", "tit": "Para assinantes Meli+, acima de R$ 199, até R$ 100", "cod": "MELIGARANTEHOJE", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "R$ 220 OFF", "tit": "Em TVs e celulares, acima de R$ 1.599", "cod": "BDNUJEN", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "10% OFF", "tit": "Em supermercado, acima de R$ 149, até R$ 40", "cod": "IDMELI357", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em ideias de presente, acima de R$ 200, até R$ 80", "cod": "EDJKF88", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em cartas Pokémon e LEGO", "cod": "HITNOMELI", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em LEGO e brinquedos, acima de R$ 89, até R$ 30", "cod": "BLOCOSML", "val": "2027-01-01", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "10% OFF", "tit": "Em lojas oficiais, acima de R$ 89, até R$ 40", "cod": "DHIEBAK", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em entregas Full, acima de R$ 89, até R$ 20", "cod": "SJBFJGK", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Mercado Livre", "desc": "15% OFF", "tit": "Em decoração e eletros, até R$ 60", "cod": "WHJEURB", "val": "2026-12-26", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "Amazon", "desc": "15% OFF", "tit": "Em eletrônicos, só para clientes Prime", "cod": "PRIMEELETRO", "val": "2026-12-27", "url": "https://link.amazon/B04wxKpvx", "st": ""},
+{"loja": "Amazon", "desc": "40% OFF", "tit": "Em reforma e cozinha", "cod": "DESCONTO40", "val": "2026-12-27", "url": "https://link.amazon/B0cM5hKD7", "st": ""},
+{"loja": "Amazon", "desc": "60% OFF", "tit": "Em produtos selecionados, só no app", "cod": "ESPECIALAPP", "val": "2026-12-27", "url": "https://link.amazon/B04nTEjeS", "st": ""},
+{"loja": "Amazon", "desc": "60% OFF", "tit": "Em construção, só no app", "cod": "CONSTRUAAPP", "val": "2026-12-27", "url": "https://link.amazon/B08fVgKVD", "st": ""},
+{"loja": "Amazon", "desc": "40% OFF", "tit": "Em seleção de produtos, só no app", "cod": "OFERTASAPP", "val": "2026-12-27", "url": "https://link.amazon/B02rlaL0e", "st": ""},
+{"loja": "Amazon", "desc": "40% OFF", "tit": "Em casa e decoração, só no app", "cod": "CASADECOR", "val": "2026-12-27", "url": "https://link.amazon/B0ecJIQdu", "st": ""},
+{"loja": "Amazon", "desc": "40% OFF", "tit": "Em itens de pesca, só no app", "cod": "PESCA", "val": "2026-12-27", "url": "https://link.amazon/B00zwWAfL", "st": ""},
+{"loja": "Amazon", "desc": "20% OFF", "tit": "Em itens perto do vencimento", "cod": "TAVALENDO20", "val": "2026-12-26", "url": "https://www.amazon.com.br", "st": ""},
+{"loja": "Amazon", "desc": "R$ 20 OFF", "tit": "Na primeira compra, acima de R$ 60", "cod": "CHEGUEI20", "val": "", "url": "https://www.amazon.com.br", "st": ""},
+{"loja": "Magalu", "desc": "R$ 100 OFF", "tit": "Acima de R$ 1.000, no app", "cod": "100OFFPRAVOCE", "val": "2026-12-25", "url": "https://www.magazineluiza.com.br", "st": ""},
+{"loja": "Magalu", "desc": "R$ 200 OFF", "tit": "Acima de R$ 2.000, no app", "cod": "200OFFPRAVOCE", "val": "2026-12-25", "url": "https://www.magazineluiza.com.br", "st": ""},
+{"loja": "Magalu", "desc": "R$ 300 OFF", "tit": "Acima de R$ 3.000", "cod": "300PRAVOCE", "val": "2026-12-25", "url": "https://www.magazineluiza.com.br", "st": ""},
+{"loja": "OLX", "desc": "R$ 30 OFF", "tit": "Acima de R$ 300", "cod": "OFERTAO30", "val": "2026-12-26", "url": "https://www.olx.com.br", "st": ""},
+{"loja": "AliExpress", "desc": "R$ 40 OFF", "tit": "Em compras acima de R$ 319", "cod": "SNBR07", "val": "", "url": "https://pt.aliexpress.com", "st": ""},
+{"loja": "Magalu", "desc": "R$ 100 OFF", "tit": "Em todo o site, em compras acima de R$ 1.000", "cod": "INFLU100", "val": "", "url": "https://www.magazineluiza.com.br", "st": ""},
+{"loja": "Shein", "desc": "R$ 12 OFF", "tit": "Na primeira compra acima de R$ 80", "cod": "FIRST1", "val": "", "url": "https://br.shein.com", "st": ""},
+{"loja": "Mercado Livre", "desc": "30% OFF", "tit": "Em casa e decoração, produtos selecionados", "cod": "DESCONTOEXTRA30", "val": "2026-12-25", "url": "https://www.mercadolivre.com.br/cupons", "st": ""},
+{"loja": "AliExpress", "desc": "R$ 80 OFF", "tit": "Em compras acima de R$ 622", "cod": "SNBR14", "val": "", "url": "https://pt.aliexpress.com", "st": ""},
+{"loja": "AliExpress", "desc": "R$ 245 OFF", "tit": "Em compras acima de R$ 1.882", "cod": "SNBR43", "val": "", "url": "https://pt.aliexpress.com", "st": ""},
+{"loja": "AliExpress", "desc": "R$ 143 OFF", "tit": "Em compras acima de R$ 1.135", "cod": "SNBR25", "val": "", "url": "https://pt.aliexpress.com", "st": ""},
+{"loja": "AliExpress", "desc": "R$ 17 OFF", "tit": "Em compras acima de R$ 125", "cod": "SNBR03", "val": "", "url": "https://pt.aliexpress.com", "st": ""}
+];
+const chave=s=>String(s??'').normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'');
+const hoje=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+async function lerDados(){const d=await chrome.storage.local.get({cupons:CUPONS,caixa:true,auto:true,busca:true,abrir:true,precos:true,mudas:[],esgotados:[]});d.cupons=d.cupons.filter(c=>c.cod&&(!c.val||c.val>=hoje())&&!d.esgotados.some(x=>x.id===chave(c.loja)+':'+c.cod&&Date.now()-x.em<864e5));return d}
+
+// Lê, nas páginas de cupom da própria loja, quais produtos participam. Usado pela aba "Itens com cupom".
+const chaveItem=u=>{try{const x=new URL(u,location.href),p=decodeURIComponent(x.pathname).toLowerCase().replace(/\/+$/,''),m=p.match(/^\/produto\/(\d+)/);return x.hostname.replace(/^www\./,'')+(m?'/produto/'+m[1]:p)}catch{return ''}};
+// texto do cartão em ordem, com "R$", "369" e "00" juntos quando vêm separados
+function textoItem(e){const P=[],w=e.ownerDocument.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){const p=n.parentElement;if(p&&!/^(SCRIPT|STYLE|NOSCRIPT)$/.test(p.tagName)&&!p.closest('del,s,strike,[data-cc]')&&n.nodeValue.trim())P.push(n.nodeValue.replace(/\s+/g,' ').trim())}
+ return P.join('\u0001').replace(/R\$\s*\u0001*\s*(\d[\d.]*)\s*\u0001*\s*,?\s*\u0001+\s*(\d{2})(?=\s*(\u0001(?!\s*%)|$))/g,'R$ $1,$2').replace(/(\d),\u0001(\d{2})(?!\d)/g,'$1,$2').replace(/\u0001/g,' | ')}
+const PRECO=/R\$[\s|]*(\d{1,3}(?:,\d{3})*\.\d{2}(?!\d)|\d[\d.]*,\d{2}(?!\d)|\d{1,3}(?:\.\d{3})+(?![\d.,])|\d+(?![\d.,]))/g; // 1.804,99 ou 1,804.99
+const valor=x=>+(/\.\d{2}$/.test(x)&&!/^\d{1,3}(\.\d{3})+$/.test(x)?x.replace(/,/g,''):x.replace(/\./g,'').replace(',','.'));
+// domínio da loja: produto.loja.com.br e www.loja.com.br contam como a mesma
+const raiz=h=>h.split('.').slice(/\.br$/.test(h)?-3:-2).join('.');
+const NAOPROD=/^\/(sacola|carrinho|cart|checkout|login|minha-?conta|conta|cadastro|cupo(m|ns)|institucional|ajuda|atendimento|search|busca|pesquisa)\b/i,EHPROD=/\/(p|produto|dp|product)\/|\/p$/i;
+// menor preço à vista do cartão: ignora parcela ("10x de R$ 9,90"), preço antigo e valores de economia
+function precoItem(t){const v=[];for(const m of t.matchAll(PRECO)){const a=t.slice(Math.max(0,m.index-26),m.index).toLowerCase(),d=t.slice(m.index+m[0].length,m.index+m[0].length+12).toLowerCase();
+  if(/(\d\s*x[\s|]*(de)?|parcelas? de|economi[a-z]*( de)?|frete[^|]*|acima de|ganhe|cashback|cupom( de)?|até|desconto de|(^|[\s|])de:?)[\s|]*$/.test(a)||/^[\s|]*(off|de desconto|de cashback|de volta|com cupom|no cart|cart[aã]o)/.test(d))continue;v.push(valor(m[1]))}
+ return v.filter(x=>x>1).sort((a,b)=>a-b)[0]||0}
+// cartões de produto: o menor bloco com link, preço e um só produto dentro
+function cartoes(doc,base,max=400,semPreco=false){const fim=new Map(),dono=raiz(new URL(base).hostname),eu=chaveItem(base),serve=u=>raiz(u.hostname)===dono&&u.pathname.length>5&&!NAOPROD.test(u.pathname)&&chaveItem(u.href)!==eu;
+ for(const a of doc.querySelectorAll('a[href]')){const h=a.getAttribute('href');if(!h||/^(#|javascript|mailto|tel)/i.test(h)||a.closest('nav,header,footer'))continue;
+  let u;try{u=new URL(h,base)}catch{continue}if(!serve(u))continue;const k=chaveItem(u.href);if(fim.has(k)&&fim.get(k).preco)continue;
+  let c=null;for(let p=a,i=0;i<7&&p&&p.tagName!=='BODY';i++,p=p.parentElement){const t=p.textContent||'';if(t.length>1500)break;if(/R\$/.test(t)&&(!semPreco||precoItem(textoItem(p)))){c=p;break}}
+  // página de cupom que mostra o produto sem o preço
+  if(!c&&semPreco&&EHPROD.test(u.pathname))c=a.closest('article,li,[class*="card" i]')||a;
+  if(!c)continue;const ks=new Set();for(const x of c.querySelectorAll('a[href]'))try{const y=new URL(x.getAttribute('href'),base);if(serve(y))ks.add(chaveItem(y.href))}catch{}if(ks.size>2)continue;
+  const t=textoItem(c),preco=precoItem(t);if(!preco&&!(semPreco&&EHPROD.test(u.pathname)))continue;
+  const img=c.querySelector('img'),nomes=[a.getAttribute('title'),...[...c.querySelectorAll('h2,h3,h4,[class*="name" i],[class*="title" i],[class*="nome" i]')].map(x=>x.textContent),img?.getAttribute('alt'),a.textContent].map(x=>(x||'').replace(/\s+/g,' ').trim()).filter(x=>x.length>7&&x.length<190&&!/R\$|^(ver|veja|confira|compre|comprar|aproveite|saiba|clique|adicionar)\b/i.test(x));
+  if(!nomes.length){const m=t.split(' | ').filter(x=>x.length>14&&x.length<190&&!/R\$|avalia|parcela|frete|juros|cupom/i.test(x)).sort((a,b)=>b.length-a.length)[0];if(!m)continue;nomes.push(m)}const foto=[img?.getAttribute('src'),img?.getAttribute('data-src'),(img?.getAttribute('srcset')||'').split(' ')[0]].find(x=>x&&!/^data:/.test(x));
+  fim.set(k,{k,nome:nomes[0].slice(0,140),preco,url:u.origin+u.pathname,foto:foto?new URL(foto,base).href:'',cartao:c,texto:t});if(fim.size>=max)break}
+ return [...fim.values()]}
+// lojas que mandam a lista em dados, sem o cartão pronto no HTML
+const num=x=>typeof x==='number'?x:typeof x==='string'&&/^\s*(R\$\s*)?\d[\d.,]*\s*$/.test(x)?+(x=x.replace(/R\$|\s/g,''),/,\d{1,2}$/.test(x)?x.replace(/\./g,'').replace(',','.'):x):0;
+function precoDado(o,f=0){if(!o||typeof o!=='object'||f>4)return 0;
+ if(Number.isInteger(o.salePrice)&&Number.isInteger(o.listPrice)&&o.productSlug)return o.salePrice/100; // Netshoes: em centavos
+ if(num(o.offer?.priceWithDiscount)>1)return num(o.offer.priceWithDiscount); // KaBuM: preço da oferta em vigor
+ for(const k of ['priceWithDiscount','promotionalPrice','bestPrice','salePrice','spotPrice','lowPrice','finalPrice','currentPrice','sellingPrice','price','Price','preco','value']){const v=num(o[k]);if(v>1)return v}
+ for(const k of ['price','prices','offers','offer','priceRange','commertialOffer','sellers','items','sellingPrice','salesPrice','installments'])if(o[k]&&typeof o[k]==='object'){const v=precoDado(Array.isArray(o[k])?o[k][0]:o[k],f+1);if(v>1)return v}return 0}
+// recorta o objeto que começa em i, respeitando textos entre aspas
+function recorte(t,i){let n=0,a=false;for(let j=i;j<t.length;j++){const c=t[j];if(a){if(c==='\\')j++;else if(c==='"')a=false}else if(c==='"')a=true;else if(c==='{')n++;else if(c==='}'&&!--n)return t.slice(i,j+1)}return ''}
+function dados(doc,base,max=400){const fim=new Map(),origem=new URL(base).origin,dono=raiz(new URL(base).hostname);let passos=0;
+ const ver=o=>{if(!o||typeof o!=='object'||fim.size>=max||++passos>9e4)return;
+  if(!Array.isArray(o)){const nome=o.name||o.productName||o.title||o.nome||o.displayName;
+   if(typeof nome==='string'&&nome.length>7){const l=o.code&&o.friendlyName?`/produto/${o.code}/${o.friendlyName}`:o.linkText?`/${o.linkText}/p`:[o.productSlug,o.url,o.link,o.productUrl,o.href,o.permalink,o.path,o.offers?.url,o.slug&&/\//.test(o.slug)?o.slug:''].find(x=>typeof x==='string'&&/^(https?:\/\/|\/)/.test(x)),p=l&&precoDado(o);
+    if(l&&p){let u;try{u=new URL(l,origem)}catch{}if(u&&raiz(u.hostname)===dono&&u.pathname.length>5&&!NAOPROD.test(u.pathname)){const k=chaveItem(u.href),ja=fim.get(k);if(ja)ja.preco=Math.min(ja.preco,p);else fim.set(k,{k,nome:nome.replace(/<[^>]+>/g,'').slice(0,140),preco:p,url:u.origin+u.pathname,foto:[o.thumbnail,o.image,o.photo,o.imageUrl,o.images,o.photos].flatMap(x=>Array.isArray(x)?x.slice(0,1):[x]).map(x=>x&&typeof x==='object'?x.medium||x.url||x.imageUrl||x.src||'':x).find(x=>typeof x==='string'&&/^https:/.test(x))||''})}return}}}
+  for(const k in o)if(typeof o[k]==='object')ver(o[k])};
+ for(const s of doc.querySelectorAll('script')){let t=s.textContent.trim();if(t.length<200)continue;if(!/^[\[{]/.test(t)){const m=/(__INITIAL_STATE__|__STATE__|__PRELOADED_STATE__|__APOLLO_STATE__|__NEXT_DATA__)["'\]]*\s*=\s*\{/.exec(t);if(!m)continue;t=recorte(t,m.index+m[0].length-1)}try{ver(JSON.parse(t))}catch{}}
+ return [...fim.values()]}
+function participantes(html,base){const doc=new DOMParser().parseFromString(html,'text/html'),m=new Map();for(const x of [...dados(doc,base),...cartoes(doc,base,400,true)]){delete x.cartao;delete x.texto;const a=m.get(x.k);if(!a)m.set(x.k,x);else{a.preco=a.preco||x.preco;a.foto=a.foto||x.foto}}const eu=chaveItem(base);
+ // o cupom vale para um produto só: a página é a dele, e o resto são sugestões
+ if(EHPROD.test(new URL(base).pathname)){const a=m.get(eu);if(a)return [a];const nome=(doc.querySelector('h1')?.textContent||'').replace(/\s+/g,' ').trim();return nome.length>7?[{k:eu,nome:nome.slice(0,140),preco:0,url:base.split(/[?#]/)[0],foto:doc.querySelector('meta[property="og:image"]')?.content||''}]:[]}
+ const l=[...m.values()],p=l.filter(x=>EHPROD.test(new URL(x.url).pathname));return p.length>l.length*.6?p:l}
+
+// Caixa de cupons nas lojas e teste automático no carrinho.
+// Só mexe no campo de cupom e no botão de aplicar. Nunca finaliza compra nem lê dados de pagamento.
+(async()=>{
+if(window.top!==window)return;
+const host=location.hostname,loja=LOJAS.find(l=>host===l[1]||host.endsWith('.'+l[1]))?.[0];if(!loja)return;
+const cfg=await lerDados(),lista=cfg.cupons.filter(c=>chave(c.loja)===chave(loja));
+const avisar=m=>{try{chrome.runtime.sendMessage(m).catch(()=>{})}catch{}};
+avisar({contagem:lista.length});
+chrome.runtime.onMessage.addListener((m,_,ok)=>{if(m==='loja')ok({loja})});
+if(!cfg.caixa||!lista.length||cfg.mudas.includes(chave(loja)))return;
+const K='cupons-campbell',pausa=ms=>new Promise(r=>setTimeout(r,ms));
+const ler=()=>{try{return JSON.parse(sessionStorage.getItem(K))||{}}catch{return{}}},gravar=o=>{try{sessionStorage.setItem(K,JSON.stringify(o))}catch{}};
+const real=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+// a loja pode abrir o cupom em um quadro da mesma origem: procuro nele também
+const docs=()=>{const d=[document];for(const f of document.querySelectorAll('iframe'))try{if(f.contentDocument?.body&&aparece(f))d.push(f.contentDocument)}catch{}return d};
+const todos=q=>docs().flatMap(d=>[...d.querySelectorAll(q)]);
+const noCarrinho=()=>/cart|carrinho|sacola|checkout|basket|\/bag|pagamento|payment|trade\/confirm|finaliza/i.test(location.pathname+location.hash+location.hostname);
+const aparece=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'},visivel=e=>aparece(e)&&!e.disabled&&e.getAttribute('aria-disabled')!=='true';
+const rotulo=e=>(e.innerText||(e.tagName==='INPUT'?e.value:'')||e.getAttribute('aria-label')||(e.getAttribute('aria-labelledby')||'').split(' ').map(i=>i&&e.ownerDocument.getElementById(i)?.innerText||'').join(' ')).replace(/\s+/g,' ').trim();
+
+// travado=true também aceita o campo bloqueado, como algumas lojas deixam depois de aplicar
+const CUPOM=/cupo[mn]|coupon|promo.?code|c[oó]digo (promocional|de desconto)|voucher/i,FORA=/cart[aã]o|card|cvv|cpf|cep|e-?mail|busca|search|telefone|celular|quantidade|quantity/i;
+const PRESENTE=/(cart[aã]o|vale)[- ](de )?presente|gift ?card/gi;
+function campo(travado){
+ const l=todos('input').filter(e=>['text','search',''].includes(e.getAttribute('type')||'')&&(travado?aparece:visivel)(e));
+ return l.find(e=>{const t=[e.name,e.id,e.placeholder,e.getAttribute('aria-label'),e.labels?.[0]?.innerText,e.dataset.testid].join(' ').replace(PRESENTE,'');return CUPOM.test(t)&&!FORA.test(t)})
+ // campo sem "cupom" no nome: vale se o texto logo em volta falar de cupom. Nunca o campo de quantidade
+ ||l.find(e=>{const t=[e.placeholder,e.getAttribute('aria-label'),e.labels?.[0]?.innerText].join(' ').trim();
+  if(FORA.test(t)||(t&&!/c[oó]digo|code/i.test(t))||/^\d+$/.test(e.value)||/numeric|decimal/.test(e.inputMode)||e.getBoundingClientRect().width<90)return false;
+  for(let p=e.parentElement,i=0;i<6&&p&&p.tagName!=='BODY';i++,p=p.parentElement){const n=(p.innerText||'').replace(PRESENTE,'').trim();if(n.length>240)return false;if(CUPOM.test(n))return !FORA.test(n)}return false})
+ ||campoUnico(l)}
+// tela ou janela só do cupom: o título fala de cupom e há um único campo de texto
+function campoUnico(l){
+ const l2=l.filter(e=>!FORA.test([e.name,e.id,e.autocomplete,e.placeholder,e.getAttribute('aria-label')].join(' ').replace(PRESENTE,''))&&!/numeric|decimal/.test(e.inputMode)&&e.getBoundingClientRect().width>=90);
+ for(const e of l2){const d=e.closest('[role=dialog],[aria-modal=true],dialog,[class*="modal" i]')||e.ownerDocument.body,outros=l2.filter(x=>d.contains(x));if(outros.length!==1)continue;
+  const tit=[...d.querySelectorAll('h1,h2,h3,[class*="title" i],[class*="header" i],label,legend')].filter(aparece).map(x=>x.innerText||'').join(' ');
+  if(/cupo(m|ns)/i.test(tit)&&(d.innerText||'').length<900)return e;if(/cupo(m|ns)|coupon/i.test(e.ownerDocument.location?.pathname||'')&&d.tagName==='BODY')return e}
+ return undefined}
+const botoes=r=>[...r.querySelectorAll('button,input[type=submit],input[type=button],[role=button],a:not([href]),a[href="#"]')].filter(visivel);
+const todosBotoes=()=>docs().flatMap(botoes);
+function botaoAplicar(f){
+ let p=f.parentElement;
+ for(let i=0;i<6&&p&&p!==document.body;i++,p=p.parentElement){
+  const b=botoes(p).find(b=>/^(aplicar|adicionar|usar|utilizar|validar|ativar|inserir|ok|apply|add|use)( o)?( cupom| código| c[oó]digo promocional)?$/i.test(rotulo(b)));
+  if(b)return b}
+ {const b=todos('button,input[type=submit],[role=button]').filter(visivel).find(b=>/^(adicionar|aplicar|usar|validar|ativar)( o)? (cupom|c[oó]digo)$/i.test(rotulo(b)));if(b)return b}
+ // janela do cupom com outro nome no botão. Nunca em bloco que fale de pagar ou finalizar
+ p=f.parentElement;for(let i=0;i<8&&p&&p.tagName!=='HTML';i++,p=p.parentElement){const t=p.innerText||'';if(t.length>420||/pagar|finaliz|comprar|R\$/i.test(t))break;const b=botoes(p).find(b=>/^(confirmar|salvar|enviar|continuar|pronto)( cupom| c[oó]digo)?$/i.test(rotulo(b)));if(b&&/cupo[mn]/i.test(t))return b}
+ // lojas em que o botão é só um texto clicável
+ p=f.parentElement;for(let i=0;i<4&&p&&p!==document.body;i++,p=p.parentElement){const b=[...p.querySelectorAll('div,span')].find(b=>!b.childElementCount&&visivel(b)&&/^(aplicar|usar|utilizar|apply)$/i.test(rotulo(b)));if(b)return b}}
+const VERBO=/^(\+ ?)?(adicionar|inserir|insira|incluir|usar|aplicar|digitar|tenho|possui|tem|alterar|trocar|mudar)\b.{0,20}(cupom|código)( de desconto| promocional)?\??$/i;
+// link que leva à tela do cupom: só dentro da finalização e só no endereço da própria loja
+const linkCupom=()=>noCarrinho()?todos('a[href]').filter(visivel).find(a=>{try{return VERBO.test(rotulo(a))&&/cupom/i.test(rotulo(a))&&new URL(a.href,location.href).hostname===location.hostname}catch{return false}}):null;
+const abrir=()=>todosBotoes().find(b=>VERBO.test(rotulo(b)))||linkCupom()||todosBotoes().find(b=>/^(conferir|adicionar|inserir|ver)$/i.test(rotulo(b))&&/cupom/i.test(b.parentElement?.innerText||''));
+// Linhas de texto que abrem o campo, como "Cupom de desconto" no resumo do pedido. Só textos curtos sobre cupom, nunca links
+const ROT=/^(\+ ?)?((adicionar|inserir|insira|incluir|usar|use|aplicar|digitar|digite|tenho|possui|tem|escolher|selecionar|ver)\b.{0,22})?(cupo(m|ns)|c[oó]digo (promocional|de desconto|do cupom|aqui)|promo ?code|coupons?)(.{0,3}(de desconto|promociona(l|is)|dispon[ií]ve(l|is)|da loja|do aliexpress|aliexpress|shopee|aqui|ou vale.{0,16}))*\s*(\(\d+\))?\s*[?:>›]?$/i;
+function portas(){
+ const s=new Set(),b=abrir();if(b)s.add(b);
+ const l=todos('button,[role=button],summary,label,div,span,p,li,strong,b,h2,h3,h4,h5,dt').filter(e=>{if(e===el||(e.textContent||'').length>70||e.closest('a[href],nav,header,footer'))return false;const t=rotulo(e);
+  return (ROT.test(t)||(/^(selecionar|escolher|inserir|digitar|adicionar)\b.{0,20}c[oó]digo$/i.test(t)&&/cupom/i.test(e.parentElement?.parentElement?.innerText||'')))&&visivel(e)});
+ const fim=l.filter(e=>!l.some(o=>o!==e&&e.contains(o)));
+ fim.forEach(e=>s.add(e));
+ for(const e of fim){let p=e;for(let i=0;i<4&&p.parentElement&&p.parentElement!==document.body;i++){p=p.parentElement;if((p.innerText||'').length>140)break;
+  if(getComputedStyle(p).cursor==='pointer')s.add(p);
+  p.querySelectorAll('[class*="arrow" i],[class*="icon" i],[class*="expand" i],[role=img]').forEach(x=>{if(aparece(x)&&!x.closest('a[href]'))s.add(x)})}}
+ return [...s].slice(0,10)}
+function tocar(e){for(const t of['pointerdown','mousedown','pointerup','mouseup'])e.dispatchEvent(new (t[0]==='p'?PointerEvent:MouseEvent)(t,{bubbles:true,cancelable:true,view:window}));e.click?e.click():e.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,view:window}))}
+let amplo=false; // true: pode tocar nas linhas de texto para abrir o campo
+const remover=()=>todosBotoes().find(b=>/^(remover|excluir|retirar|eliminar|remove).{0,12}(cupom|coupon)/i.test(rotulo(b))||/^(remover|excluir|eliminar|remove).{0,12}(cupom|coupon)/i.test(b.getAttribute('aria-label')||''))
+ // na tela de pagamento, a linha do cupom pode ter só "Excluir". Fora dela não uso, para nunca tirar um produto
+ ||(/checkout|pagamento|payment/i.test(location.pathname)?[...todosBotoes(),...todos('a[href]').filter(a=>visivel(a)&&a.hostname===location.hostname)].find(b=>{if(!/^(remover|excluir|retirar|eliminar)$/i.test(rotulo(b)))return false;for(let p=b.parentElement,i=0;i<4&&p&&p.tagName!=='BODY';i++,p=p.parentElement){const t=p.innerText||'';if(t.length>100||p.querySelector('img'))return false;if(/cupom/i.test(t))return true}return false}):null);
+// Cupom que já está no carrinho: devolve o botão que o tira e o código.
+// Só aceita botões ligados ao cupom, para nunca tirar um produto do carrinho.
+const COD=/\b(?=[A-Z0-9]*[A-Z])(?!CUPO|APLIC|DESCONTO|CODIGO|REMOVER|TOTAL)[A-Z0-9]{4,20}\b/,DE='cupom,coupon,voucher'.split(',').flatMap(x=>['class','id','data-testid'].map(a=>`[${a}*="${x}" i]`)).join(',');
+function aplicado(){
+ const f=campo(true),cod=b=>{const v=f?.value?.trim();if(v&&/^[\w-]{3,40}$/.test(v))return v;
+  for(let p=b,i=0;i<5&&p&&p!==document.body;i++,p=p.parentElement){const d=[...p.querySelectorAll('input')].find(e=>/^[\w-]{4,40}$/.test(e.value||'')&&!/on|true/i.test(e.value));if(d)return d.value;const m=(p.innerText||'').length<220&&(p.innerText||'').match(COD);if(m)return m[0]}return ''};
+ let b=[...document.querySelectorAll('[data-testid*="remove-c" i],[data-testid*="removecoupon" i],[data-testid*="remover-cupom" i],[aria-label*="remover cupom" i],[aria-label*="remover o cupom" i]')].filter(e=>/cupom|coupon/i.test((e.dataset.testid||'')+(e.getAttribute('aria-label')||''))).find(visivel)||remover();
+ if(!b)b=[...document.querySelectorAll('[class*="remov" i],[class*="close" i],[class*="delete" i],[class*="trash" i],[aria-label*="remov" i],[aria-label*="exclu" i]')].filter(e=>/^(A|BUTTON|I|SPAN|SVG)$/i.test(e.tagName)&&visivel(e)).find(e=>{const c=e.parentElement?.closest(DE),t=c?.innerText||'';return c&&t.length<120&&COD.test(t)&&!c.querySelector('img')});
+ for(let p=f?.parentElement,i=0;!b&&i<4&&p&&p!==document.body;i++,p=p.parentElement){if((p.innerText||'').length>220)break;b=botoes(p).find(x=>/^(remover|excluir|retirar|limpar)( cupom)?$/i.test(rotulo(x)))}
+ return b?{b,cod:cod(b)}:null}
+const tirar=()=>aplicado()?.b;
+async function retirar(){if(!tirar())await achar();const b=tirar();if(!b)return false;b.click();await pausa(2000);return true}
+// texto na ordem da tela, sem o que está riscado ou escondido. Junta "R$", "369" e "00" quando a loja escreve os centavos à parte
+function escrito(e){
+ const P=[],w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);
+ for(let n;n=w.nextNode();){const v=n.nodeValue.replace(/\s+/g,' ');if(!v.trim())continue;
+  const p=n.parentElement,q=p.getBoundingClientRect();if((q.width<3||q.height<3)&&getComputedStyle(p).display!=='contents')continue;
+  let risco=false;for(let x=p;x;x=x.parentElement){if(/^(DEL|S|STRIKE)$/.test(x.tagName)||getComputedStyle(x).textDecorationLine.includes('line-through')){risco=true;break}if(x===e)break}
+  if(!risco)P.push(v.trim())}
+ return P.join('\u0001').replace(/R\$\s*\u0001*\s*(\d[\d.]*)\s*\u0001*\s*,?\s*\u0001+\s*(\d{2})(?=\s*(\u0001|$))/g,'R$ $1,$2').replace(/(\d),\u0001(\d{2})(?!\d)/g,'$1,$2').replace(/\u0001/g,' ').replace(/\s+/g,' ').trim()}
+// lê o menor bloco que começa com "Total" e tem preço. Ignora preço riscado e texto só para leitor de tela
+function soma(sim,nao){
+ const v=[];
+ for(const e of document.querySelectorAll('div,span,p,strong,b,td,tr,li,dt,dd,dl,h2,h3,h4,section')){
+  const bruto=e.textContent||'';if(e.childElementCount>8||bruto.length>260||!/total|final|pagar/i.test(bruto)||e.closest('del,s,strike')||!visivel(e))continue;
+  const t=escrito(e);if(t.length>140||!sim.test(t)||nao.test(t))continue;
+  let r=e;for(let f;f=[...r.children].find(c=>sim.test((c.textContent||'').trim()));)r=f;
+  const q=r.getBoundingClientRect();if(q.width<3||q.height<3)continue;
+  const m=t.match(/R\$\s?([\d.]+,\d{2})/)||(/,\d{2}/.test(t)?null:t.match(/R\$\s?(\d[\d.]*)(?![\d.,])/));if(m)v.push([t.length,+m[1].replace(/\./g,'').replace(',','.')])}
+ return v.length?v.sort((a,b)=>a[0]-b[0])[0][1]:null}
+// lojas que pedem conta ou deixam o cupom para o pagamento
+function depois(){
+ const t=(document.body.innerText||'').replace(/\s+/g,' ');
+ if(/(entre|acesse|fa[çc]a (o )?login|identifique-se|conecte-se)[^.!?]{0,45}(aplicar|usar|adicionar|inserir)[^.!?]{0,25}cupom/i.test(t))return 'Esta loja só aceita cupom com a sua conta aberta. Entre e volte ao carrinho: eu testo sozinho.';
+ if(/cupom[^!.]{0,40}[?.!]?.{0,45}(etapa|tela|momento|hora) d[eo] pagamento/i.test(t))return 'Aqui o cupom só entra na etapa de pagamento. Siga a compra: eu testo sozinho quando o campo aparecer.';
+ if([...document.querySelectorAll('input[type=password]')].some(visivel))return 'Esta loja pede a sua conta antes do cupom. Entre e volte ao carrinho: eu testo sozinho.';
+ if(chave(loja)==='aliexpress')return 'No AliExpress o cupom entra na tela seguinte. Toque em Continuar: lá eu abro o campo e testo sozinho.';
+ if(chave(loja)==='kabum')return 'Na KaBuM! o campo de cupom só aparece com a sua conta aberta. Entre e siga a compra: eu testo sozinho quando ele aparecer.';
+ if(chave(loja)==='mercadolivre')return 'No Mercado Livre o cupom entra na tela de pagamento. Continue a compra até aparecer “Inserir código do cupom”: lá eu testo sozinho. Eu nunca finalizo a compra.';
+ if(noCarrinho()&&total()!==null)return 'Nesta tela a loja ainda não mostra o campo de cupom. Siga até o pagamento: eu testo sozinho quando ele aparecer.';
+ return ''}
+function porLinha(){
+ const e=[...document.querySelectorAll('div,span,p,strong,b,td,dt,h2,h3,h4')].find(e=>(e.textContent||'').length<24&&/^(valor )?total( a pagar| do pedido| da compra)?:?$/i.test((e.textContent||'').trim())&&visivel(e));if(!e)return null;
+ const a=e.getBoundingClientRect(),y=a.top+a.height/2,v=[];
+ for(const x of document.querySelectorAll('div,span,p,strong,b,td,dd')){if((x.textContent||'').length>60||!/R\$/.test(x.textContent))continue;const q=x.getBoundingClientRect();if(q.width<3||q.left<a.left||Math.abs(q.top+q.height/2-y)>14)continue;const m=escrito(x).match(/R\$ ?([\d.]+,\d{2}|\d[\d.]*)$/);if(m)v.push([q.right,+m[1].replace(/\./g,'').replace(',','.')])}
+ return v.length?v.sort((a,b)=>b[0]-a[0])[0][1]:null}
+const total=()=>soma(/^((valor|estimativa|pre[çc]o|soma) )?(total|final|a pagar)\b/i,/^(valor )?total (de |dos |em )?(produtos|itens|desconto|frete)/i)??porLinha()??soma(/^sub ?total\b/i,/^$/)
+async function achar(){let f=campo();if(f)return f;for(const a of amplo?portas():[abrir()]){if(!a||!a.isConnected)continue;tocar(a);for(let i=0;i<(amplo?6:8);i++){await pausa(300);if(f=campo())return f}}return null}
+function digitar(f,v){f.focus();Object.getOwnPropertyDescriptor((f.ownerDocument.defaultView||window).HTMLInputElement.prototype,'value').set.call(f,v);f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}))}
+// janela da loja dizendo que o cupom não vale: fecha para o próximo teste
+function fecharAviso(){
+ const b=todosBotoes().find(b=>{if(!/^(ok|fechar|entendi)$/i.test(rotulo(b)))return false;
+  for(let p=b.parentElement,i=0;i<7&&p&&p.tagName!=='BODY';i++,p=p.parentElement){const t=p.innerText||'';if(t.length>240)return false;if(getComputedStyle(p).position==='fixed'||p.getAttribute('role')==='dialog')return /cupom/i.test(t)&&/inv[aá]lid|n[aã]o|expirad|esgotad|encerrad|erro/i.test(t)}return false});
+ if(b)b.click();return !!b}
+const LIMITE=/muitas tentativas|limite de tentativas|tente (de novo|novamente) (mais tarde|em alguns)|temporariamente bloquead/i,ERRO=/esgotad|inv[aá]lid|expirad|vencid|encerrad|incorret|n[aã]o (é|est[aá]|foi|pode|encontr|existe|eleg|se aplica|vale|cumpre|atinge|[eé] v[aá]lid)|indispon[ií]vel|j[aá] (foi )?(usad|utilizad)/i;
+async function esperar(antes,avAntes){
+ for(let i=0,igual=0,ult=null;i<(antes===null||total()===null?22:15);i++){await pausa(400);const t=total(),d=aviso();igual=t===ult?igual+1:0;ult=t;
+  if(t===null){ // tela só do cupom, sem o total: espero a volta ao pagamento ou a recusa
+   if(i>=(d!==avAntes?1:7)&&ERRO.test(d)&&igual>=2)break;if(i>=1&&fecharAviso()){await pausa(500);break}if(i>=14&&campo())break;continue}
+  if(antes===null&&igual>=2&&!campo())return t;
+  if(t!==antes&&igual>=2&&(antes!==null||i>=6))return t;
+  if(i>=1&&fecharAviso()){await pausa(500);break}
+  if(i>=5&&d&&d!==avAntes&&igual>=4)break;const f=campo();if(i>=4&&igual>=3&&f&&!f.value)break;if(i>=(d!==avAntes?2:6)&&ERRO.test(d))break}
+ return total()}
+// texto ao redor do campo, para ler a resposta da loja
+const aviso=()=>{const f=campo();return f?(f.closest('form,section,fieldset,[role=dialog]')||f.parentElement?.parentElement)?.innerText||'':''};
+async function esgotou(cod,antes,t0){
+ const d=aviso(),t=total();if(d===antes||(t!==null&&t<t0-.009))return;
+ if(!/cupom[^.\n]{0,60}(esgotad|expirad|encerrad)|(esgotad|expirad|encerrad)[^.\n]{0,40}cupom/i.test(d))return;
+ const {esgotados=[]}=await chrome.storage.local.get('esgotados');const id=chave(loja)+':'+cod;await chrome.storage.local.set({esgotados:[...esgotados.filter(x=>x.id&&x.id!==id),{id,em:Date.now()}].slice(-500)});
+ const i=lista.findIndex(c=>c.cod===cod);if(i>=0){lista.splice(i,1);linhas();avisar({contagem:lista.length})}}
+async function aplicar(cod){
+ if(!campo()&&tirar())await retirar();const f=await achar();if(!f)return false;digitar(f,cod);
+ let b;for(let i=0;i<6&&!(b=botaoAplicar(f));i++)await pausa(200);
+ if(!b&&tirar()){await retirar();const g=await achar();if(!g)return false;digitar(g,cod);for(let i=0;i<6&&!(b=botaoAplicar(g));i++)await pausa(200)}
+ if(!b)return false;b.click();return true}
+
+// Interface: aba na lateral, painel de cupons e janela de teste no carrinho
+const el=document.createElement('div');el.style.cssText='all:initial;position:fixed;z-index:2147483647;top:0;left:0;width:0;height:0';
+const R=el.attachShadow({mode:'open'});
+const LOGO='<svg class="lg" width="38" height="31" viewBox="0 0 42 34" aria-hidden="true"><path d="M4 2h34a3 3 0 0 1 3 3v7a5 5 0 0 0 0 10v7a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-7a5 5 0 0 0 0-10V5a3 3 0 0 1 3-3z" fill="#ff5436"/><path d="M27.2 11.4A8.3 8.3 0 1 0 27.2 22.6" fill="none" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/><circle cx="21" cy="17" r="2.300" fill="#fff"/></svg>';
+const SERRA='<svg class="sr" viewBox="0 0 420 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60V34h34l7-20h46l8 20h62l5-12h34l6 12h60l9-26h52l10 26h40l6-14h41v40z" fill="#93203a"/><path d="M0 60V42c30-2 48 0 62 3l10-25h34l11 26c50 4 96 3 150-1l12-31h44l13 32c30 2 58 0 84-3v17z" fill="#3b1549"/><path d="M0 60v-9c70-8 130-6 210-1s150 3 210-4v14z" fill="#0d1440"/></svg>';
+const CENA=`<div id="cena" aria-hidden="true"><svg class="cm" viewBox="0 0 460 236"><defs>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0b33"/><stop offset=".42" stop-color="#5c1238"/><stop offset=".78" stop-color="#c4392f"/><stop offset="1" stop-color="#ff9b57"/></linearGradient>
+<radialGradient id="g2"><stop offset="0" stop-color="#ffc07a" stop-opacity=".85"/><stop offset=".55" stop-color="#ff7f45" stop-opacity=".35"/><stop offset="1" stop-color="#ff7f45" stop-opacity="0"/></radialGradient>
+<radialGradient id="g3"><stop offset=".36" stop-color="#141a45"/><stop offset=".7" stop-color="#090d2b"/><stop offset=".97" stop-color="#121844"/><stop offset="1" stop-color="#2c356f"/></radialGradient>
+</defs>
+<path fill="url(#g1)" d="M0 0h460v236H0z"/>
+<g fill="#ffe7cf"><circle cx="38" cy="78" r="1"/><circle cx="92" cy="34" r="1.300" opacity=".8"/><circle cx="131" cy="58" r=".8" opacity=".6"/><circle cx="318" cy="30" r="1" opacity=".7"/><circle cx="371" cy="62" r="1.400"/><circle cx="424" cy="88" r=".9" opacity=".7"/><circle cx="402" cy="122" r=".8" opacity=".5"/><circle cx="60" cy="126" r=".9" opacity=".5"/><circle cx="196" cy="26" r=".8" opacity=".6"/></g>
+<circle cx="230" cy="204" r="205" fill="url(#g2)"/>
+<g id="disco"><circle cx="230" cy="204" r="112" fill="url(#g3)"/><g fill="none" stroke="#39437f" stroke-width=".6" opacity=".75"><circle cx="230" cy="204" r="107"/><circle cx="230" cy="204" r="101.500"/><circle cx="230" cy="204" r="97"/><circle cx="230" cy="204" r="92"/><circle cx="230" cy="204" r="86.500"/><circle cx="230" cy="204" r="82"/><circle cx="230" cy="204" r="76"/><circle cx="230" cy="204" r="71"/><circle cx="230" cy="204" r="66"/><circle cx="230" cy="204" r="60"/><circle cx="230" cy="204" r="55"/></g>
+
+</g>
+<g id="arco" fill="none" stroke-linecap="round"><path d="M92 204a138 138 0 0 1 276 0" stroke="#ffe7cf" stroke-opacity=".22" stroke-width="2"/><path id="anda" d="M92 204a138 138 0 0 1 276 0" pathLength="100" stroke="#ffe3c2" stroke-width="3" stroke-dasharray="0 100"/><g id="sol"><circle cx="92" cy="204" r="11" fill="#ffe3c2" fill-opacity=".22"/><circle cx="92" cy="204" r="5" fill="#fff5e6"/></g></g>
+</svg><i id="brilho"></i><svg id="rotulo" viewBox="184 158 92 92"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a50"/><stop offset="1" stop-color="#e2432a"/></linearGradient><path id="rot" d="M230 170a34 34 0 0 1 0 68a34 34 0 0 1 0-68"/></defs><g><circle cx="230" cy="204" r="46" fill="url(#g4)"/><circle cx="230" cy="204" r="42.500" fill="none" stroke="#5a1208" stroke-opacity=".35" stroke-width=".8"/><text font-family="Cartaz,Impact,sans-serif" font-size="10" fill="#3c0b04" textLength="212" lengthAdjust="spacing"><textPath href="#rot" textLength="212" lengthAdjust="spacing">Cupons do Campbell   Cupons do Campbell   </textPath></text></g><circle cx="230" cy="204" r="5" fill="#120b2c"/><circle cx="230" cy="204" r="5" fill="none" stroke="#ffb48a" stroke-opacity=".5"/></svg><svg class="cm" viewBox="0 0 460 236"><defs><linearGradient id="g6" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a1c3b"/><stop offset="1" stop-color="#4a1440"/></linearGradient><linearGradient id="g7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d1145"/><stop offset="1" stop-color="#110b2e"/></linearGradient></defs><path fill="url(#g6)" d="M0 236v-44l24-3 9-25h58l8 24 40 3 10 6 58 2 14-5h52l18 6 44-3 9-21 6-3h47l9 25 54 4v34z"/>
+<path fill="url(#g7)" d="M0 236v-22l36-5 12-3 11-27 5-3h39l11 31 48 6 72 3 66-5 42 1 13-36 5-2h32l13 35 55 5v22z"/></svg></div>`;
+R.innerHTML=`<style>*{box-sizing:border-box;font-family:'DM Sans',system-ui,sans-serif}[hidden]{display:none!important}p{margin:0}
+button{cursor:pointer;border:0;border-radius:8px;font-weight:700;font-size:14px;min-height:40px;padding:8px 14px}button:hover{filter:brightness(1.1)}
+button:focus-visible,a:focus-visible{outline:3px solid #9cc4ff;outline-offset:2px}.v{background:#ff5436;color:#1f0500}.n{background:#1b2568;color:#fff}.l{background:none;color:#c8d0f5;font-weight:500}
+.tt,#mini b,li b,#jt,#jv{font-family:Cartaz,Impact,'Arial Narrow',sans-serif;font-weight:400}
+.d{border-radius:50%;background:radial-gradient(circle closest-side,#080d2c 0 5%,#0000 6%),radial-gradient(circle closest-side,#ff5436 0 var(--l,38%),#0000 calc(var(--l,38%) + 2%)),conic-gradient(from 15deg,#fff0 0 6%,#fff4 13%,#fff0 20% 54%,#fff4 63%,#fff0 71%),repeating-radial-gradient(circle closest-side,#0a0f33 0 3.200%,#1f2865 4% 4.600%)}
+#mini{position:fixed;right:0;top:36%;display:flex;flex-direction:column;align-items:center;gap:7px;background:linear-gradient(#a82032,#3b1549 58%,#0d1440);color:#fff;border-radius:14px 0 0 14px;padding:12px 11px 11px;box-shadow:0 6px 22px #0008;font-size:13px;line-height:1.2;width:80px}
+#mini b{--l:66%;width:56px;height:56px;display:grid;place-items:center;font-size:21px;line-height:1;color:#1f0500;border-radius:50%;background:radial-gradient(circle closest-side,#ff5436 0 var(--l),#0000 calc(var(--l) + 3%)),conic-gradient(from 15deg,#fff0 0 6%,#fff6 13%,#fff0 20% 54%,#fff6 63%,#fff0 71%),#0a0f33;transition:transform .5s}#mini:hover b{transform:rotate(18deg)}
+#cx{position:fixed;right:0;top:0;height:100vh;width:min(370px,100vw);background:#0d1440;color:#fff;box-shadow:-8px 0 40px #0008;display:flex;flex-direction:column}
+header{position:relative;overflow:hidden;flex:none;height:132px;padding:12px 10px 0 16px;background:radial-gradient(70% 100% at 70% 100%,#ff8a4a,#ff8a4a00),linear-gradient(#7d1535,#d23a2d)}header>*{position:relative}
+header .hl{display:flex;align-items:center;gap:10px}header .hl span{flex:1;font-size:21px;line-height:1.1}header button{background:#080d2c;color:#fff}
+header .d{position:absolute;width:150px;height:150px;right:62px;top:62px}.sr{position:absolute!important;left:0;bottom:-1px;width:100%;height:46px;display:block}
+.c{padding:14px 16px}#msg{font-size:15px;line-height:1.4;margin-bottom:12px}#nv{margin-top:10px;background:#ffd9b8;color:#1f0500;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4}#dg{margin-top:10px;font-size:11px;line-height:1.4;color:#c8d0f5;overflow-wrap:anywhere;user-select:text}#go{width:100%;min-height:48px;font-size:15px}
+ul{list-style:none;margin:0;padding:2px 16px 10px;flex:1;overflow:auto}li{position:relative;background:linear-gradient(90deg,#c22b2f 12px,#fff 12px);color:#0d1440;border-radius:9px;padding:9px 12px 11px 26px;margin-bottom:9px;display:flex;gap:10px;align-items:center}li::before{content:"";position:absolute;left:12px;top:0;bottom:0;border-left:2px dashed #fff}
+li div{flex:1;min-width:0;font-size:13px;line-height:1.4;overflow-wrap:anywhere}li b{display:block;font-size:24px;line-height:1.2}li a{color:#1d2f8f;font-weight:600}li i{font-style:normal;font-weight:700}
+#cx>footer{display:flex;align-items:center;justify-content:space-between}#vs{color:#c8d0f5;font-size:12px;padding-right:8px}#mi{font-style:normal;font-weight:700;font-size:12px;line-height:1.15;text-align:center;background:#ff5436;color:#1f0500;border-radius:7px;padding:4px 5px;width:100%}
+.ab{display:flex;gap:6px;padding:0 16px 10px;flex:none}.ab button{flex:1;min-height:40px;padding:6px 8px;background:#1b2568;color:#c8d0f5}.ab button[aria-selected=true]{background:#fff;color:#0d1440}
+#it{flex:1;overflow:auto;padding:0 16px 12px}#it .g{margin-bottom:16px}#it .gh{display:flex;gap:10px;align-items:center;margin-bottom:8px}#it .gh div{flex:1;min-width:0;font-size:13px;line-height:1.35;color:#c8d0f5}#it .gh strong{display:block;color:#fff;font-size:15px;overflow-wrap:anywhere}#it .gh button{min-height:36px;padding:6px 12px}
+#it a.p{display:flex;gap:10px;align-items:center;background:#fff;color:#0d1440;border-radius:9px;padding:8px 10px;margin-bottom:6px;text-decoration:none;font-size:13px;line-height:1.35}#it a.p:hover{background:#eef1ff}#it a.p img{width:48px;height:48px;object-fit:contain;flex:none}#it a.p>span{flex:1;min-width:0}#it .nm{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#it .pr{display:block;font-weight:700;margin-top:2px}#it .pr s{font-weight:400;color:#566}#it .pr i{font-style:normal;font-weight:500;color:#445}
+#it .mais{width:100%;background:#1b2568;color:#fff;margin-top:2px}#it .vz{font-size:14px;line-height:1.45;color:#c8d0f5}
+#cx>footer{padding:6px 10px;border-top:1px solid #3d4a9a}
+#fd{position:fixed;inset:0;background:radial-gradient(circle at 50% 42%,#1c0b33d9,#05030ff2);display:grid;place-items:center;padding:16px}
+#jn{position:relative;overflow:auto;background:linear-gradient(#110b2e,#0b0922);color:#fff;border-radius:22px;width:min(460px,100%);max-height:calc(100vh - 24px);text-align:center;box-shadow:0 0 0 1px #ffd9b026,0 40px 90px -20px #000,0 12px 30px #0007}
+#cena{position:relative;height:236px;overflow:hidden;container-type:inline-size}#cena .cm{position:absolute;left:50%;bottom:0;width:460px;height:236px;margin-left:-230px}#cena::after{content:"";position:absolute;inset:auto 0 -1px;height:3px;background:#110b2e}#brilho{position:absolute;left:50%;bottom:-80px;width:224px;height:224px;margin-left:-112px;border-radius:50%;background:conic-gradient(from -78deg,#fff0 0deg,#ffd9b044 26deg,#fff5 38deg,#ffd9b033 50deg,#fff0 80deg 98deg,#ffd9b026 122deg,#ffffff30 132deg,#fff0 162deg 360deg);-webkit-mask:radial-gradient(closest-side,#0000 43%,#000 44% 97%,#0000 98%);mask:radial-gradient(closest-side,#0000 43%,#000 44% 97%,#0000 98%)}#cena #rotulo{position:absolute;left:50%;bottom:-14px;width:92px;height:92px;margin-left:-46px;will-change:transform}#topo{position:absolute;left:18px;right:20px;top:16px;display:flex;align-items:center;gap:10px;font-size:14px;color:#ffe7cf}#topo .lg{width:32px;height:26px;flex:none}#topo span{margin-left:auto;font-weight:500}
+#jn{isolation:isolate}.gira #rotulo{animation:g 5s linear infinite}@keyframes g{to{transform:rotate(1turn)}}#sol{transform-origin:230px 204px;transition:transform .6s cubic-bezier(.3,.7,.3,1)}#anda{transition:stroke-dasharray .6s cubic-bezier(.3,.7,.3,1)}.so #arco{display:none}.bom #sol{display:none}
+.jc{padding:20px 34px 30px}#jt{font-size:34px;line-height:1.14;margin:0;color:#fff7ec;text-wrap:balance}#js{color:#b9b3d6;font-size:15px;line-height:1.5;margin-top:8px;overflow-wrap:anywhere;text-wrap:balance}
+#tk{display:flex;align-items:stretch;height:84px;margin:20px 0 0;color:#1c0b33;-webkit-mask:radial-gradient(10px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(10px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;mask:radial-gradient(10px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(10px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;border-radius:10px;overflow:hidden}
+#tk>div{display:grid;place-items:center;align-content:center}#cd{flex:1;min-width:0;background:linear-gradient(100deg,#ffe9cf,#fff6ea 55%,#ffe4c6);padding:0 22px;overflow:hidden}#cd b{font:400 34px/1.15 Cartaz,Impact,'Arial Narrow',sans-serif;letter-spacing:.5px;white-space:nowrap}#cd.troca b{animation:t .28s ease-out}@keyframes t{from{transform:translateY(14px);opacity:0}}
+#ct{flex:none;width:104px;background:linear-gradient(160deg,#ff7a50,#e2432a);border-left:2px dashed #fff6ea;font-size:13px;line-height:1.25;color:#2b0702;font-weight:500}#ct b{font:400 32px/1.1 Cartaz,Impact,'Arial Narrow',sans-serif}
+#in{display:flex;margin:18px 0 0;padding:0}#in div{flex:1;padding:0 10px}#in div+div{border-left:1px solid #ffd9b02e}#in dt{font-size:13px;color:#9d96c2;line-height:1.4}#in dd{margin:2px 0 0;font-size:16px;font-weight:600;color:#ffe7cf;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#in s{color:#9d96c2;font-weight:400}
+#jv{font-size:66px;line-height:1.08;margin:6px 0 0;color:#ffd9b0}#jn .ac{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}#jn .ac button{min-height:48px;padding-inline:28px;font-size:15px;border-radius:12px}#ok{background:linear-gradient(#ff7a50,#ee4d31);width:100%}#pa{background:none;color:#ffe7cf;box-shadow:inset 0 0 0 1px #ffd9b04d}#pa:hover{background:#ffd9b014;filter:none}
+@media(max-height:760px){#cena{height:184px}#tk{margin-top:16px}#jn .ac{margin-top:18px}.jc{padding-bottom:22px}}@media(max-height:600px){#cena{height:150px}#cena .cm{bottom:-42px}#cena #rotulo{bottom:-56px}#brilho{bottom:-122px}}@media(max-height:660px){.jc{padding-block:14px 18px}#jn .ac{margin-top:16px}#tk{height:68px;margin-top:14px}#jv{font-size:48px}}@media(max-width:420px){.jc{padding-inline:20px}#jt{font-size:29px}#lj{display:none}#ct{width:88px}#ct b{font-size:26px}#jv{font-size:54px}}@media(prefers-reduced-motion:reduce){#mini b,#sol,#anda{transition:none}.gira #rotulo,#cd.troca b{animation:none}}</style>
+<button id="mini"><b></b><span></span><em id="mi" hidden></em></button>
+<div id="cx" role="region" aria-label="Cupons do Campbell" hidden><header><div class="d"></div>${SERRA}<div class="hl">${LOGO}<span class="tt">Cupons do Campbell</span><button id="x">Fechar</button></div></header><div class="c"><p id="msg" role="status"></p><button id="go" class="v">Testar cupons</button><p id="nv" hidden></p><p id="dg" hidden></p></div><div class="ab" role="tablist"><button id="t1" role="tab" aria-selected="true">Cupons</button><button id="t2" role="tab" aria-selected="false">Itens com cupom</button></div><ul></ul><div id="it" role="tabpanel" hidden></div><footer><button id="mu" class="l">Não mostrar nesta loja</button><small id="vs"></small></footer></div>
+<div id="fd" hidden><div id="jn" role="dialog" aria-modal="true" aria-labelledby="jt">${CENA}<div id="topo">${LOGO}<span id="lj"></span></div><div class="jc"><p id="jt"></p><p id="jv" hidden></p><p id="js" role="status"></p><div id="tk" hidden><div id="cd"><b></b></div><div id="ct"><b></b><span></span></div></div><dl id="in" hidden><div><dt></dt><dd></dd></div><div><dt></dt><dd></dd></div></dl><div class="ac"><button id="ok" class="v" hidden>Continuar a compra</button><button id="pa">Parar</button></div></div></div></div>`;
+document.documentElement.append(el);
+const $=s=>R.querySelector(s),plural=n=>n===1?'cupom':'cupons';
+const aba=n=>{$('.c').hidden=n===2;$('.ab').style.paddingTop=n===2?'14px':'';$('ul').hidden=n!==1;$('#it').hidden=n!==2;$('#t1').setAttribute('aria-selected',n===1);$('#t2').setAttribute('aria-selected',n===2)};
+const mostrar=a=>{$('#cx').hidden=!a;$('#mini').hidden=a};
+const dizer=t=>{$('#msg').textContent=t};
+// p: andamento de 0 a 100, ou nada quando terminou. x: cupom na tela e os dois dados embaixo dele
+const janela=(t,s,p,x)=>{const anda=p!==undefined,J=$('#jn');$('#fd').hidden=false;$('#lj').textContent=loja;$('#jt').textContent=t;$('#js').textContent=s;$('#js').hidden=!s;
+ J.classList.toggle('gira',anda);J.classList.toggle('so',!anda&&!x);J.classList.toggle('bom',!anda&&!!x);const v=anda?p:100;$('#anda').style.strokeDasharray=v+' 100';$('#anda').style.opacity=v?1:0;$('#sol').style.transform=`rotate(${v*1.8}deg)`;
+ $('#tk').hidden=!x?.cod;if(x?.cod){$('#ct b').textContent=x.num;const c=$('#cd'),b=c.firstElementChild;if(b.textContent!==x.cod){b.textContent=x.cod;b.style.fontSize='';const cabe=c.clientWidth-40,tem=b.offsetWidth;if(tem>cabe)b.style.fontSize=Math.max(14,Math.floor(parseFloat(getComputedStyle(b).fontSize)*cabe/tem))+'px';c.classList.remove('troca');void c.offsetWidth;c.classList.add('troca')}$('#ct b').textContent=x.num;$('#ct span').textContent=x.leg}
+ $('#in').hidden=!x?.info;if(x?.info)[...$('#in').querySelectorAll('div')].forEach((d,i)=>{d.children[0].textContent=x.info[i][0];d.children[1].replaceChildren(...[].concat(x.info[i][1]))});
+ $('#jv').hidden=true;$('#ok').hidden=anda;$('#pa').hidden=!anda};
+function linhas(){$('#mini b').textContent=lista.length;$('#mini span').textContent=plural(lista.length);$('#mini').setAttribute('aria-label',lista.length+' '+plural(lista.length)+' para '+loja+'. Abrir');
+ $('ul').replaceChildren(...lista.map(c=>{const li=document.createElement('li'),d=document.createElement('div'),b=document.createElement('b'),i=document.createElement('i'),k=document.createElement('button');
+ b.textContent=c.desc;i.textContent=c.cod;d.append(b,c.tit||'',document.createElement('br'),i);k.className='v';k.textContent='Copiar';
+ k.onclick=async()=>{try{await navigator.clipboard.writeText(c.cod);k.textContent='Copiado'}catch{k.textContent=c.cod}};if(/^https:\/\//.test(c.url||'')){const a=document.createElement('a');a.href=c.url;a.textContent='Ver produtos';d.append(' ',a)}li.append(d,k);return li}))}
+$('#vs').textContent='Versão '+chrome.runtime.getManifest().version;linhas();dizer(lista.length+' '+plural(lista.length)+' para '+loja+'. No carrinho, eu testo os códigos e deixo o melhor.');
+let rodando=false,parar=false;
+try{chrome.runtime.sendMessage('versao').then(v=>{if(v){$('#nv').hidden=false;$('#nv').textContent='A versão '+v+' já está na pasta. Feche e abra o navegador para usar.'}}).catch(()=>{})}catch{}
+$('#mini').onclick=()=>mostrar(true);$('#x').onclick=()=>mostrar(false);
+$('#ok').onclick=()=>{$('#fd').hidden=true};$('#pa').onclick=()=>{parar=true;const o=ler();if(o.run)gravar({...o,run:{...o.run,volta:1}});$('#js').hidden=false;$('#js').textContent='Parando depois deste código…'};
+$('#mu').onclick=async()=>{await chrome.storage.local.set({mudas:[...cfg.mudas,chave(loja)]});el.remove();parar=true};
+$('#go').onclick=()=>testar();$('#t1').onclick=()=>aba(1);$('#t2').onclick=()=>{aba(2);desenha()};
+
+// valor máximo que o cupom pode dar nesta compra: 0 se o mínimo não foi atingido, Infinity se a descrição não diz
+const din=x=>+x.replace(/\.(?=\d{3})/g,'').replace(',','.').replace(/[.,]$/,'');
+function maximo(c,base){const t=c.tit||'',min=t.match(/acima de R\$ ?(\d[\d.,]*)/i),lim=t.match(/at[ée] R\$ ?(\d[\d.,]*)/i),p=(c.desc||'').match(/(\d+) ?%/),v=(c.desc||'').match(/R\$ ?(\d[\d.,]*)/);
+ if(min&&din(min[1])>base*1.2)return 0;  // folga: o total pode já ter desconto do Pix
+ if(v)return din(v[1]);if(p)return Math.min(base*1.2*p[1]/100,lim?din(lim[1]):Infinity);return Infinity}
+// fecha a tela do cupom e volta para onde o total aparece
+async function voltar(e){
+ if(total()!==null)return true;
+ const f=campo(true);let d=null;for(let p=f?.parentElement;p&&p.tagName!=='BODY';p=p.parentElement)if(p.getAttribute('role')==='dialog'||getComputedStyle(p).position==='fixed'){d=p;break}
+ const b=d&&botoes(d).find(x=>/^(fechar|voltar|cancelar|close|x|×)$/i.test(rotulo(x)));if(b){b.click();await pausa(1500);if(total()!==null)return true}
+ if(location.href!==e.url&&history.length>1){history.back();for(let i=0;i<10;i++){await pausa(400);if(total()!==null)return true}}
+ if(new URL(e.url).origin===location.origin){location.href=e.url;await pausa(15000)}
+ return total()!==null}
+const pronto=async ms=>{for(let i=0;i<ms/400;i++){if(total()!==null||campo())return true;await pausa(400)}return false};
+
+function visto(){const c=x=>String(x||'').replace(/\s+/g,' ').replace(/\d{3,}/g,'#').slice(0,26),L=abrir(),q=[...document.querySelectorAll('iframe')].filter(aparece);
+ return ['v'+chrome.runtime.getManifest().version,'tela '+location.pathname.slice(0,44),'total '+(total()??'não'),'link '+(L?L.tagName+' '+c((L.getAttribute('href')||'').split('?')[0]):'não'),'campo '+(campo()?'sim':'não'),
+  'entradas '+(todos('input,textarea,[contenteditable=true]').filter(aparece).filter(e=>!/radio|checkbox|hidden/.test(e.type)).slice(0,5).map(e=>c([e.type,e.name||e.id,e.placeholder||e.getAttribute('aria-label')].join('/'))).join(', ')||'nenhuma'),
+  'janela '+(todos('[role=dialog],[aria-modal=true],dialog[open]').filter(aparece).slice(0,2).map(d=>c(d.innerText)+' ['+botoes(d).slice(0,4).map(b=>c(rotulo(b))).join('; ')+']').join(', ')||'nenhuma'),
+  'quadros '+(q.map(f=>{try{return f.contentDocument?'mesmo site':'outro site'}catch{return 'outro site'}}).join(', ')||'nenhum')].join(' | ')}
+const ajuda=()=>{const o=$('#dg');o.hidden=false;o.textContent='Detalhes: '+visto()};
+
+async function testar(auto){
+ if(rodando)return;
+ let e=ler().run;const salva=()=>{e.em=Date.now();gravar({...ler(),run:e,feito:Date.now()})},larga=()=>gravar({...ler(),run:null});
+ if(e&&!(Date.now()-e.em<9e4)){larga();e=null;if(auto)return}
+ const nova=!e;
+ if(nova){
+  amplo=!auto||chave(loja)==='aliexpress';rodando=true;
+  const falhou=m=>{if(!auto)ajuda();rodando=false;larga();$('#fd').hidden=true;if(!auto){aba(1);mostrar(true);dizer(m)}};
+  const t0=total(),base=()=>lista.filter(c=>!/brinde|amostra|mimo/i.test(c.desc)).filter(c=>!/\b(no|pelo) app\b|aplicativo/i.test(c.tit||'')||/\bsite\b/i.test(c.tit));  // cupom só do app não funciona aqui
+  if(t0===null)return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
+  // tira os que pedem um valor maior que o da compra e começa pelos que podem descontar mais
+  const boa=base().map(c=>[c,maximo(c,t0)]).filter(x=>x[1]>0).sort((a,b)=>(b[1]===Infinity?-1:b[1])-(a[1]===Infinity?-1:a[1])).slice(0,40),fora=base().length-boa.length;
+  if(!boa.length)return falhou('Nenhum cupom desta loja vale para uma compra de '+real(t0)+'. Todos pedem um valor maior.');
+  if(!auto&&!campo()&&!tirar()){mostrar(false);janela('Procurando o melhor cupom','Abrindo o campo de cupom',0)}
+  e={cods:boa.map(x=>x[0].cod),max:boa.map(x=>x[1]===Infinity?-1:x[1]),fora,ja:'',i:0,ini:Date.now(),base:t0,res:{},pend:null,atual:null,amplo,url:location.href};
+  salva(); // abrir o campo pode trocar de página
+  if(!(tirar()||await achar()))return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
+  // se já existe um cupom no carrinho, ele entra no teste e volta se for o melhor
+  const ja=aplicado()?.cod??null;
+  if(ja!==null&&!/^[\w-]{3,40}$/.test(ja))return falhou('Este carrinho já tem um cupom. Remova-o e toque em Testar cupons para eu comparar os outros.');
+  if(ja){const k=e.cods.findIndex(c=>c.toUpperCase()===ja.toUpperCase());if(k>=0){e.cods.splice(k,1);e.max.splice(k,1)}e.cods.unshift(ja);e.max.unshift(-1);e.ja=ja;e.base=null}}
+ amplo=!!e.amplo;rodando=true;parar=false;mostrar(false);$('#dg').hidden=true;
+ // melhor desconto até aqui e quanto falta, pela média do que já foi testado
+ const ficha=c=>{const [m,v]=Object.entries(e.res||{}).sort((a,b)=>a[1]-b[1])[0]||[],ach=m&&e.base-v>.009,feitos=Object.keys(e.res||{}).length,seg=feitos>2?Math.ceil((Date.now()-e.ini)/feitos*(e.cods.length-e.i)/1000):0;
+  return {cod:c,num:Math.min(e.i+1,e.cods.length),leg:'de '+e.cods.length,info:[['Melhor até agora',ach?'-'+real(e.base-v)+' com '+m:'Nenhum ainda'],['Tempo restante',seg?seg>75?'Uns '+Math.round(seg/60)+' min':'Até '+Math.ceil(seg/5)*5+' s':'Calculando']]}};
+ const passo=c=>janela('Procurando o melhor cupom','',Math.round(e.i/e.cods.length*100),ficha(c));
+ // t null: a loja não saiu da tela do cupom, então o código não valeu. preso: desconto que já estava lá e não saiu
+ const anota=t=>{if(e.preso!=null&&(t===null||t>=e.preso-.009)){e.res[e.pend]=e.base}else{e.res[e.pend]=t??e.base;e.atual=t!==null&&t<e.base-.009?e.pend:null}e.pend=null};
+ if(!nova){if(e.pend&&!e.fim)passo(e.pend);else janela(e.fim?'Aplicando o melhor cupom':'Procurando o melhor cupom',e.fim?'':'Abrindo o campo de cupom',Math.round(e.i/e.cods.length*100)); // a loja recarregou ou trocou de página
+  if(!await pronto(noCarrinho()?9000:3000)){larga();rodando=false;$('#fd').hidden=true;return}}
+ if(e.base===null){janela('Procurando o melhor cupom','Preparando o carrinho',0);salva();if(e.ja)await retirar();e.base=total();salva()}
+ if(e.pend){for(let i=0;i<5&&!nova;i++){await pausa(400);const t=total();if(t!==null?t<e.base-.009&&i>0:ERRO.test(aviso()))break}anota(total());e.i++;salva()}
+ const melhor=()=>Object.values(e.res).reduce((a,t)=>Math.max(a,e.base-t),0);
+ while(e.i<e.cods.length&&!parar&&!e.fim&&!e.volta){
+  // pula o que não pode descontar mais do que o melhor já achado
+  const g=melhor();if(g>.009&&e.max[e.i]>=0&&e.max[e.i]<=g+.009){e.corte=1;e.i++;continue}
+  const cod=e.cods[e.i];passo(cod);
+  if(e.atual||tirar()){const a=e.atual;salva();await retirar();const t=total();e.preso=t!==null&&t<e.base-.009?t:null;e.atual=e.preso!=null?a:null}
+  const antes=total(),av=aviso();
+  if(!campo()){salva();if(!await achar()){if(antes!==null||!await voltar(e)||!await achar())break}}
+  e.pend=cod;salva();
+  if(!await aplicar(cod)){e.pend=null;break}
+  anota(await esperar(total()===null?null:antes,av));await esgotou(cod,av,antes??0);e.i++;salva();
+  // a loja pediu para parar: respeito e uso o melhor até aqui
+  if(LIMITE.test(aviso())||docs().some(d=>[...d.querySelectorAll('[role=dialog],[role=alert]')].some(x=>LIMITE.test(x.innerText||'')))){e.limite=1;break}}
+ if(total()===null&&!e.fim){e.volta=1;salva();janela('Procurando o melhor cupom','Voltando ao pagamento',100);await voltar(e)}
+ const [m,v]=Object.entries(e.res).sort((a,b)=>a[1]-b[1])[0]||[];
+ let fim,sub;
+ if(m&&v<e.base-.009){
+  // abrir o campo pode recarregar a página: conto as tentativas para nunca ficar indo e voltando
+  if(e.atual!==m&&(e.fim||0)<3){{const f=ficha(m);janela('Aplicando o melhor cupom','',100,{...f,num:'-'+Math.round((e.base-v)/e.base*100)+'%',leg:'OFF',info:null})}e.fim=(e.fim||0)+1;e.i=e.cods.length;salva();if(e.atual&&total()!==null){await retirar();e.preso=null}const a=total();await achar();const av=aviso();e.pend=m;salva();if(await aplicar(m)){anota(await esperar(total()===null?null:a,av));salva()}else e.pend=null}
+  if(total()===null){e.fim=3;salva();await voltar(e)}
+  const t=total();
+  if(t!==null&&t<e.base-.009){const era=e.ja&&m.toUpperCase()===e.ja.toUpperCase();fim=era?'Seu cupom já era o melhor':'Melhor cupom aplicado';sub=`${m}. O total foi de ${real(e.base)} para ${real(t)}. ${e.corte?'Os que faltavam não descontariam mais. ':''}Confira antes de pagar.`;{const de=document.createElement('s');de.textContent=real(e.base);janela(fim,(e.corte?'Os que faltavam não descontariam mais. ':'')+'Confira antes de pagar.',undefined,{cod:m,num:'-'+Math.max(1,Math.round((e.base-t)/e.base*100))+'%',leg:'OFF',info:[['Antes',[de]],['Com o cupom',real(t)]]});$('#jv').hidden=false;$('#jv').textContent='-'+real(e.base-t)}
+   if(!era){const {economias=[]}=await chrome.storage.local.get('economias');await chrome.storage.local.set({economias:[...economias.filter(x=>!(x.loja===loja&&Date.now()-x.em<36e5)),{loja,cod:m,v:Math.round((e.base-t)*100)/100,em:Date.now()}].slice(-200)})}}
+  else{fim='Não ficou aplicado';sub=`O melhor foi ${m}. Cole o código no carrinho.`}}
+ else if(e.limite){fim='A loja pediu uma pausa';sub='Ela limitou as tentativas de cupom. Espere alguns minutos e toque em Testar cupons de novo.'}
+ else if(parar){fim='Teste interrompido';sub='Confira o carrinho antes de pagar.'}
+ else if(Object.keys(e.res).length){fim='Nenhum cupom serviu desta vez';sub=`Testei ${Object.keys(e.res).length} ${plural(Object.keys(e.res).length)} e nenhum baixou o total desta compra.`+(e.fora>0?` Outros ${e.fora} pedem um valor maior ou só valem no app.`:'')}
+ else{ajuda();fim='Não consegui testar aqui';sub='Copie um código na aba lateral e cole no carrinho.'}
+ if($('#jt').textContent!==fim)janela(fim,sub);dizer(fim+'. '+sub);
+ gravar({...ler(),run:null,feito:Date.now()});rodando=false;$('#go').textContent='Testar de novo'}
+
+// Itens com cupom: lê as páginas de cupom da própria loja e mostra os produtos que participam
+const HORA=36e5,itens=new Map(); // produto -> {nome, preco, url, foto, cupons:[]}
+let vistos=[],tela=[],abertos={},desenhado='',buscando=false,abriu=false;
+const abre=async()=>(await chrome.storage.local.get({itens:{}})).itens;
+const guarda=async(u,l)=>{const t=await abre();t[u]={em:Date.now(),l:l.slice(0,120)};for(const k in t)if(Date.now()-t[k].em>7*24*HORA)delete t[k];try{await chrome.storage.local.set({itens:t})}catch{}};
+// só conta como lista de participantes a página que é de um cupom só. Página geral de cupons não prova nada
+const comLista=()=>lista.filter(c=>{try{const u=new URL(c.url);return raiz(u.hostname)===raiz(host)&&u.pathname.length>1&&!/^\/(m\/)?(cupo(m|ns)[\w-]*|quero-cupom|baixe-o-app)\/?$/i.test(u.pathname)&&lista.filter(x=>x.url===c.url).length===1}catch{return false}});
+function junta(t){itens.clear();for(const c of comLista())for(const p of t[c.url]?.l||[]){const a=itens.get(p.k)||{...p,cupons:[]};if(!a.cupons.includes(c))a.cupons.push(c);a.preco=a.preco||p.preco;itens.set(p.k,a)}}
+// preço com o cupom: null quando a descrição não basta para calcular
+function comCupom(c,p){if(!p)return null;const t=c.tit||'',min=t.match(/acima de R\$ ?(\d[\d.,]*)/i),lim=t.match(/at[ée] R\$ ?(\d[\d.,]*)/i),q=(c.desc||'').match(/(\d+) ?%/),v=(c.desc||'').match(/R\$ ?(\d[\d.,]*)/);
+ if(min&&p<din(min[1]))return {falta:din(min[1])};if(/^at[ée]/i.test(c.desc))return null;const d=v?din(v[1]):q?Math.min(p*q[1]/100,lim?din(lim[1]):Infinity):0;return d>0&&d<p?{por:p-d}:null}
+const no=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+function linhaItem(p,c){const a=no('a','p'),s=no('span'),pr=no('span','pr');a.href=p.url;if(/^https:/.test(p.foto||'')){const f=no('img');f.src=p.foto;f.alt='';f.loading='lazy';f.onerror=()=>f.remove();a.append(f)}
+ const k=c&&comCupom(c,p.preco);if(k?.por){pr.append(no('s','',real(p.preco)),' cerca de '+real(k.por)+' com cupom')}else{pr.textContent=p.preco?real(p.preco):'Ver preço na loja';if(k?.falta)pr.append(no('i','',' (o cupom pede '+real(k.falta)+')'))}
+ s.append(no('span','nm',p.nome),pr);if(p.selo)s.append(no('span','pr',p.selo));a.append(s);return a}
+function grupo(id,titulo,sub,l,c){const g=no('div','g'),h=no('div','gh'),d=no('div'),n=abertos[id]?l.length:4;d.append(no('strong','',titulo),sub);h.append(d);
+ if(c){const b=no('button','v','Copiar');b.onclick=async()=>{try{await navigator.clipboard.writeText(c.cod);b.textContent='Copiado'}catch{b.textContent=c.cod}};h.append(b)}
+ g.append(h,...l.slice(0,n).map(p=>linhaItem(p,c)));if(l.length>n){const b=no('button','mais','Ver mais '+(l.length-n));b.onclick=()=>{abertos[id]=true;desenha(true)};g.append(b)}return g}
+const sitetodo=()=>lista.filter(c=>/quase todo o site|em todo o site|^acima de R\$ ?[\d.,]+$/i.test(c.tit||'')&&!/\bapp\b/i.test(c.tit));
+function desenha(ja){
+ const G=[],aqui=itens.get(chaveItem(location.href));
+ for(const c of new Set([...comLista(),...[...itens.values()].flatMap(p=>p.cupons)])){const l=[...itens.values()].filter(p=>p.cupons.includes(c)).sort((a,b)=>!!comCupom(c,a.preco)?.falta-!!comCupom(c,b.preco)?.falta||(b===aqui)-(a===aqui));if(l.length)G.push([c.cod,`${c.cod}: ${c.desc}`,`${c.tit}. ${l.length} ${l.length===1?'item':'itens'}`,l,c])}
+ if(aqui)G.sort((a,b)=>b[3].includes(aqui)-a[3].includes(aqui)); // o cupom do produto aberto vem primeiro
+ if(vistos.length)G.unshift(['_v','Marcados pela loja','Nesta página, a própria loja mostra cupom nestes itens',vistos,null]);
+ // lojas que não publicam a lista: cupons que valem em quase todo o site, pelo preço do item na tela
+ if(!itens.size&&tela.length)for(const c of sitetodo().slice(0,4)){const l=tela.filter(p=>comCupom(c,p.preco)?.por&&!vistos.some(v=>v.k===p.k)).slice(0,30);if(l.length)G.push(['s'+c.cod,`${c.cod}: ${c.desc}`,`${c.tit}. Pode valer nestes itens da página`,l,c])}
+ const certos=new Set([...itens.keys(),...vistos.map(p=>p.k)]).size,n=certos||new Set(G.flatMap(g=>g[3].map(p=>p.k))).size;
+ $('#mi').hidden=!n;$('#mi').textContent=aqui?'Este item tem cupom':n+(n===1?' item':' itens');$('#t2').textContent='Itens com cupom'+(n?` (${n})`:'');
+ const ass=JSON.stringify([G.map(g=>[g[0],g[3].length]),abertos,aqui?.k,buscando]);if(!ja&&ass===desenhado)return n;desenhado=ass;
+ const cab=[];if(aqui){const v=no('p','vz','Este produto aceita '+aqui.cupons.map(c=>c.cod).join(', ')+'.');v.style.marginBottom='12px';cab.push(v)}
+ $('#it').replaceChildren(...cab,...(G.length?G.map(g=>grupo(...g)):[no('p','vz',buscando?'Procurando os itens que participam…':'Esta loja não publica a lista de itens de cada cupom. Na aba Cupons, toque em Ver produtos.')]));
+ return n}
+// melhor cupom para um preço: primeiro os que não são de primeira compra, depois o que desconta mais
+function melhorCupom(l,p){return l.filter(c=>!/\b(no|pelo) app\b|aplicativo/i.test(c.tit||'')).map(c=>({c,k:comCupom(c,p),um:/primeira/i.test(c.tit||'')})).filter(x=>x.k?.por).sort((a,b)=>a.um-b.um||a.k.por-b.k.por)[0]}
+const curto=n=>real(n).replace(/,00$/,'').replace(/\s/g,' ');
+// bloco do preço dentro do cartão, para a etiqueta entrar logo abaixo dele
+function blocoPreco(raizEl,preco){let a=null;
+ for(const e of raizEl.querySelectorAll('span,div,p,strong,b,ins,h2,h3,h4')){const b=e.textContent||'';if(b.length>60||!/R\$/.test(b)||e.closest('del,s,strike,[data-cc]')||!aparece(e))continue;
+  const m=textoItem(e).replace(/ \| /g,' ').trim().match(/^R\$ ?([\d.,]+)(?: ?(?:desconto:? ?)?-? ?\d+ ?%(?: OFF)?)?$/i);if(m&&Math.abs(valor(m[1])-preco)<.011){a=e;break}}
+ return a&&sobe(a,raizEl)}
+// sobe até o bloco inteiro do preço, para a etiqueta ficar embaixo e não ao lado
+function sobe(a,raizEl){
+ for(let i=0;i<6&&a.parentElement&&a.parentElement!==raizEl;i++){const q=a.parentElement,s=getComputedStyle(q),linha=(/flex/.test(s.display)&&!/^column/.test(s.flexDirection))||/^inline/.test(s.display)||/^inline/.test(getComputedStyle(a).display);if(!linha||(q.textContent||'').length>170)break;a=q}
+ return a}
+function etiqueta(raizEl,preco,por,texto,ancora){
+ if(raizEl.querySelector('[data-cc="preco"]')||!(por>0&&por<preco))return;const a=ancora?sobe(ancora,raizEl):blocoPreco(raizEl,preco);if(!a)return;
+ const d=document.createElement('div'),f='all:initial;display:inline-block;font:700 13px/1.3 "DM Sans",system-ui,sans-serif;border-radius:4px;padding:3px 7px;margin:0 5px 4px 0;white-space:normal;';d.dataset.cc='preco';d.style.cssText='all:initial;display:block;margin:5px 0 3px;max-width:100%;pointer-events:none;flex-basis:100%';
+ const x=document.createElement('span'),y=document.createElement('span'),o=preco-por,q=Math.round(o/preco*100);
+ x.style.cssText=f+'background:#d6e6ff;color:#1f4fb8';x.textContent=curto(por)+' '+texto;
+ y.style.cssText=f+'background:#00a650;color:#fff';y.textContent=(q>0?q+'% OFF, ':'')+'-'+curto(o);d.append(x,y);a.insertAdjacentElement('afterend',d);
+ // cartão de altura fixa: deixo crescer o necessário
+ if(raizEl.scrollHeight>raizEl.clientHeight+2&&raizEl.clientHeight>120){raizEl.style.minHeight=raizEl.clientHeight+'px';raizEl.style.height='auto';raizEl.style.maxHeight='none'}
+ // cartão de altura fixa que cortaria a etiqueta: tiro, e fica só o selo de cima
+ const r=d.getBoundingClientRect(),c=raizEl.getBoundingClientRect();if(/hidden|clip/.test(getComputedStyle(raizEl).overflow)&&r.bottom>c.bottom+2)d.remove()}
+function precos(){if(!cfg.precos)return;const geral=sitetodo().filter(c=>!/primeira/i.test(c.tit));
+ for(const p of tela){if(!p.preco)continue;const q=itens.get(p.k),v=vistos.find(x=>x.k===p.k);
+  // a loja já mostra o preço com cupom: digo quanto isso desconta
+  const l=v&&p.texto.replace(/ \| /g,' ').match(/R\$ ?([\d.,]+) com cupom/i);if(l){etiqueta(p.cartao,p.preco,valor(l[1]),'com o cupom da loja');continue}
+  const m=q&&melhorCupom(q.cupons,p.preco);if(m){etiqueta(p.cartao,p.preco,m.k.por,(m.um?'na 1ª compra com ':'com ')+m.c.cod);continue}
+  if(q||v||itens.size)continue;const g=melhorCupom(geral,p.preco);if(g)etiqueta(p.cartao,p.preco,g.k.por,'se valer '+g.c.cod)}
+ // página do produto: o preço em destaque
+ const eu=chaveItem(location.href),q=itens.get(eu);if(!q&&!(EHPROD.test(location.pathname)||/\/MLB-?\d/i.test(location.pathname)))return;
+ const h=[...document.querySelectorAll('h1')].find(aparece);if(!h)return;let alvo=null,tam=17;
+ for(const e of document.querySelectorAll('span,div,p,strong,b,h2,h3,h4')){const b=e.textContent||'';if(b.length>40||!/R\$/.test(b)||e.closest('del,s,strike,[data-cc],a[href],nav,header,footer')||!aparece(e))continue;const t=textoItem(e).replace(/ \| /g,' ').trim();if(!/^R\$ ?[\d.,]+$/.test(t))continue;
+  const y=e.getBoundingClientRect().top+scrollY;if(y>1400)continue;const f=Math.max(...[e,...e.querySelectorAll('*')].map(x=>parseFloat(getComputedStyle(x).fontSize)||0));if(f>tam){tam=f;alvo={e,v:valor(t.replace(/R\$ ?/,''))}}}
+ // preço em contador animado, que não expõe o número: leio nos dados da página
+ if(!alvo){const e=[...document.querySelectorAll('*')].find(x=>x.tagName.includes('-')&&x.shadowRoot&&/price|number-flow|preco/i.test(x.tagName)&&aparece(x)&&x.getBoundingClientRect().top+scrollY<1400&&parseFloat(getComputedStyle(x).fontSize)>17),d=e&&dados(document,location.href).find(x=>x.k===eu);if(d)alvo={e,v:d.preco,solto:true}}
+ if(!alvo||!(alvo.v>1))return;const m=q?melhorCupom(q.cupons,alvo.v):itens.size?null:melhorCupom(geral,alvo.v);if(!m)return;
+ if(document.querySelector('[data-cc="preco"][data-eu]'))return;let c=alvo.e;for(let i=0;i<5;i++){const q=c.parentElement;if(!q||q.tagName==='BODY'||q.querySelector('[data-cc="preco"]'))break;c=q}
+ etiqueta(c,alvo.v,m.k.por,(q?(m.um?'na 1ª compra com ':'com '):'se valer ')+m.c.cod,alvo.solto?alvo.e:undefined);const n=c.querySelector('[data-cc="preco"]');if(n)n.dataset.eu='1'}
+// selo nos produtos da página
+function selos(){tela=cartoes(document,location.href,300);vistos=[];
+ for(const p of tela){
+  // etiqueta da loja com o código do cupom: ligo o item a ele
+  const e=!itens.has(p.k)&&p.texto.match(/cupom:?[\s|]*([A-Z0-9][A-Z0-9-]{4,24})\b/i),d=e&&/^[A-Z0-9-]+$/.test(e[1])&&lista.find(c=>c.cod.toUpperCase()===e[1]);if(d)itens.set(p.k,{k:p.k,nome:p.nome,preco:p.preco,url:p.url,foto:p.foto,cupons:[d],tela:true});
+  const q=itens.get(p.k),m=!q&&p.texto.match(/(?:\d+% OFF |R\$ ?[\d.,]+ (?:OFF )?)?(?:com )?cupom\b(?: de)?(?: \|)?(?: (?:\d+%|R\$ ?[\d.,]+)(?: OFF)?)?/i);
+  if(m)vistos.push({k:p.k,nome:p.nome,preco:p.preco,url:p.url,foto:p.foto,selo:m[0].replace(/\s*\|\s*/g,' ').trim().slice(0,40)});
+  if(!q||p.cartao.dataset.ccSelo)continue;const r=p.cartao.getBoundingClientRect();if(r.width<110||r.height<110||r.width>700)continue;
+  p.cartao.dataset.ccSelo='1';if(getComputedStyle(p.cartao).position==='static')p.cartao.style.position='relative';
+  const s=document.createElement('span');s.dataset.cc='selo';s.textContent=`Cupom ${q.cupons[0].cod}: ${q.cupons[0].desc}`;s.style.cssText='all:initial;position:absolute;top:6px;left:6px;z-index:4;max-width:calc(100% - 12px);box-sizing:border-box;background:#ff5436;color:#1f0500;font:700 12px/1.3 "DM Sans",system-ui,sans-serif;padding:4px 8px;border-radius:7px;pointer-events:none;box-shadow:0 2px 6px #0004';p.cartao.append(s)}
+ precos()}
+async function procurar(){
+ const l=[...new Set(comLista().map(c=>c.url))],t=await abre(),mostra=()=>{junta(t);selos();desenha();abrirSozinha()};
+ // lista que só aparece montada na tela: aprendo quando a pessoa abre a página do cupom
+ const aprende=async()=>{const u=l.find(u=>{const x=new URL(u);return x.pathname.replace(/\/$/,'')===location.pathname.replace(/\/$/,'')&&(!x.search||location.search.includes(x.search.slice(1)))});if(u&&!t[u]?.l.length&&tela.length>2){t[u]={em:Date.now(),l:tela.map(({cartao,texto,...p})=>p)};await guarda(u,t[u].l);mostra()}};
+ const velhas=l.filter(u=>new URL(u).hostname===host&&!(t[u]&&Date.now()-t[u].em<(t[u].l.length?8:3)*HORA)).slice(0,30);
+ buscando=!!velhas.length;mostra();
+ for(const u of velhas){if(!el.isConnected)return;try{const r=await fetch(u,{priority:'low'});if(r.ok){const p=participantes(await r.text(),r.url||u);t[u]={em:Date.now(),l:p};await guarda(u,p);mostra()}else if(r.status===403||r.status===429)break}catch{}await pausa(700)}
+ buscando=false;mostra();await aprende();
+ let fila;new MutationObserver(()=>{clearTimeout(fila);fila=setTimeout(async()=>{if(rodando||!el.isConnected)return;selos();desenha();abrirSozinha();await aprende()},1500)}).observe(document.body,{childList:true,subtree:true})}
+// abre a aba de itens ao entrar na loja, uma vez a cada 3 horas
+async function abrirSozinha(){
+ if(abriu||!cfg.abrir||noCarrinho()||innerWidth<900||rodando||!$('#cx').hidden||!desenha())return;abriu=true;
+ const {entrou={}}=await chrome.storage.local.get('entrou');if(Date.now()-(entrou[chave(loja)]||0)<3*HORA)return;
+ await chrome.storage.local.set({entrou:{...entrou,[chave(loja)]:Date.now()}});aba(2);mostrar(true)}
+if(!noCarrinho())setTimeout(()=>procurar(),600);
+
+if(ler().run)return testar(true);
+let ultima='';
+setInterval(()=>{ // lojas que trocam de página sem recarregar
+ if(!cfg.auto||rodando||!el.isConnected||!noCarrinho()||location.href===ultima||Date.now()-(ler().feito||0)<6e5)return;
+ if(total()!==null&&(campo()||abrir()||tirar()||(chave(loja)==='aliexpress'&&portas().length))){ultima=location.href;testar(true)}},1500);
+})();
+
+};
+window.CCS=()=>[...document.documentElement.children].find(e=>e.shadowRoot?.querySelector("#jn"))?.shadowRoot;
+window.CCT=async(seg=26,novo=true)=>{if(!CCS()){CCI();await new Promise(r=>setTimeout(r,1500))}const h=CCS();if(!h)return "sem caixa";if(novo){h.querySelector("#mini").click();h.querySelector("#go").click()}const L=[],t0=Date.now();
+ while(Date.now()-t0<seg*1000){await new Promise(r=>setTimeout(r,400));const a=h.querySelector("#jt").textContent,c=h.querySelector("#tk").hidden?"":h.querySelector("#cd b").textContent+" "+h.querySelector("#ct b").textContent,s=h.querySelector("#js").hidden?"":h.querySelector("#js").textContent,x=[a,c,s].filter(Boolean).join(" | ");if(L.at(-1)!==x)L.push(x);if((!h.querySelector("#ok").hidden&&!h.querySelector("#fd").hidden)||(!h.querySelector("#cx").hidden&&h.querySelector("#fd").hidden&&Date.now()-t0>1500))break}
+ return {url:location.pathname,L:L.slice(-14),valor:h.querySelector("#jv").hidden?"":h.querySelector("#jv").textContent,info:h.querySelector("#in").hidden?"":h.querySelector("#in").innerText.replace(/\\n+/g," "),msg:h.querySelector("#msg").textContent,dg:h.querySelector("#dg").hidden?"":h.querySelector("#dg").textContent}};
