@@ -617,10 +617,10 @@ function resumo(){const t=([...document.querySelectorAll('[class*="resum" i],[cl
 async function caixas(){
  rodando=true;parar=false;vigiar(true);mostrar(false);$('#dg').hidden=true;$('#jv').hidden=true;janela('Procurando o melhor cupom','Conferindo o carrinho',0);
  const calma=async a=>{await ate(()=>{const r=resumo();return (r&&r.firme&&(r.v!==a.v||r.g!==a.g))||todosBotoes().some(b=>/^ok$/i.test(rotulo(b)))},3000,60);const ok=todosBotoes().find(b=>/^ok$/i.test(rotulo(b)));if(ok){ok.click();await ate(()=>!todosBotoes().includes(ok),1200)}await ate(()=>{const r=resumo();return r&&r.firme},2500);await pausa(120);return resumo()||a};
- const cod=e=>e.dataset.strCupom||e.dataset.key||'cupom',textoBv=b=>{let p=b;for(let i=0;i<4&&p&&!/boas-vindas/i.test(p.innerText||'');i++)p=p.parentElement;return ((p?.innerText||'').match(/\b(?=[A-Z0-9-]*[A-Z])[A-Z0-9-]{5,24}\b/)||[''])[0]};
+ const cod=e=>e.dataset.strCupom||e.dataset.key||'cupom',blocoBv=b=>{let p=b;for(let i=0;i<4&&p&&!/boas-vindas/i.test(p.innerText||'');i++)p=p.parentElement;return p?.innerText||''},textoBv=b=>{return (blocoBv(b).match(/\b(?=[A-Z0-9-]*[A-Z])[A-Z0-9-]{5,24}\b/)||[''])[0]};
  let r=resumo();const base=r.v+r.g;let bom=[],n=0,bv='';const tira=boasVindas(/^remover$/i);
  if(tira){bv=textoBv(tira);const v=r.g;tira.click();r=await calma(r);bom=[[bv,v]]}
- await ate(()=>boasVindas(/^aplicar$/i),900);const bt=boasVindas(/^aplicar$/i),pc=+((bt?.closest('div')?.parentElement?.innerText||'').match(/(\d+) ?% ?OFF/i)||[])[1]||0,vale=Math.max(bom[0]?.[1]||0,base*pc/100); // quanto o de boas-vindas dá
+ await ate(()=>boasVindas(/^aplicar$/i),900);const bt=boasVindas(/^aplicar$/i),pc=+((bt?blocoBv(bt):'').match(/(\d+) ?% ?OFF/i)||[])[1]||0,vale=Math.max(bom[0]?.[1]||0,base*pc/100); // quanto o de boas-vindas dá
  const L=caixinhas(),tot=L.length+1,mostra=(c,i)=>janela('Procurando o melhor cupom','',Math.round(i/tot*100),{cod:c,num:n+' de '+tot,leg:'testados',info:[['Melhor até agora',r.g>.009?'-'+real(r.g):bom[0]?.[1]>.009?'-'+real(bom[0][1])+' com '+bom[0][0]:'Nenhum ainda'],['Neste carrinho',L.length+(L.length===1?' cupom':' cupons')+' de produto']]});
  const certas=[];
  for(let i=0;i<L.length&&!parar;i++){const c=cod(L[i]);n++;mostra(c,i);const e=caixinhas().find(e=>e.dataset.idproduto===L[i].dataset.idproduto&&cod(e)===c);if(!e)continue;if(!e.checked){const a=r.g;e.click();r=await calma(r);if(r.g<=a+.009)continue}certas.push(c)}
