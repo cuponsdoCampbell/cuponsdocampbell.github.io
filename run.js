@@ -620,13 +620,14 @@ async function caixas(){
  const cod=e=>e.dataset.strCupom||e.dataset.key||'cupom',textoBv=b=>{let p=b;for(let i=0;i<4&&p&&!/boas-vindas/i.test(p.innerText||'');i++)p=p.parentElement;return ((p?.innerText||'').match(/\b(?=[A-Z0-9-]*[A-Z])[A-Z0-9-]{5,24}\b/)||[''])[0]};
  let r=resumo();const base=r.v+r.g;let bom=[],n=0,bv='';const tira=boasVindas(/^remover$/i);
  if(tira){bv=textoBv(tira);const v=r.g;tira.click();r=await calma(r);bom=[[bv,v]]}
+ await ate(()=>boasVindas(/^aplicar$/i),900);const bt=boasVindas(/^aplicar$/i),pc=+((bt?.closest('div')?.parentElement?.innerText||'').match(/(\d+) ?% ?OFF/i)||[])[1]||0,vale=Math.max(bom[0]?.[1]||0,base*pc/100); // quanto o de boas-vindas dá
  const L=caixinhas(),tot=L.length+1,mostra=(c,i)=>janela('Procurando o melhor cupom','',Math.round(i/tot*100),{cod:c,num:n+' de '+tot,leg:'testados',info:[['Melhor até agora',r.g>.009?'-'+real(r.g):bom[0]?.[1]>.009?'-'+real(bom[0][1])+' com '+bom[0][0]:'Nenhum ainda'],['Neste carrinho',L.length+(L.length===1?' cupom':' cupons')+' de produto']]});
  const certas=[];
  for(let i=0;i<L.length&&!parar;i++){const c=cod(L[i]);n++;mostra(c,i);const e=caixinhas().find(e=>e.dataset.idproduto===L[i].dataset.idproduto&&cod(e)===c);if(!e)continue;if(!e.checked){const a=r.g;e.click();r=await calma(r);if(r.g<=a+.009)continue}certas.push(c)}
  const soma=r.g;
  // o cupom do pedido não soma com os dos produtos: comparo os dois
  if(!parar){const limpa=async()=>{for(const e of caixinhas().filter(e=>e.checked)){const x=caixinhas().find(y=>y.dataset.idproduto===e.dataset.idproduto);if(x?.checked){x.click();r=await calma(r)}}};
-  let b=boasVindas(/^aplicar$/i);if(!b&&soma>.009&&(bom[0]?.[1]||0)>soma+.009){await limpa();b=await ate(()=>boasVindas(/^aplicar$/i),1500)}
+  let b=null;if(soma<=.009)b=boasVindas(/^aplicar$/i);else if(vale>soma+.009){await limpa();b=await ate(()=>boasVindas(/^aplicar$/i),2500)}
   if(b){bv=textoBv(b);n++;mostra(bv,tot-1);b.click();r=await calma(r);if(r.g<=soma+.009){boasVindas(/^remover$/i)?.click();r=await calma(r)}}}
  const final=r.g,qual=final>soma+.009?bv:certas.length>2?certas.length+' cupons':certas.join(' + ');vigiar(false);rodando=false;gravar({...ler(),run:null,feito:Date.now()});$('#go').textContent='Testar de novo';
  if(final>.009){const de=no('s','',real(base));janela('Melhor cupom aplicado','Confira antes de pagar.',undefined,{cod:qual,num:'-'+Math.max(1,Math.round(final/base*100))+'%',leg:'OFF',info:[['Antes',[de]],['Com o cupom',real(base-final)]]});$('#jv').hidden=false;$('#jv').textContent='-'+real(final);
