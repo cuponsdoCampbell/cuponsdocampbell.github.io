@@ -614,7 +614,7 @@ async function testar(auto){
  if(e&&!(Date.now()-e.em<9e4)){larga();e=null;if(auto)return}
  const nova=!e;
  if(nova){
-  amplo=!auto||chave(loja)==='aliexpress';rodando=true;
+  amplo=true;rodando=true;
   const falhou=m=>{vigiar(false);if(!auto)ajuda();rodando=false;larga();$('#fd').hidden=true;if(!auto){aba(1);mostrar(true);dizer(m)}};
   let t0=total(),longe=false;if(t0===null&&!auto&&VTEX.test(host)){rodando=true;try{const o=await pedido();if(o.items?.length&&o.value>0){t0=o.value/100;longe=true}}catch{}}
   const base=()=>lista.filter(c=>!/brinde|amostra|mimo/i.test(c.desc)).filter(c=>!/\b(no|pelo) app\b|aplicativo/i.test(c.tit||'')||/\bsite\b/i.test(c.tit));  // cupom só do app não funciona aqui
@@ -790,7 +790,7 @@ if(ler().fim)contar(ler().fim);
 if(ler().run)return testar(true);
 setInterval(()=>{ // lojas que trocam de página sem recarregar
  if(!cfg.auto||rodando||!el.isConnected||!noCarrinho()||location.href===ultima||Date.now()-(ler().feito||0)<6e5)return;
- if((total()!==null||caixinhas().length)&&(campo()||abrir()||tirar()||caixinhas().length||(chave(loja)==='aliexpress'&&portas().length))){ultima=location.href;testar(true)}},700);
+ if((total()!==null||caixinhas().length)&&(campo()||abrir()||tirar()||caixinhas().length||portas().length)){ultima=location.href;testar(true)}},700);
 })();
 
 };
