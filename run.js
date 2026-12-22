@@ -545,7 +545,10 @@ async function turbo(e,cod){
  // quase tudo "aceito" quer dizer que não sei ler esta loja: volto a testar um por um
  if(talvez.length>Math.max(6,vai.length*.6)){for(const c of vai)delete e.res[c];e.turbo=2;return false}
  const ord=vai.filter(c=>talvez.includes(c)).concat(pede?[]:falta),M=Object.fromEntries(e.cods.map((c,i)=>[c,[e.max[i],e.pr[i]]]));
- if(talvez.length)e.atual=null;e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res),sob=resto.filter(c=>!vai.includes(c)&&!ord.includes(c));e.cods=[...antes,...neg,...ord,...sob];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
+ if(talvez.length)e.atual=null;
+ // em algumas lojas um código recusado tira o que estava valendo: o bom é sempre o último pedido. Se não voltar igual, aplico pela tela
+ else if(boa){const fc=[];await repete(x.d,x.q,cod,[cod],1,o=>fc.push(o));const F=fc[0]?.tx!==undefined&&assina(fc[0].tx,cod);if(!F||fc[0].st>=300||[...F.fr.keys()].some(y=>!A.fr.has(y))||novos(F,A,fora))e.atual=null}
+e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res),sob=resto.filter(c=>!vai.includes(c)&&!ord.includes(c));e.cods=[...antes,...neg,...ord,...sob];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
 
 // Interface: aba na lateral, painel de cupons e janela de teste no carrinho
 const el=document.createElement('div');el.style.cssText='all:initial;position:fixed;z-index:2147483647;top:0;left:0;width:0;height:0';
