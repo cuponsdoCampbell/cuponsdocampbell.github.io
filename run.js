@@ -681,7 +681,8 @@ async function testar(auto){
 const HORA=36e5,itens=new Map(); // produto -> {nome, preco, url, foto, cupons:[]}
 let vistos=[],tela=[],abertos={},desenhado='',buscando=false,abriu=false;
 const abre=async()=>(await chrome.storage.local.get({itens:{}})).itens;
-const guarda=async(u,l)=>{const t=await abre();t[u]={em:Date.now(),l:l.slice(0,120),n:l.n||0,ks:l.slice(0,400).map(p=>p.k)};novas++;for(const k in t)if(Date.now()-t[k].em>7*24*HORA)delete t[k];try{await chrome.storage.local.set({itens:t})}catch{}};
+let vez=Promise.resolve();const guarda=(u,l)=>vez=vez.then(()=>grava1(u,l)); // uma gravação por vez
+const grava1=async(u,l)=>{const t=await abre();t[u]={em:Date.now(),l:l.slice(0,120),n:l.n||0,ks:l.slice(0,400).map(p=>p.k)};novas++;for(const k in t)if(Date.now()-t[k].em>7*24*HORA)delete t[k];try{await chrome.storage.local.set({itens:t})}catch{}};
 // só conta como lista de participantes a página que é de um cupom só. Página geral de cupons não prova nada
 const comLista=()=>lista.filter(c=>{try{const u=new URL(c.url);return raiz(u.hostname)===raiz(host)&&u.pathname.length>1&&!/^\/(m\/)?(cupo(m|ns)[\w-]*|quero-cupom|baixe-o-app)\/?$/i.test(u.pathname)&&lista.filter(x=>x.url===c.url).length===1}catch{return false}});
 function junta(t){itens.clear();for(const c of comLista())for(const p of t[c.url]?.l||[]){const a=itens.get(p.k)||{...p,cupons:[]};if(!a.cupons.includes(c))a.cupons.push(c);a.preco=a.preco||p.preco;itens.set(p.k,a)}}
