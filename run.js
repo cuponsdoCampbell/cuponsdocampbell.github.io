@@ -544,7 +544,7 @@ async function turbo(e,cod){
  // quase tudo "aceito" quer dizer que não sei ler esta loja: volto a testar um por um
  if(talvez.length>Math.max(6,vai.length*.6)){for(const c of vai)delete e.res[c];e.turbo=2;return false}
  const ord=vai.filter(c=>talvez.includes(c)).concat(pede?[]:falta),M=Object.fromEntries(e.cods.map((c,i)=>[c,[e.max[i],e.pr[i]]]));
- e.fora+=gg>.009?0:nao;if(gg>.009&&nao)e.corte=1;if(talvez.length)e.atual=null;e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res),sob=resto.filter(c=>!vai.includes(c)&&!ord.includes(c));e.cods=[...antes,...neg,...ord,...sob];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
+ if(talvez.length)e.atual=null;e.ver=ord.slice();const antes=e.cods.slice(0,e.i),neg=vai.filter(c=>c in e.res),sob=resto.filter(c=>!vai.includes(c)&&!ord.includes(c));e.cods=[...antes,...neg,...ord,...sob];e.max=e.cods.map(c=>M[c][0]);e.pr=e.cods.map(c=>talvez.includes(c)?3:M[c][1]);e.i=antes.length+neg.length;return true}
 
 // Interface: aba na lateral, painel de cupons e janela de teste no carrinho
 const el=document.createElement('div');el.style.cssText='all:initial;position:fixed;z-index:2147483647;top:0;left:0;width:0;height:0';
@@ -758,7 +758,7 @@ async function testar(auto){
  while(e.i<e.cods.length&&!parar&&!e.fim&&!e.volta){
   // pula o que não pode descontar mais do que o melhor já achado
   await reordena(e);const g=melhor();if(g>.009&&((e.max[e.i]>=0&&e.max[e.i]<=g+.009)||e.pr?.[e.i]<=1)){e.corte=1;e.i++;continue}
-  if(e.pr?.[e.i]===-1&&Object.keys(e.res).length>3){e.fora++;e.i++;continue} // a lista deste cupom não tem o que está no carrinho
+  if(e.pr?.[e.i]===-1&&(e.turbo===1||Object.keys(e.res).length>3)){e.fora++;e.i++;continue} // a lista deste cupom não tem o que está no carrinho
   // o total baixou depois do prazo: o desconto é do código anterior
   {const u=e.cods[e.i-1],t=total();if(u&&e.res[u]===e.base&&!e.atual&&e.preso==null&&t!==null&&t<e.base-.009){e.res[u]=t;e.atual=u}}
   const cod=e.cods[e.i];passo(cod);
