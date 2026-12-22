@@ -533,8 +533,9 @@ async function turbo(e,cod){
  const ct=[];await repete(x.d,x.q,cod,x.r?[cod]:[cod,cod],1,o=>ct.push(o));const [a,b]=x.r?[x.r,ct[0]]:ct;if(!a||!b||a.st!==b.st||!b.tx||b.st===429||(b.st>=300&&b.st<400))return false;
  const A=assina(a.tx,cod),B=assina(b.tx,cod),fora=new Set();for(const [k,v] of B.ev)if([...v].some(y=>!A.ev.get(k)?.has(y)))fora.add(k);const firme=A.n===B.n;
  if(!firme&&!([...A.fr.keys()].every(y=>B.fr.has(y))&&Math.abs(A.n.length-B.n.length)<A.n.length*.03+60))return false;
+ const bs=new Set([e.base.toFixed(2),String(e.base),String(Math.round(e.base*100))]),comTotal=[...A.ev.values()].some(v=>[...v].some(y=>bs.has(y))); // a resposta traz o carrinho com o total
  const tela2=norma(docs().map(d=>d.body?.innerText||'').join(' '),cod),viva=[...A.fr.keys()].filter(y=>b.tx.length<4000||tela2.includes(norma(y,cod))); // a recusa de verdade: está na tela, ou a resposta é curta
- if(boa?[...B.fr.keys()].some(y=>!A.fr.has(y)):(!viva.length&&b.st<400)||(!x.r&&b.st!==200))return false; // a resposta não diz que recusou: não dá para confiar nela
+ if(boa?[...B.fr.keys()].some(y=>!A.fr.has(y)):(!viva.length&&b.st<400&&!comTotal)||(!x.r&&b.st!==200))return false; // a resposta não diz que recusou: não dá para confiar nela
  const gg=e.base-Math.min(e.base,...Object.values(e.res)),pula=i=>e.pr?.[i]===-1||(gg>.009&&((e.max[i]>=0&&e.max[i]<=gg+.009)||e.pr?.[i]<=1)),resto=e.cods.slice(e.i),vai=resto.filter((c,i)=>!pula(e.i+i)),nao=resto.length-vai.length,talvez=[],feitos0=Object.keys(e.res).length;let f=0;if(vai.length<(boa?1:2))return outra();
  const pede=await repete(x.d,x.q,cod,vai,8,o=>{f++;janela('Procurando o melhor cupom','',Math.round((e.i+f)/e.cods.length*100),{cod:o.c,num:feitos0+f,leg:'de '+(feitos0+vai.length),info:[['Já conferidos',feitos0+f+' '+plural(feitos0+f)],['Aceitos pela loja',talvez.length||'Nenhum ainda']]});
   if(o.st===429||o.st===503)return;if(!o.tx){talvez.push(o.c);return}const S=assina(o.tx,o.c),frN=[...S.fr.keys()].filter(y=>!A.fr.has(y)&&!B.fr.has(y));
