@@ -315,7 +315,7 @@ const real=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 // a loja pode abrir o cupom em um quadro da mesma origem: procuro nele também
 const docs=()=>{const d=[document];for(const f of document.querySelectorAll('iframe'))try{if(f.contentDocument?.body&&aparece(f))d.push(f.contentDocument)}catch{}return d};
 const todos=q=>docs().flatMap(d=>[...d.querySelectorAll(q)]);
-const noCarrinho=()=>/cart|carrinho|sacola|checkout|basket|\/bag|pagamento|payment|trade\/confirm|finaliza/i.test(location.pathname+location.hash+location.hostname);
+const noCarrinho=()=>/cart|carrinho|sacola|checkout|basket|\/bag|pagamento|payment|trade\/confirm|finaliza|\/entrega\.obj/i.test(location.pathname+location.hash+location.hostname);
 const aparece=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'},visivel=e=>aparece(e)&&!e.disabled&&e.getAttribute('aria-disabled')!=='true';
 const rotulo=e=>(e.innerText||(e.tagName==='INPUT'?e.value:'')||e.getAttribute('aria-label')||(e.getAttribute('aria-labelledby')||'').split(' ').map(i=>i&&e.ownerDocument.getElementById(i)?.innerText||'').join(' ')).replace(/\s+/g,' ').trim();
 
@@ -610,8 +610,31 @@ async function contar(f,ja){gravar({...ler(),fim:null});if(Date.now()-f.em>6e4)r
  else{mostrar(false);if(f.limite)janela('A loja pediu uma pausa','Ela limitou as tentativas de cupom. Espere alguns minutos e toque em Testar cupons de novo.');else janela('Nenhum cupom serviu desta vez',`Testei ${f.n} ${plural(f.n)} e nenhum baixou o total desta compra.`+(f.fora>0?` Outros ${f.fora} são de outros produtos, pedem um valor maior ou só valem no app.`:''))}
  dizer($('#jt').textContent+'. '+$('#js').textContent)}
 
+// Loja sem campo de código: cada produto tem a própria caixinha de cupom, e pode haver um cupom de boas-vindas para o pedido
+const caixinhas=()=>[...document.querySelectorAll('input[type=checkbox][data-str-cupom]')].filter(aparece);
+const boasVindas=x=>[...document.querySelectorAll('button,a,span')].filter(aparece).find(b=>{if(!x.test(rotulo(b)))return false;for(let p=b.parentElement,i=0;i<4&&p;i++,p=p.parentElement){const t=p.innerText||'';if(t.length>160)return false;if(/boas-vindas/i.test(t))return true}return false});
+function resumo(){const t=([...document.querySelectorAll('[class*="resum" i],[class*="summary" i]')].filter(aparece).map(e=>e.innerText||'').find(t=>/R\$/.test(t))||'').replace(/\s+/g,' '),m=t.match(/R\$ ?([\d.]+,\d{2})\s*(?:\d+% OFF)?\s*com desconto/i),g=t.match(/Você economizou R\$ ?([\d.]+,\d{2})/);return m?{v:din(m[1]),g:g?din(g[1]):0,firme:!/aguarde/i.test(t)}:null}
+async function caixas(){
+ rodando=true;parar=false;vigiar(true);mostrar(false);$('#dg').hidden=true;$('#jv').hidden=true;janela('Procurando o melhor cupom','Conferindo o carrinho',0);
+ const calma=async a=>{await ate(()=>{const r=resumo();return (r&&r.firme&&(r.v!==a.v||r.g!==a.g))||todosBotoes().some(b=>/^ok$/i.test(rotulo(b)))},3000,60);const ok=todosBotoes().find(b=>/^ok$/i.test(rotulo(b)));if(ok){ok.click();await ate(()=>!todosBotoes().includes(ok),1200)}await ate(()=>{const r=resumo();return r&&r.firme},2500);await pausa(120);return resumo()||a};
+ const cod=e=>e.dataset.strCupom||e.dataset.key||'cupom',textoBv=b=>{let p=b;for(let i=0;i<4&&p&&!/boas-vindas/i.test(p.innerText||'');i++)p=p.parentElement;return ((p?.innerText||'').match(/\b(?=[A-Z0-9-]*[A-Z])[A-Z0-9-]{5,24}\b/)||[''])[0]};
+ let r=resumo();const base=r.v+r.g;let bom=[],n=0,bv='';const tira=boasVindas(/^remover$/i);
+ if(tira){bv=textoBv(tira);const v=r.g;tira.click();r=await calma(r);bom=[[bv,v]]}
+ const L=caixinhas(),tot=L.length+1,mostra=(c,i)=>janela('Procurando o melhor cupom','',Math.round(i/tot*100),{cod:c,num:n+' de '+tot,leg:'testados',info:[['Melhor até agora',r.g>.009?'-'+real(r.g):bom[0]?.[1]>.009?'-'+real(bom[0][1])+' com '+bom[0][0]:'Nenhum ainda'],['Neste carrinho',L.length+(L.length===1?' cupom':' cupons')+' de produto']]});
+ const certas=[];
+ for(let i=0;i<L.length&&!parar;i++){const c=cod(L[i]);n++;mostra(c,i);const e=caixinhas().find(e=>e.dataset.idproduto===L[i].dataset.idproduto&&cod(e)===c);if(!e)continue;if(!e.checked){const a=r.g;e.click();r=await calma(r);if(r.g<=a+.009)continue}certas.push(c)}
+ const soma=r.g;
+ // o cupom do pedido não soma com os dos produtos: comparo os dois
+ if(!parar){const limpa=async()=>{for(const e of caixinhas().filter(e=>e.checked)){const x=caixinhas().find(y=>y.dataset.idproduto===e.dataset.idproduto);if(x?.checked){x.click();r=await calma(r)}}};
+  let b=boasVindas(/^aplicar$/i);if(!b&&soma>.009&&(bom[0]?.[1]||0)>soma+.009){await limpa();b=await ate(()=>boasVindas(/^aplicar$/i),1500)}
+  if(b){bv=textoBv(b);n++;mostra(bv,tot-1);b.click();r=await calma(r);if(r.g<=soma+.009){boasVindas(/^remover$/i)?.click();r=await calma(r)}}}
+ const final=r.g,qual=final>soma+.009?bv:certas.length>2?certas.length+' cupons':certas.join(' + ');vigiar(false);rodando=false;gravar({...ler(),run:null,feito:Date.now()});$('#go').textContent='Testar de novo';
+ if(final>.009){const de=no('s','',real(base));janela('Melhor cupom aplicado','Confira antes de pagar.',undefined,{cod:qual,num:'-'+Math.max(1,Math.round(final/base*100))+'%',leg:'OFF',info:[['Antes',[de]],['Com o cupom',real(base-final)]]});$('#jv').hidden=false;$('#jv').textContent='-'+real(final);
+  const {economias=[]}=await chrome.storage.local.get('economias');await chrome.storage.local.set({economias:[...economias.filter(x=>!(x.loja===loja&&Date.now()-x.em<36e5)),{loja,cod:qual,v:Math.round(final*100)/100,em:Date.now()}].slice(-200)})}
+ else janela('Nenhum cupom serviu desta vez',n?`Testei ${n} ${plural(n)} deste carrinho e a loja recusou.`:'Nesta loja o cupom vem ligado ao produto, e os deste carrinho não têm nenhum agora. Veja a aba Itens com cupom.');
+ dizer($('#jt').textContent+'. '+$('#js').textContent)}
 async function testar(auto){
- if(rodando)return;
+ if(rodando)return;if(!ler().run&&resumo()&&(caixinhas().length||boasVindas(/^(aplicar|remover)$/i)||(/terabyteshop/.test(host)&&!campo())))return caixas();
  let e=ler().run;const salva=()=>{e.em=Date.now();gravar({...ler(),run:e,feito:Date.now()})},larga=()=>gravar({...ler(),run:null});
  if(e&&!(Date.now()-e.em<9e4)){larga();e=null;if(auto)return}
  const nova=!e;
@@ -788,7 +811,7 @@ if(ler().run)return testar(true);
 let ultima='';
 setInterval(()=>{ // lojas que trocam de página sem recarregar
  if(!cfg.auto||rodando||!el.isConnected||!noCarrinho()||location.href===ultima||Date.now()-(ler().feito||0)<6e5)return;
- if(total()!==null&&(campo()||abrir()||tirar()||(chave(loja)==='aliexpress'&&portas().length))){ultima=location.href;testar(true)}},1500);
+ if((total()!==null||caixinhas().length)&&(campo()||abrir()||tirar()||caixinhas().length||(chave(loja)==='aliexpress'&&portas().length))){ultima=location.href;testar(true)}},1500);
 })();
 
 };
