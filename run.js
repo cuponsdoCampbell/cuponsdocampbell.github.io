@@ -468,8 +468,9 @@ function digitar(f,v){f.focus();Object.getOwnPropertyDescriptor((f.ownerDocument
 // janela da loja dizendo que o cupom não vale: fecha para o próximo teste
 function fecharAviso(){
  const b=todosBotoes().find(b=>{if(!/^(ok|fechar|entendi)$/i.test(rotulo(b)))return false;
-  for(let p=b.parentElement,i=0;i<7&&p&&p.tagName!=='BODY';i++,p=p.parentElement){const t=p.innerText||'';if(t.length>240)return false;if(getComputedStyle(p).position==='fixed'||p.getAttribute('role')==='dialog')return /cupom/i.test(t)&&/inv[aá]lid|n[aã]o|expirad|esgotad|encerrad|erro/i.test(t)}return false});
+  for(let p=b.parentElement,i=0;i<7&&p&&p.tagName!=='BODY';i++,p=p.parentElement){const t=p.innerText||'';if(t.length>240)return false;if(getComputedStyle(p).position==='fixed'||p.getAttribute('role')==='dialog')return /cupom/i.test(t)&&!/substituiu|aplicad[oa]|novo desconto|sucesso|parab[eé]ns/i.test(t)&&/inv[aá]lid|n[aã]o|expirad|esgotad|encerrad|erro/i.test(t)}return false});
  if(b)b.click();return !!b}
+const limitou=()=>[aviso(),...docs().flatMap(d=>[...d.querySelectorAll('[role=dialog],[role=alert]')].map(x=>x.innerText||''))].some(t=>LIMITE.test(t)&&!/problemas? t[eé]cnic/i.test(t));
 const LIMITE=/muitas tentativas|limite de tentativas|tente (de novo|novamente) (mais tarde|em alguns)|temporariamente bloquead/i,ERRO=/esgotad|inv[aá]lid|expirad|vencid|encerrad|incorret|n[aã]o (é|est[aá]|foi|pode|encontr|existe|eleg|se aplica|vale|cumpre|atinge|[eé] v[aá]lid)|indispon[ií]vel|j[aá] (foi )?(usad|utilizad)|v[aá]lid[oa]s? (somente|apenas|s[oó]\b|em\b|para\b|acima|a partir)|\bops\b|m[ií]nim[oa]/i;
 // Espera a loja responder ao cupom. Termina assim que o total muda, a recusa aparece ou a resposta chega sem mudar nada
 async function esperar(antes,av){
@@ -771,7 +772,7 @@ async function testar(auto){
   e.i++;salva();
   if(!e.turbo&&cod!==e.ja&&e.res[cod]>=e.base-.009&&e.cods.length-e.i>1){await turbo(e,cod);salva()}
   // a loja pediu para parar: respeito e uso o melhor até aqui
-  if(LIMITE.test(aviso())||docs().some(d=>[...d.querySelectorAll('[role=dialog],[role=alert]')].some(x=>LIMITE.test(x.innerText||'')))){e.limite=1;break}}
+  if(limitou()){e.limite=1;break}}
  if(total()===null&&!e.fim){e.volta=1;salva();janela('Procurando o melhor cupom','Voltando ao pagamento',100);await voltar(e)}
  const [m,v]=Object.entries(e.res).sort((a,b)=>a[1]-b[1])[0]||[];
  let fim,sub;
