@@ -424,7 +424,8 @@ function porLinha(){
  for(const x of document.querySelectorAll('div,span,p,strong,b,td,dd')){if((x.textContent||'').length>60||!/R\$/.test(x.textContent))continue;const q=x.getBoundingClientRect();if(q.width<3||q.left<a.left||Math.abs(q.top+q.height/2-y)>14)continue;const m=escrito(x).match(/R\$ ?([\d.]+,\d{2}|\d[\d.]*)$/);if(m)v.push([q.right,+m[1].replace(/\./g,'').replace(',','.')])}
  return v.length?v.sort((a,b)=>b[0]-a[0])[0][1]:null}
 const total=()=>soma(/^((valor|estimativa|pre[çc]o|soma) )?(total|final|a pagar)\b/i,/^(valor )?total (de |dos |em )?(produtos|itens|desconto|frete)/i,'t')??porLinha()??soma(/^sub ?total\b/i,/^$/,'s')
-async function achar(){let f=campo();if(f)return f;for(const a of amplo?portas():[abrir()]){if(!a||!a.isConnected)continue;tocar(a);if(f=await ate(campo,amplo?1900:2400))return f}return null}
+// abre o campo. Para se aparecer um cupom já aplicado no lugar dele, e desiste cedo de uma linha que não reage ao toque
+async function achar(){let f=campo();if(f)return f;vigiar(true);for(const a of amplo?portas():[abrir()]){if(!a||!a.isConnected)continue;const i=agora();tocar(a);f=await ate(()=>campo()||(tirar()?1:agora()-i>900&&muda<i&&rede<i?2:0),amplo?1900:2400);if(f===1)return null;if(f&&f!==2)return f}return null}
 function digitar(f,v){f.focus();Object.getOwnPropertyDescriptor((f.ownerDocument.defaultView||window).HTMLInputElement.prototype,'value').set.call(f,v);f.dispatchEvent(new Event('input',{bubbles:true}));f.dispatchEvent(new Event('change',{bubbles:true}))}
 // janela da loja dizendo que o cupom não vale: fecha para o próximo teste
 function fecharAviso(){
@@ -456,7 +457,7 @@ async function esgotou(cod,antes,t0){
  const {esgotados=[]}=await chrome.storage.local.get('esgotados');const id=chave(loja)+':'+cod;await chrome.storage.local.set({esgotados:[...esgotados.filter(x=>x.id&&x.id!==id),{id,em:Date.now()}].slice(-500)});
  const i=lista.findIndex(c=>c.cod===cod);if(i>=0){lista.splice(i,1);linhas();avisar({contagem:lista.length})}}
 async function aplicar(cod){
- if(!campo()&&tirar())await retirar();const f=await achar();if(!f)return false;digitar(f,cod);
+ if(!campo()&&tirar())await retirar();let f=await achar();if(!f&&tirar()){await retirar();f=await achar()}if(!f)return false;digitar(f,cod);
  let b=await ate(()=>botaoAplicar(f),1200);
  if(!b&&tirar()){await retirar();const g=await achar();if(!g)return false;digitar(g,cod);b=await ate(()=>botaoAplicar(g),1200)}
  if(!b)return false;await pausa(30);avTexto=aviso();b.click();return true}
@@ -611,7 +612,7 @@ async function testar(auto){
   // lojas com resposta direta: testa sem mexer nos campos da página
   if(VTEX.test(host)){vigiar(false);mostrar(false);janela('Procurando o melhor cupom','Preparando o carrinho',0);const c={...e,cods:[...e.cods],max:[...e.max],pr:[...e.pr],res:{}};c.mostra=x=>janela('Procurando o melhor cupom','',Math.round(c.i/c.cods.length*100),fichaDe(c,x));parar=false;if(await direto(c))return;if(longe)return falhou('A loja não respondeu agora. Abra o carrinho e toque em Testar cupons.')}
   salva(); // abrir o campo pode trocar de página
-  if(!(tirar()||await achar()))return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
+  if(!(tirar()||await achar()||tirar()))return falhou((noCarrinho()&&depois())||'Não encontrei o campo de cupom e o total nesta página. Abra o carrinho ou copie um código abaixo.');
   // se já existe um cupom no carrinho, ele entra no teste e volta se for o melhor
   const ja=aplicado()?.cod??null;
   if(ja!==null&&!/^[\w-]{3,40}$/.test(ja))return falhou('Este carrinho já tem um cupom. Remova-o e toque em Testar cupons para eu comparar os outros.');
@@ -635,7 +636,7 @@ async function testar(auto){
   const cod=e.cods[e.i];passo(cod);
   if(e.atual||tirar()){const a=e.atual;salva();await retirar();const t=total();e.preso=t!==null&&t<e.base-.009?t:null;e.atual=e.preso!=null?a:null}
   const antes=total(),av=aviso();
-  if(!campo()){salva();if(!await achar()){if(antes!==null||!await voltar(e)||!await achar())break}}
+  if(!campo()){salva();if(!await achar()&&!tirar()){if(antes!==null||!await voltar(e)||!await achar())break}}
   e.pend=cod;salva();
   if(!await aplicar(cod)){e.pend=null;break}
   anota(await esperar(total()===null?null:antes,avTexto));await esgotou(cod,av,antes??0);e.i++;salva();
