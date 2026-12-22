@@ -619,7 +619,9 @@ const poe=(e,c)=>{e.firstChild.textContent=c};
 function vira(k,c,d){const v=k.dataset.c||' ';if(v===c)return;k.dataset.c=c;const [a,b,f,g]=k.children;k.getAnimations({subtree:true}).forEach(x=>x.cancel());
  if(calmo){poe(a,c);poe(b,c);return}poe(b,v);poe(f,v);poe(g,c);f.hidden=g.hidden=false;poe(a,c);
  f.animate([{transform:'rotateX(0)'},{transform:'rotateX(-90deg)',filter:'brightness(.55)'}],{duration:90,delay:d,easing:'ease-in',fill:'both'});
- g.animate([{transform:'rotateX(90deg)',filter:'brightness(1.5)'},{transform:'rotateX(0)'}],{duration:120,delay:d+90,easing:'cubic-bezier(.2,.8,.4,1.2)',fill:'both'}).onfinish=()=>{poe(b,c);f.hidden=g.hidden=true}}
+ g.animate([{transform:'rotateX(90deg)',filter:'brightness(1.5)'},{transform:'rotateX(0)'}],{duration:120,delay:d+90,easing:'cubic-bezier(.2,.8,.4,1.2)',fill:'both'});
+ // pelo relógio, e não pelo fim da animação: numa aba escondida ela não anda
+ setTimeout(()=>{if(k.dataset.c!==c)return;k.getAnimations({subtree:true}).forEach(x=>x.cancel());poe(b,c);f.hidden=g.hidden=true},d+230)}
 let casas=0;
 // no resultado as casas ficam só do tamanho do código, e as letras crescem
 function mostraPlaca(t,fim){const p=$('#pl');t=placa(t);const quer=fim?Math.min(22,Math.max(t.length,8)):Math.min(22,Math.max(t.length,...lista.map(c=>c.cod.length>17?0:c.cod.length),9));
