@@ -11,11 +11,11 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p saida && pip install -q playwright pillow && python3 -m playwright install --with-deps webkit > /dev/null 2>&1
+      - run: mkdir -p saida && npm i playwright@1.63.0 > /dev/null 2>&1 && npx playwright install --with-deps webkit > /dev/null 2>&1
       - continue-on-error: true
         run: |
-          OUT=$PWD/saida RAIZ=$PWD/web/site SCRIPT=$PWD/web/cupons.user.js timeout 300 python3 web/tconfere.py webkit > saida/confere.txt 2>&1 || true
-          cp web/lista.json /tmp/lista.json
-          OUT=saida SCRIPT=web/cupons.user.js CUPONS=web/cupons.js LISTA=web/lista.json timeout 600 python3 web/tiphone.py webkit json form jatem xhr > saida/webkit.txt 2>&1 || true
+          export OUT=$PWD/saida RAIZ=$PWD/web/site SCRIPT=$PWD/web/cupons.user.js PW=$PWD/node_modules/playwright
+          timeout 200 node web/isolado.js webkit site normal csp tt > saida/simulado.txt 2>&1 || true
+          timeout 420 node web/isolado.js webkit "https://www.quemdisseberenice.com.br/sacola/?skus=Q90510" https://www.mercadolivre.com.br/gz/cart/v2 https://www.kabum.com.br/carrinho https://www.pichau.com.br/cart https://www.cobasi.com.br/checkout https://www.mercadolivre.com.br/ > saida/real.txt 2>&1 || true
       - if: always()
         run: bash guarda.sh iphone-webkit
