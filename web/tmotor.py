@@ -31,7 +31,7 @@ async def roda(p,modo):
     b=await p.chromium.launch();c=await b.new_context(viewport={'width':392,'height':760},device_scale_factor=2,is_mobile=True,has_touch=True,user_agent='Mozilla/5.0 (Linux; Android 14; Pixel 7; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/143.0.0.0 Mobile Safari/537.36')
     await c.route('**/*',rota)
     import subprocess
-    D0={'cupons':json.loads(open(__import__('os').environ.get('LISTA','/tmp/lista.json')).read())}
+    D0={'cupons':json.loads(open('/tmp/lista.json').read())}
     async def ponte(o):
         o=json.loads(o)
         if o['op']=='le': return json.dumps({'id':o['id'],'v':{k:D0[k] for k in o['ks'] if k in D0}})

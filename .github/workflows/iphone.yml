@@ -8,11 +8,14 @@ concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
   webkit:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - run: mkdir -p saida && pip install -q playwright pillow && python3 -m playwright install --with-deps webkit > /dev/null 2>&1
       - continue-on-error: true
-        run: OUT=$PWD/saida RAIZ=$PWD/web/site timeout 300 python3 web/ticone.py webkit > saida/icone.txt 2>&1
+        run: |
+          OUT=$PWD/saida RAIZ=$PWD/web/site SCRIPT=$PWD/web/cupons.user.js timeout 300 python3 web/tconfere.py webkit > saida/confere.txt 2>&1
+          cp web/lista.json /tmp/lista.json
+          OUT=saida SCRIPT=web/cupons.user.js CUPONS=web/cupons.js LISTA=web/lista.json timeout 600 python3 web/tiphone.py webkit json form jatem xhr > saida/webkit.txt 2>&1
       - if: always()
         run: bash guarda.sh iphone-webkit
