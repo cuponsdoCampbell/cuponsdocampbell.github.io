@@ -6,15 +6,13 @@ permissions:
   contents: write
 concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
-  simulador:
-    strategy: { fail-fast: false, matrix: { m: [macos-15, macos-14, macos-26] } }
-    runs-on: ${{ matrix.m }}
-    timeout-minutes: 50
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Testar em um iPhone simulado
-        continue-on-error: true
-        timeout-minutes: 32
-        run: mkdir -p saida /tmp/prints; bash simulador.sh > saida/simulador.txt 2>&1
+      - run: mkdir -p saida && pip install -q playwright pillow && python3 -m playwright install --with-deps webkit > /dev/null 2>&1
+      - continue-on-error: true
+        run: OUT=$PWD/saida RAIZ=$PWD/web/site timeout 300 python3 web/ticone.py webkit > saida/icone.txt 2>&1
       - if: always()
-        run: cp -R /tmp/prints/. saida/ || true; bash guarda.sh sim-${{ matrix.m }}
+        run: bash guarda.sh iphone-webkit
