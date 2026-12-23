@@ -10,4 +10,7 @@ with sync_playwright() as p:
         for i in(2,3):g.reload();g.wait_for_timeout(1500);print(N,i,g.evaluate(M))
         if N=='chromium':
             c.set_offline(True);g.reload();g.wait_for_timeout(1000);print(N,'sem internet',g.evaluate(M));c.set_offline(False)
+        for q in('dia','tarde','noite'):
+            g.goto(U+'?ceu='+q);g.wait_for_timeout(1500);print(N,'ceu',q,g.evaluate("[...document.querySelectorAll('.ceu img')].map(i=>i.currentSrc.split('/').pop()+' '+i.naturalWidth).join(', ')"))
+        g.goto(U+'#loja/kabum');g.wait_for_timeout(1500);g.fill('#val','1200');g.wait_for_timeout(900);print(N,'conta',g.inner_text('#res').replace('\n',' ')[:260]);g.goto(U+'#inicio');g.wait_for_timeout(500);g.fill('#q','netshoos');g.wait_for_timeout(600);print(N,'busca',g.inner_text('#count'),'|',g.inner_text('#list').replace('\n',' ')[:120])
         print(N,'erros',er,mal);b.close()
