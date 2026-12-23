@@ -1,0 +1,31 @@
+name: iphone
+on:
+  push:
+    branches: [iphone]
+permissions:
+  contents: write
+concurrency: { group: iphone, cancel-in-progress: true }
+jobs:
+  webkit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar no motor do Safari
+        run: |
+          mkdir -p saida
+          pip install -q playwright pillow && python3 -m playwright install --with-deps webkit > /dev/null
+          OUT=saida SCRIPT=web/cupons.user.js CUPONS=web/cupons.js LISTA=web/lista.json timeout 700 python3 web/tiphone.py webkit json form jatem xhr 2>&1 | tee saida/webkit.txt
+      - if: always()
+        run: bash guarda.sh iphone-webkit
+  simulador:
+    runs-on: macos-15
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Testar em um iPhone simulado
+        continue-on-error: true
+        timeout-minutes: 42
+        run: mkdir -p saida /tmp/prints; bash simulador.sh > saida/simulador.txt 2>&1; cp -R /tmp/prints/. saida/ || true
+      - if: always()
+        run: bash guarda.sh iphone-simulador

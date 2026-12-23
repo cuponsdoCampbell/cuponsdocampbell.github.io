@@ -1,0 +1,8 @@
+name: Prova
+options: { bundleIdPrefix: io.github.cuponsdocampbell, deploymentTarget: { iOS: "17.0" } }
+settings: { GENERATE_INFOPLIST_FILE: YES, CODE_SIGN_IDENTITY: "-", SWIFT_VERSION: "5.0" }
+targets:
+  Vazio: { type: application, platform: iOS, sources: [Vazio] }
+  Prova: { type: bundle.ui-testing, platform: iOS, sources: [Prova], dependencies: [{ target: Vazio }] }
+schemes:
+  Prova: { build: { targets: { Vazio: all, Prova: [test] } }, test: { targets: [Prova] } }
