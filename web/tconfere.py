@@ -7,6 +7,7 @@ S='https://cuponsdocampbell.github.io/';ok=lambda n,c,x='':print('OK   ' if c el
 US=open(J,encoding='utf8').read();RX=re.search(r'@include\s+(/.*/)\n',US)[1]
 def rota(r):
     u=r.request.url
+    if u.startswith('x-safari'):return r.abort()
     if u.startswith(S):
         p=R+'/'+(u[len(S):].split('?')[0].split('#')[0] or 'index.html')
         return r.fulfill(status=200,content_type=mimetypes.guess_type(p)[0] or 'text/html',body=open(p,'rb').read()) if os.path.exists(p) else r.fulfill(status=404,body='')
