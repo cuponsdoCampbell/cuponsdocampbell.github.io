@@ -422,8 +422,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button');i
  else if(d.u){uses.splice(+d.u,1);keep('cc-uses',uses);draw()}
 });
 $('useF').addEventListener('submit',e=>{e.preventDefault();let s=$('eco').value.replace(/[^\d.,]/g,'');s=s.includes(',')?s.replace(/\./g,'').replace(',','.'):/^\d{1,3}(\.\d{3})+$/.test(s)?s.replace(/\./g,''):s;const v=+s;if(!(v>0)){$('dmsg').textContent='Digite um valor, como 25,90.';return}uses.push({loja:cur.loja,desc:cur.desc,v:Math.round(v*100)/100,d:day(0)});keep('cc-uses',uses);$('eco').value='';$('dmsg').textContent=money(v)+' somados à sua economia.';draw()});
-// digitar não trava: a lista é refeita uma vez por quadro
-let pedeQ=0;$('q').addEventListener('input',()=>{if(!pedeQ)pedeQ=requestAnimationFrame(()=>{pedeQ=0;if(loja){loja='';antes='';history.replaceState(null,'','#inicio')}mais=0;draw();if(scrollY>10)scrollTo(0,0)})});
+$('q').addEventListener('input',()=>{if(loja){loja='';antes='';history.replaceState(null,'','#inicio')}mais=0;draw();if(scrollY>10)scrollTo(0,0)});
 $('q').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('q').value){e.preventDefault();limpa()}else if(e.key==='Enter')$('q').blur()});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!$('dlg').open){e.preventDefault();if(aba!=='inicio')location.hash='inicio';scrollTo(0,0);$('q').focus()}});
 for(const i of['ord','so','pr'])$(i).addEventListener('change',()=>{mais=0;draw()});

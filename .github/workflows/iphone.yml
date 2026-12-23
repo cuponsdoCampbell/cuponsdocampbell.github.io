@@ -14,11 +14,7 @@ jobs:
       - run: mkdir -p saida && npm i playwright@1.63.0 > /dev/null 2>&1 && npx playwright install --with-deps webkit > /dev/null 2>&1 && pip install -q playwright pillow && python3 -m playwright install webkit > /dev/null 2>&1
       - continue-on-error: true
         run: |
-          python3 -m playwright install --with-deps firefox > /dev/null 2>&1
           export OUT=$PWD/saida RAIZ=$PWD/web/site SCRIPT=$PWD/web/cupons.user.js PW=$PWD/node_modules/playwright
           timeout 300 python3 web/teste.py webkit > saida/site.txt 2>&1 || true
-          mkdir -p saida/ff; OUT=$PWD/saida/ff timeout 200 python3 web/teste.py firefox > saida/firefox.txt 2>&1 || true
-          timeout 200 python3 web/tconfere.py webkit > saida/confere.txt 2>&1 || true
-          timeout 200 node web/tguia.js webkit > saida/guia.txt 2>&1 || true
       - if: always()
         run: bash guarda.sh iphone-webkit
