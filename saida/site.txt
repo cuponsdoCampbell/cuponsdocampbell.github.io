@@ -1,0 +1,141 @@
+--- computador
+OK    primeiro cupom na primeira tela 899
+OK    nada de fora do site []
+OK    categorias todas à vista 
+OK    busca 9 cupons para “netshoes” | resultado a 358px
+OK    busca oferece a loja 
+     duas palavras: 0 cupons para “tenis nets”
+OK    busca vazia Nada encontrado para “zzzz” Tente o nome da loja ou uma palavra mais curta. Ver todos os cupons
+OK    limpa a busca 
+OK    botão de limpar 
+OK    loja 28 cupons | KaBuM!  Entre na sua conta e cole no campo de cupom do carrinho.  Abrir a loja Cupons no s
+OK    voltar do navegador 0.0.1:43863/
+OK    link direto da loja 
+OK    todas as lojas 
+OK    buscar de dentro da loja 
+     so 144 cupons
+     pr 18 cupons
+OK    categoria 32 cupons
+     maior desconto: ['60% OFF', '60% OFF', '60% OFF', '50% OFF', '45% OFF']
+     vence: ['Visto na loja\nVence amanhã', 'Visto na loja\nVence amanhã']
+OK    mostrar mais 24->48 Mostrar mais 24 de 167
+OK    copia em um toque BLUSAS25 copiado Ver produtos × https://www.lojasrenner.com.br/lst/-/N-1hpf7qq
+OK    fecha o aviso 
+OK    favorito marcado 
+OK    abre as regras 
+OK    fecha as regras 
+OK    painel abre o cupom 
+OK    favorito guardado 
+OK    tira o favorito 
+OK    conta: melhor cupom - R $ 6 0 , 0 0  Com ZUMELI você paga R$ 339,00. Se os produtos participarem, DESCONTOEXTRA30 desconta R$ 119,70.  Copiar ZUMELI
+OK    conta: grupos na lista -R$ 60,00 paga R$ 339,00
+OK    conta: próximo degrau Com mais R$ 9,00 no carrinho, o cupom MELIZV desconta R$ 160,00.
+OK    conta: copia o melhor Copiar ZUMELI
+OK    conta: entende ponto e vírgula 0  Com MELIZV você paga R$ 1.139,90. Se os produtos participarem, DESCONTOEXTRA30 desconta R$ 389,97.  Copiado
+OK    conta: valor baixo Nenhum cupom desta loja vale para R$ 100,00. Com mais R$ 200,00, o cupom OFERTAO30 desconta R$ 30,00.
+OK    conta zera ao trocar de loja 
+OK    conta: primeira compra - R $ 3 0 , 0 0  Com VOLTEI15 você paga R$ 170,00.  Copiar VOLTEI15 || - R $ 3 0 , 0 0  Com BEMVINDO15 você paga R$ 170,00.  Copiar BEMVINDO15
+OK    link do produto abre a loja ['Combinam com este produto', 'Valem para a compra toda', 'Dependem do anúncio', 'Outros cupons da loja']
+OK    sugere já o melhor Comece por este: HYPERX10, 10% OFF, em headsets HyperX selecionados.  Copiar HYPERX10
+OK    volta ao produto certo 
+OK    preço com cupom - R $ 4 0 , 0 0  Com HYPERX10 você paga R$ 360,00. Só vale se o produto participar: em headsets HyperX selecionados.  Copiar HYPERX10
+OK    recarrega no mesmo produto 
+OK    todos os cupons da loja 
+OK    voltar traz o produto 
+OK    início limpo 215 cupons
+OK    link curto pede o nome 
+OK    nome digitado ['Combinam com este produto', 'Valem para a compra toda', 'Dependem do anúncio', 'Outros cupons da loja']
+OK    link de outra loja Loja não encontrada
+OK    ordem pelo desconto ([75.0, 60.0, 40.0, 40.0], '')
+OK    valor segue para a loja 500
+OK    valor sai com a loja ''
+OK    busca com erro mostra a loja Mostrando KaBuM!
+OK    leva à loja certa 
+OK    sinônimos [('televisao', '3'), ('smartphone', '3'), ('headphone', '6'), ('sofá', '1'), ('perfumes', '3')]
+OK    novos 3 novos desde a última visita
+OK    filtra os novos 
+OK    novos continuam na mesma visita 
+OK    copiados por você 2
+OK    economia Renner 25% OFF, 23/12/2026 R$ 30,00 Remover
+OK    lojas 26
+OK    loja pela lista 10 cupons
+OK    extensão 
+OK    link direto do cupom 
+OK    endereço estragado não quebra 
+OK    filtros e busca acompanham 
+OK    lupa leva à busca 
+OK    sem sobra lateral [1366, 1366, 1366]
+OK    peças sobrando nas letras 1146
+OK    sem erros []
+--- celular
+OK    primeiro cupom na primeira tela 731
+OK    nada de fora do site []
+OK    categorias todas à vista 
+OK    busca 9 cupons para “netshoes” | resultado a 372px
+OK    busca oferece a loja 
+     duas palavras: 0 cupons para “tenis nets”
+OK    busca vazia Nada encontrado para “zzzz” Tente o nome da loja ou uma palavra mais curta. Ver todos os cupons
+OK    limpa a busca 
+OK    botão de limpar 
+OK    loja 28 cupons | KaBuM!  Entre na sua conta e cole no campo de cupom do carrinho.  Abrir a loja Cupons no s
+OK    voltar do navegador 0.0.1:43863/
+OK    link direto da loja 
+OK    todas as lojas 
+OK    buscar de dentro da loja 
+     so 144 cupons
+     pr 18 cupons
+OK    categoria 32 cupons
+     maior desconto: ['60% OFF', '', '', '', '']
+     vence: ['Visto na loja\nVence amanhã', '']
+OK    mostrar mais 12->48 Mostrar mais 12 de 167
+OK    copia em um toque BLUSAS25 copiado Ver produtos × https://www.lojasrenner.com.br/lst/-/N-1hpf7qq
+OK    fecha o aviso 
+OK    favorito marcado 
+OK    abre as regras 
+OK    fecha as regras 
+OK    painel abre o cupom 
+OK    favorito guardado 
+OK    tira o favorito 
+OK    conta: melhor cupom - R $ 6 0 , 0 0  Com ZUMELI você paga R$ 339,00. Se os produtos participarem, DESCONTOEXTRA30 desconta R$ 119,70.  Copiar ZUMELI
+OK    conta: grupos na lista 
+OK    conta: próximo degrau Com mais R$ 9,00 no carrinho, o cupom MELIZV desconta R$ 160,00.
+OK    conta: copia o melhor Copiar ZUMELI
+OK    conta: entende ponto e vírgula 0  Com MELIZV você paga R$ 1.139,90. Se os produtos participarem, DESCONTOEXTRA30 desconta R$ 389,97.  Copiado
+OK    conta: valor baixo Nenhum cupom desta loja vale para R$ 100,00. Com mais R$ 200,00, o cupom OFERTAO30 desconta R$ 30,00.
+OK    conta zera ao trocar de loja 
+OK    conta: primeira compra - R $ 3 0 , 0 0  Com VOLTEI15 você paga R$ 170,00.  Copiar VOLTEI15 || - R $ 3 0 , 0 0  Com BEMVINDO15 você paga R$ 170,00.  Copiar BEMVINDO15
+OK    link do produto abre a loja ['Combinam com este produto', 'Valem para a compra toda', 'Dependem do anúncio', 'Outros cupons da loja']
+OK    sugere já o melhor Comece por este: HYPERX10, 10% OFF, em headsets HyperX selecionados.  Copiar HYPERX10
+OK    volta ao produto certo 
+OK    preço com cupom - R $ 4 0 , 0 0  Com HYPERX10 você paga R$ 360,00. Só vale se o produto participar: em headsets HyperX selecionados.  Copiar HYPERX10
+OK    recarrega no mesmo produto 
+OK    todos os cupons da loja 
+OK    voltar traz o produto 
+OK    início limpo 215 cupons
+OK    link curto pede o nome 
+OK    nome digitado ['Combinam com este produto', 'Valem para a compra toda', 'Dependem do anúncio']
+OK    link de outra loja Loja não encontrada
+OK    ordem pelo desconto ([75.0, 60.0, 40.0, 40.0], '-R$\xa075,00 paga R$\xa0425,00')
+OK    valor segue para a loja 500
+OK    valor sai com a loja ''
+OK    busca com erro mostra a loja Mostrando KaBuM!
+OK    leva à loja certa 
+OK    sinônimos [('televisao', '3'), ('smartphone', '3'), ('headphone', '6'), ('sofá', '1'), ('perfumes', '3')]
+OK    novos 3 novos desde a última visita
+OK    filtra os novos 
+OK    novos continuam na mesma visita 
+OK    copiados por você 2
+OK    economia Renner 25% OFF, 23/12/2026 R$ 30,00 Remover
+OK    lojas 26
+OK    loja pela lista 10 cupons
+OK    extensão 
+OK    link direto do cupom 
+OK    endereço estragado não quebra 
+OK    filtros e busca acompanham 
+OK    lupa leva à busca 
+OK    sem sobra lateral [390, 390, 390]
+OK    peças sobrando nas letras 1116
+OK    sem erros []
+OK    movimento reduzido []
+OK    sem JavaScript 
+falhas: 0
