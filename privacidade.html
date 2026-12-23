@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>Privacidade | Cupons do Campbell</title><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#080b1e"><link rel="icon" href="/icone128.png"><link rel="preload" href="/a/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/a/dm.woff2" as="font" type="font/woff2" crossorigin>
-<style>
+<script>{const n=new Date().getHours(),m=q=>matchMedia(q);window.CDC={hora:/[?&]ceu=(dia|tarde|noite)/.exec(location.search)?.[1]||(n>=5&&n<16?'dia':n>=16&&n<19?'tarde':'noite'),calmo:m('(prefers-reduced-motion:reduce)').matches,estreito:m('(max-width:1180px)').matches,cel:m('(max-width:760px)').matches};document.documentElement.dataset.hora=CDC.hora}</script><style>
 @font-face{font-family:Anton;src:url(/a/anton.woff2) format("woff2"),url(/_letras/anton.ttf);font-display:swap}
 @font-face{font-family:"DM Sans";font-weight:400 700;src:url(/a/dm.woff2) format("woff2"),url(/_letras/dmsans.ttf);font-display:swap}
 @font-face{font-family:AntonR;src:local("Impact"),local("Arial Narrow Bold");ascent-override:104%;descent-override:29%;size-adjust:82%}
@@ -163,6 +163,24 @@ dialog.fl .dz{display:none}.fx1{margin-left:auto;width:44px;height:44px;border:0
 .ip .apoio{margin-top:16px;font-size:16px}.barra{display:flex;align-items:center;gap:10px;background:#1b2150;border-radius:22px;padding:6px 16px 6px 6px;margin-top:12px;max-width:300px}.barra i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ambar);color:#1f0500}.barra span{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #cio #cnx{background:#1b2150;color:var(--ink);font-weight:500}#cio #cnx b{font-size:20px;color:var(--ambar)}#cio #cnx p,#cio #cnx ul,#cio #cnx li{color:var(--ink)}#cnx ul{margin:10px 0;padding-left:20px}#cnx li{margin-bottom:6px}#cnx p{margin:8px 0 0}#cnx a{color:var(--ambar)}
 .ip details{margin-top:12px}.ip summary{color:var(--ambar);font-weight:600;cursor:pointer;padding:8px 0}
+/* Céu conforme a hora */
+html[data-hora=noite] .hero{background:linear-gradient(#05070f 0,#0a1030 40%,#1a1850 68%,#3a2a78 80%,#0c0d26 91%,#080b1e)}html[data-hora=dia] .hero{background:linear-gradient(#0c1836 0,#1d3560 38%,#5c5480 60%,#e6856e 74%,#ffd194 80%,#2a2036 91%,#080b1e)}
+html[data-hora=dia] .ceu::after{background:linear-gradient(90deg,#080a1f8c,#080a1f33 38%,#080a1f00 60%),linear-gradient(#080a1fb3,#080a1f00 130px),linear-gradient(#080b1e00 78%,var(--bg) 98%)}
+
+/* Conta do carrinho dentro da loja */
+.shop.cc{grid-template-columns:minmax(0,1fr) minmax(0,470px);align-items:stretch;padding:0;gap:0}.shop.cc>.sl{padding:26px 28px;display:flex;flex-direction:column;justify-content:center}.shop.cc>.sl span{margin-top:18px}
+.sim{position:relative;margin:12px;padding:16px 18px 15px;border-radius:12px;background:linear-gradient(#05060f,#0b0e24);box-shadow:inset 0 0 0 1px #ffcf9a40;color:var(--ink)}
+.sim label.q{display:block;font:400 22px/1.15 var(--tt);color:var(--cobre);margin-bottom:9px}.vi{position:relative}.vi i{position:absolute;left:15px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:700;color:var(--soft)}.vi input{padding-left:50px;font-size:20px;font-weight:700;min-height:52px;border-color:#ffcf9a66}
+.ck{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:4px;font-size:15px;cursor:pointer}.ck input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;min-height:0;margin:0;padding:0;border:2px solid #7d86c4;border-radius:6px;background:#0a0d24}.ck input:checked{background:var(--ambar) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12' fill='none' stroke='%231c1330' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.500 6.500l3.500 3.500 7-8'/%3E%3C/svg%3E") no-repeat center/13px;border-color:var(--ambar)}
+.res{margin-top:8px;font-size:15px;line-height:1.4;color:#ddd7ea}.res:empty{display:none}.res .pl{--h:46px;--fs:33px;--tinta:var(--ambar);--g:3px;margin:6px 0 9px}.res>p{margin:0;max-width:none;font-size:15px}.res p b{color:#fff}.res .b{width:100%;margin-top:11px;background:var(--hot);color:#1f0500}.res .b:hover{background:#ff6d50}.res .dica{margin-top:10px;padding-top:10px;border-top:1px solid #ffcf9a26;color:var(--cobre)}
+.gh{grid-column:1/-1;font-size:24px;margin:10px 0 -4px;color:var(--cobre)}.gh small{display:block;font:400 15px/1.4 'DM Sans',system-ui,sans-serif;color:var(--soft);margin-top:3px}
+.c .cta{display:block;color:var(--ambar);font-weight:700;margin-top:3px}.c .cta i{font-style:normal;font-weight:500;color:#e3deee}.c .cta.fa{color:#ffb3a8}
+.nv{display:inline-block;background:var(--ambar);color:#1f0500;font:700 13px/1 'DM Sans',system-ui,sans-serif;border-radius:5px;padding:4px 7px;margin-left:8px;vertical-align:middle}
+#novos{border:0;border-radius:9px;background:var(--ambar);color:#1f0500;font-weight:700;min-height:36px;padding:5px 13px;align-self:center}#novos[aria-pressed=true]{background:var(--ink)}
+#inst{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;background:var(--up);border-radius:16px;padding:20px 22px;margin-top:34px}#inst p{flex:1 1 300px;color:#d9d3e2}#inst b{display:block;font:400 24px/1.15 var(--tt);color:var(--ink);margin-bottom:3px}
+#eh2{display:none;color:var(--soft);font-size:15px;line-height:1.35;margin-top:2px}.app #eh2{display:none!important}@media(max-width:760px){#eh2{display:block}.sec{align-items:start}}
+@media(max-width:900px){.shop.cc{grid-template-columns:minmax(0,1fr)}.shop.cc>.sl{padding:20px 20px 8px}.shop.cc>.sl span{margin-top:14px}}
+.sec>a{white-space:nowrap;flex:none}
 .tx{max-width:66ch;font-size:17px;line-height:1.65}.tx p{margin:0 0 16px;color:#d9d3e2}.tx h2,.tx h3{margin:34px 0 10px;font-size:30px}.tx .b{margin-top:16px}</style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <path id="tk" d="M4 2h34a3 3 0 0 1 3 3v7a5 5 0 0 0 0 10v7a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3v-7a5 5 0 0 0 0-10V5a3 3 0 0 1 3-3z"/>
