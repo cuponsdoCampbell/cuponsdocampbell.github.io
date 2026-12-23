@@ -569,7 +569,7 @@ async function sozinho(){
  if(!primeira||location.pathname.replace(/\/(pt|br|home|index\.html?)?\/?$/,'').length>1)return;
  const n=await ate(noBadge,5000,300);if(!n||jaVi('n'+n))return;anotei('n'+n);APP.diz({op:'aviso',t:'Indo ao carrinho para testar os cupons'});irCarrinho()}
 setTimeout(sozinho,900);
-try{chrome.runtime.sendMessage('versao').then(v=>{if(v){$('#nv').hidden=false;$('#nv').textContent='A versão '+v+' já está na pasta. Feche e abra o navegador para usar.'}}).catch(()=>{})}catch{}
+try{chrome.runtime.sendMessage('versao').then(v=>{if(v){$('#nv').hidden=false;if(v.site){const a=document.createElement('a');a.href='https://cuponsdocampbell.github.io/#extensao';a.target='_blank';a.rel='noopener';a.textContent='Atualizar';a.style.cssText='color:inherit;font-weight:700';$('#nv').replaceChildren('Saiu a versão '+v.site+' da extensão. ',a)}else $('#nv').textContent='A versão '+v+' já está na pasta. Feche e abra o navegador para usar.'}}).catch(()=>{})}catch{}
 $('#mini').onclick=()=>mostrar(true);$('#x').onclick=()=>mostrar(false);
 $('#ok').onclick=()=>{$('#fd').hidden=true};$('#pa').onclick=()=>{parar=true;const o=ler();if(o.run)gravar({...o,run:{...o.run,volta:1}});$('#js').hidden=false;$('#js').textContent='Parando depois deste código…'};
 $('#mu').onclick=async()=>{await chrome.storage.local.set({mudas:[...cfg.mudas,chave(loja)]});el.remove();parar=true};
