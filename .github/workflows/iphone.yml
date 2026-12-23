@@ -18,6 +18,5 @@ jobs:
           timeout 200 node web/tguia.js webkit > saida/guia.txt 2>&1 || true
           timeout 200 python3 web/tconfere.py webkit > saida/confere.txt 2>&1 || true
           cp web/lista.json /tmp/lista.json; CUPONS=web/cupons.js LISTA=web/lista.json timeout 200 python3 web/tiphone.py webkit json form > saida/webkit.txt 2>&1 || true
-          TEMPO=22 timeout 300 node web/isolado.js webkit https://www.mercadolivre.com.br/gz/cart/v2 https://www.kabum.com.br/carrinho "https://www.quemdisseberenice.com.br/sacola/?skus=Q90510" https://www.cobasi.com.br/checkout https://www.lojasrenner.com.br/sacola https://www.netshoes.com.br/cart > saida/real.txt 2>&1 || true
       - if: always()
         run: bash guarda.sh iphone-webkit

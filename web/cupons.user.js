@@ -67,7 +67,7 @@ async function naLoja(){
   if(!m)return '';if(!m.carrinho())return ida?.car&&ida.login&&!ida.voltou&&/^\/?$|conta|account|perfil/i.test(location.pathname)?'volta':'';
   if(m.total()===null&&VAZIO.test((document.body?.innerText||'').slice(0,6000)))return 'vazio';
   if(m.campo())return m.feito()&&m.feito()<inicio?'feito':'pronto';return 'sem'};
- const DEMORA={login:500,vazio:2200,sem:5000,feito:1500,pronto:m=>GU.m?.auto()?7000:1500,volta:2000};
+ const DEMORA={login:500,vazio:2200,sem:()=>GU.m.depois()?4500:9000,feito:1500,pronto:m=>GU.m?.auto()?7000:1500,volta:2000};
  let agora='',desde=0,posto='',fechado='',card=null;
  const some=()=>{GU.m?.aba(true);card?.remove();card=null;posto=''};
  const no=(t,css,x)=>{const e=document.createElement(t);e.style.cssText=css;if(x)e.textContent=x;return e};
@@ -78,7 +78,7 @@ async function naLoja(){
  const MOSTRA={
   login:()=>poe('login','Entre na sua conta','O carrinho da sua conta aparece aqui no Safari. Depois que você entrar, eu testo os cupons.'),
   vazio:()=>poe('vazio','O carrinho está vazio no Safari','Se os produtos estão no aplicativo da loja, entre aqui com a mesma conta. Ou coloque um produto por aqui e volte ao carrinho: eu testo na hora.','Ir para a loja',()=>{location.href=location.origin+'/'}),
-  sem:()=>poe('sem','O cupom entra mais à frente',GU.m.depois()||'Ainda não achei o campo de cupom nesta tela. Siga até o pagamento: eu testo quando ele aparecer. Eu nunca finalizo a compra.'),
+  sem:()=>{const d=GU.m.depois();d?poe('sem','O cupom entra mais à frente',d):poe('sem','Ainda não achei o carrinho','Se a loja perguntar sobre cookies ou CEP, responda primeiro. Com um produto no carrinho, eu testo sozinho.')},
   feito:()=>poe('feito','Este carrinho já foi testado','O teste deste carrinho terminou há poucos minutos. Mudou alguma coisa nele?','Testar de novo',()=>GU.m.testar()),
   pronto:()=>poe('pronto','Pronto para testar','Achei o campo de cupom desta loja.','Testar os cupons',()=>GU.m.testar()),
   volta:async()=>{ida.voltou=true;await guarda('ida',ida);location.href=ida.url}};
