@@ -15,6 +15,7 @@ jobs:
       - continue-on-error: true
         run: |
           export OUT=$PWD/saida RAIZ=$PWD/web/site SCRIPT=$PWD/web/cupons.user.js PW=$PWD/node_modules/playwright
+          timeout 120 python3 web/mais.py > saida/mais.txt 2>&1 || true
           timeout 300 python3 web/teste.py webkit > saida/site.txt 2>&1 || true
           OUT=$PWD/saida/ff timeout 300 python3 web/teste.py firefox > saida/firefox.txt 2>&1 || true
           timeout 200 python3 web/tconfere.py webkit > saida/confere.txt 2>&1 || true
