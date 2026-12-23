@@ -6,17 +6,16 @@ permissions:
   contents: write
 concurrency: { group: iphone, cancel-in-progress: true }
 jobs:
-  webkit:
+  links:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: mkdir -p saida && npm i playwright@1.63.0 > /dev/null 2>&1 && npx playwright install --with-deps webkit > /dev/null 2>&1 && pip install -q playwright pillow && python3 -m playwright install webkit > /dev/null 2>&1
       - continue-on-error: true
         run: |
-          export OUT=$PWD/saida RAIZ=$PWD/web/site SCRIPT=$PWD/web/cupons.user.js PW=$PWD/node_modules/playwright
-          timeout 200 node web/tguia.js webkit > saida/guia.txt 2>&1 || true
-          timeout 200 python3 web/tconfere.py webkit > saida/confere.txt 2>&1 || true
-          cp web/lista.json /tmp/lista.json; CUPONS=web/cupons.js LISTA=web/lista.json timeout 200 python3 web/tiphone.py webkit json form > saida/webkit.txt 2>&1 || true
+          mkdir -p saida/aasa
+          for h in $(cat web/hosts.txt) www.mercadolivre.com mercadolivre.com.br m.shopee.com.br; do
+            curl -sL -m 15 -o saida/aasa/$h.json -w "$h %{http_code} %{size_download}\n" https://app-site-association.cdn-apple.com/a/v1/$h >> saida/aasa.txt || echo "$h falhou" >> saida/aasa.txt
+          done
       - if: always()
         run: bash guarda.sh iphone-webkit
