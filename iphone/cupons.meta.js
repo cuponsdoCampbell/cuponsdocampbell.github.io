@@ -4,6 +4,7 @@
 // @version      1.0.0
 // @author       Cupons do Campbell
 // @icon         https://cuponsdocampbell.github.io/icone128.png
+// @match        https://cuponsdocampbell.github.io/*
 // @match        https://*.adidas.com.br/*
 // @match        https://*.aliexpress.com/*
 // @match        https://*.amazon.com.br/*
