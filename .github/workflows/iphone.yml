@@ -15,6 +15,6 @@ jobs:
       - continue-on-error: true
         run: |
           export OUT=$PWD/saida RAIZ=$PWD/web/site SCRIPT=$PWD/web/cupons.user.js PW=$PWD/node_modules/playwright
-          (timeout 200 python3 web/tarde.py > saida/tarde.txt 2>&1 || true) & timeout 560 python3 web/links.py > saida/links.txt 2>&1 || true; wait
+          timeout 400 python3 web/oficial.py > saida/oficial.txt 2>&1 || true
       - if: always()
         run: bash guarda.sh iphone-webkit
