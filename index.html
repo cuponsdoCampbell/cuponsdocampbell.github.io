@@ -50,7 +50,7 @@ nav a:hover,nav a[aria-current]{color:#fff}nav a[aria-current]::after{content:""
 /* Abertura: o pôr do sol desce atrás das mesas quando a página rola */
 .hero{position:relative;isolation:isolate;overflow:clip;margin-top:-68px;padding-top:68px;background:linear-gradient(#0a0d26 0,#26103a 38%,#85263c 62%,#f0632f 78%,#3a1524 90%,#080b1e)}
 .ceu{position:absolute;inset:0;z-index:-1;overflow:hidden}.ceu img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 100%}
-.ceu::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080a1fa6,#080a1f3d 38%,#080a1f00 60%),linear-gradient(#080b1e00 78%,var(--bg) 98%)}
+.ceu::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080a1fa6,#080a1f3d 38%,#080a1f00 60%),linear-gradient(#080a1fd9,#080a1f00 130px),linear-gradient(#080b1e00 78%,var(--bg) 98%)}
 @supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){.ceu picture:nth-child(1) img{animation:desce linear both;--y:120px;animation-timeline:scroll(root);animation-range:0 720px}.ceu picture:nth-child(2) img{animation:desce linear both;--y:48px;animation-timeline:scroll(root);animation-range:0 720px}}}@keyframes desce{to{transform:translateY(var(--y))}}
 .risco{position:absolute;left:34%;top:9%;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff0,#fff);opacity:0;animation:risco 13s linear 5s infinite}@keyframes risco{0%{opacity:0;transform:rotate(24deg) translateX(-60px)}1%{opacity:.9}5%{opacity:0;transform:rotate(24deg) translateX(340px)}100%{opacity:0}}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,608px);gap:26px 60px;align-items:end;padding-block:clamp(26px,4.6vh,54px) 74px;min-height:min(560px,calc(100svh - 210px))}
@@ -69,7 +69,7 @@ nav a:hover,nav a[aria-current]{color:#fff}nav a[aria-current]::after{content:""
 .lg2{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--soft);margin-top:9px}.lg2::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ambar);box-shadow:0 0 10px var(--ambar)}
 
 /* Lojas: etiquetas de bagagem */
-.rail{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px var(--pad) 8px;margin-inline:calc(-1*var(--pad));scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);min-height:94px}
+.rail{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:6px var(--pad) 8px;margin-inline:calc(-1*var(--pad));scroll-snap-type:x proximity;scroll-padding-inline:var(--pad);min-height:94px;-webkit-mask:linear-gradient(90deg,#0000,#000 var(--pad),#000 calc(100% - var(--pad)),#0000);mask:linear-gradient(90deg,#0000,#000 var(--pad),#000 calc(100% - var(--pad)),#0000)}
 .lj{--t:#fff;position:relative;flex:none;width:138px;height:80px;scroll-snap-align:start;border:0;border-radius:12px;padding:10px 12px;text-align:left;color:var(--t);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:linear-gradient(150deg,var(--h) 40%,var(--h2,color-mix(in oklab,var(--h),#05060f 36%)));transition:transform .2s cubic-bezier(.2,.8,.3,1)}
 .lj::before{content:"";position:absolute;right:-9px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg)}
 .lj:hover{transform:translateY(-3px)}
@@ -148,8 +148,9 @@ dialog ol{padding-left:22px;margin:18px 0 12px}dialog li{margin-bottom:5px}dialo
 .ps{padding-left:26px;margin:20px 0 0}.ps li{margin:0 0 14px;padding-left:4px}.ps li::marker{color:var(--ambar);font-weight:700}.ps code{font:600 15px/1.4 ui-monospace,Consolas,monospace;background:#151a3c;border-radius:6px;padding:3px 8px;color:var(--ink);user-select:all}.ps button{font:600 14px/1 inherit;font-family:inherit;margin-left:8px;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid #ffcf9a55;background:none;color:var(--ambar)}.ps button:hover{background:#ffcf9a1a}
 .av{background:#ffb55a;color:#1f0500!important;border-radius:12px;padding:12px 16px;font-weight:600}
 
+@media(min-width:1500px){.hero .w{min-height:min(620px,calc(100svh - 372px));padding-bottom:84px}.pn::before,.pn::after{height:112px}}
 /* Celular */
-@media(max-width:1020px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:26px 34px}.pr{--p:calc((100cqw - 16*var(--g) - 2*var(--v) - 10px)/17);--h:calc(var(--p)*1.4);--fs:calc(var(--p)*1.06)}.pr,.pc{grid-template-columns:11fr 6fr 10px}.pr .pl:nth-child(3),.pc span:nth-child(3){display:none}}
+@media(max-width:1180px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:26px 34px}.pr{--p:calc((100cqw - 16*var(--g) - 2*var(--v) - 10px)/17);--h:calc(var(--p)*1.4);--fs:calc(var(--p)*1.06)}.pr,.pc{grid-template-columns:11fr 6fr 10px}.pr .pl:nth-child(3),.pc span:nth-child(3){display:none}}
 @media(max-width:900px){.ex,.band2 .w{grid-template-columns:minmax(0,1fr)}.band2 .w{padding-block:44px}.tres{grid-template-columns:minmax(0,1fr)}.tres>div,.tres>div+div{padding:20px 0 0;border-left:0}}
 @media(max-width:760px){body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}header{position:relative}header .w{min-height:58px}.logo{font-size:20px}.logo svg{width:38px;height:31px}
 nav{position:fixed;inset:auto 0 0;background:#070a1cfa;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));box-shadow:0 -1px 0 #ffcf9a26;z-index:21;gap:0}nav a{flex:1;flex-direction:column;gap:2px;padding:7px 0 6px;font-size:13px;line-height:1.2}nav .ic{display:block}nav a[aria-current]{color:var(--ambar)}nav a[aria-current]::after{display:none}#navX{display:none}.droid #navX{display:flex}
@@ -164,7 +165,7 @@ nav{position:fixed;inset:auto 0 0;background:#070a1cfa;padding:4px 4px calc(4px 
 @media(max-width:360px){nav a{font-size:12px}.c{--cz:108px}}
 
 /* Dentro do aplicativo e do ícone do iPhone: as lojas vêm primeiro, todas à vista */
-.app #navX,.app .band2,.app footer,.app .pn{display:none}.app .hero .w{display:block;padding-block:18px 30px;min-height:0}.app #lojasH{margin-top:20px}.app .hero .sec h2{text-shadow:0 1px 14px #1a0a24,0 0 3px #1a0a24}.app .rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin:0;padding:6px 0;overflow:visible}.app .rail .lj{width:auto;height:78px}.app *{-webkit-tap-highlight-color:transparent}.app body{user-select:none;overscroll-behavior:none}.solto #navX{display:flex}
+.app #navX,.app .band2,.app footer,.app .pn{display:none}.app .hero .w{display:block;padding-block:18px 30px;min-height:0}.app #lojasH{margin-top:20px}.app .hero .sec h2{text-shadow:0 1px 14px #1a0a24,0 0 3px #1a0a24}.app .rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));margin:0;padding:6px 0;overflow:visible;-webkit-mask:none;mask:none}.app .rail .lj{width:auto;height:78px}.app *{-webkit-tap-highlight-color:transparent}.app body{user-select:none;overscroll-behavior:none}.solto #navX{display:flex}
 .ip{display:none;list-style:none;counter-reset:p;padding:0;margin:44px 0 0;border-top:1px solid #ffcf9a33}.ios .ip:not([hidden]){display:block}.ios #cel .jx{display:none}.ip li{counter-increment:p;display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:12px;padding:24px 0;border-bottom:1px solid #ffcf9a22}.ip li::before{content:counter(p);grid-row:1/9;font:400 56px/1 var(--tt);color:var(--ambar)}.ip li>*{grid-column:2}.ip h3{font-size:27px;margin:4px 0 6px}.ip p{margin:0}.ip .b{justify-self:start;margin-top:14px}
 #dica{display:flex;align-items:center;gap:6px;background:var(--ambar);padding:4px 6px 4px 16px;position:relative;z-index:3}#dica a{flex:1;color:#1f0500;font-weight:700;padding:10px 0}#dica button{width:44px;height:44px;border:0;background:none;color:#1f0500;font:700 26px/1 inherit}
 .ios .ip.v{display:block;margin-top:24px}#tela{margin-top:40px}#tela h2{font-size:38px}#tela p{color:#d9d3e2}
@@ -236,7 +237,7 @@ dialog.fl .dz{display:none}.fx1{margin-left:auto;width:44px;height:44px;border:0
 {
 // Placa de letras que viram, como nos painéis de estação
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,alto=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9+&%$\/,. -]/g,'').trim();
-const poe=(x,c)=>{x.textContent=c;x.className=c==='%'||c==='&'||c==='W'||c==='M'?'g'+(c==='%'?1:2):''};let seco=true;const estreito=matchMedia('(max-width:1020px)');
+const poe=(x,c)=>{x.textContent=c;x.className=c==='%'||c==='&'||c==='W'||c==='M'?'g'+(c==='%'?1:2):''};let seco=true;const estreito=matchMedia('(max-width:1180px)');
 // só cria as metades da letra durante o giro; parada, cada letra é uma peça só
 function vira(k,c,d){const v=k._c||' ';if(v===c)return;k._c=c;clearTimeout(k._t);const b=k.firstChild;while(b.nextSibling)b.nextSibling.remove();
  if(calmo||seco||document.hidden){poe(b,c);return}
