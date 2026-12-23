@@ -43,7 +43,26 @@ with sync_playwright() as p:
         g.goto(U+'#loja/olx');g.wait_for_timeout(400);g.fill('#val','100');g.wait_for_timeout(300);ok('conta: valor baixo','Nenhum cupom' in g.inner_text('#res') and '200,00' in g.inner_text('#res'),g.inner_text('#res'))
         g.goto(U+'#loja/oboticario');g.wait_for_timeout(500);ok('conta zera ao trocar de loja',g.input_value('#val')=='');g.fill('#val','200');g.wait_for_timeout(400);a1=g.inner_text('#res').replace('\n',' ');g.locator('.ck').click();g.wait_for_timeout(500);a2=g.inner_text('#res').replace('\n',' ');ok('conta: primeira compra','30,00' in ''.join(g.locator('#res .k b').all_text_contents()) and a1!=a2,a1[:120]+' || '+a2[:120])
         # busca que entende
-        g.goto(U+'#inicio');g.wait_for_timeout(400);g.fill('#q','kabun');g.wait_for_timeout(250);ok('busca com erro',g.locator('#list .empty [data-s]').count()==1 and g.locator('#list .empty [data-s]').inner_text()=='KaBuM!',g.inner_text('#list').replace('\n',' '));g.locator('#list .empty [data-s]').click();g.wait_for_timeout(400);ok('leva à loja certa','#loja/kabum' in g.url)
+        # link de produto
+        gh=lambda:[x.split('\n')[0] for x in g.locator('#list .gh').all_inner_texts()]
+        cola=lambda t:(g.evaluate("t=>{const q=document.getElementById('q');q.value=t;q.dispatchEvent(new Event('input',{bubbles:true}))}",t),g.wait_for_timeout(600))
+        g.goto(U+'#inicio');g.wait_for_timeout(400);cola('Olha: https://www.kabum.com.br/produto/528781/headset-gamer-hyperx-cloud-stinger-2-preto?utm=1')
+        ok('link do produto abre a loja','#produto/' in g.url and 'Headset gamer hyperx' in g.inner_text('#sh') and gh()[:1]==['Combinam com este produto'],gh());ok('sugere já o melhor','HYPERX10' in g.inner_text('#res'),g.inner_text('#res').replace('\n',' '))
+        ok('volta ao produto certo',g.locator('#sh a.b.p').get_attribute('href')=='https://www.kabum.com.br/produto/528781/headset-gamer-hyperx-cloud-stinger-2-preto?utm=1')
+        g.fill('#val','400');g.wait_for_timeout(700);ok('preço com cupom','R$\xa0360,00' in g.inner_text('#res') and 'HYPERX10' in g.inner_text('#res'),g.inner_text('#res').replace('\n',' '))
+        g.reload();g.wait_for_timeout(900);ok('recarrega no mesmo produto','Headset gamer hyperx' in g.inner_text('#sh'))
+        g.locator('[data-so]').click();g.wait_for_timeout(500);ok('todos os cupons da loja',g.url.endswith('#loja/kabum') and not gh() and 'Headset gamer hyperx' not in g.inner_text('#sh'))
+        g.go_back();g.wait_for_timeout(600);ok('voltar traz o produto','Headset gamer hyperx' in g.inner_text('#sh'));g.goto(U+'#inicio');g.wait_for_timeout(500);ok('início limpo',not g.locator('#sh').is_visible() and ct()==t0,ct())
+        cola('https://mercadolivre.com/sec/2abCdEf');ok('link curto pede o nome',g.locator('#pnI').is_visible());g.fill('#pnI','fritadeira air fryer');g.keyboard.press('Enter');g.wait_for_timeout(600);ok('nome digitado','Fritadeira air fryer' in g.inner_text('#sh') and gh()[:1]==['Combinam com este produto'],gh())
+        g.goto(U+'#inicio');g.wait_for_timeout(400);cola('https://www.kabum.com.br.golpe.com/produto/1/teste-de-link');ok('link de outra loja',ct()=='Loja não encontrada' and '#produto' not in g.url and g.locator('#list a[href="#lojas"]').count()==1,ct())
+        g.goto(U+'#inicio');g.wait_for_timeout(300);g.locator('#qx').click() if g.locator('#qx').is_visible() else 0;g.wait_for_timeout(300)
+        if N=='chromium':
+            g.evaluate("navigator.clipboard.writeText('https://www.netshoes.com.br/p/tenis-converse-chuck-taylor-all-star-preto-2FW-1234-006')");g.locator('#cola').click();g.wait_for_timeout(700);ok('botão Colar link','CONVERSE20' in g.inner_text('#res'),g.inner_text('#sh').replace('\n',' ')[:120]);g.goto(U+'#inicio');g.wait_for_timeout(400)
+            g.evaluate("navigator.clipboard.writeText('')");g.locator('#cola').click();g.wait_for_timeout(300);ok('nada copiado avisa','Nada copiado' in g.inner_text('#avs'),g.inner_text('#avs').replace('\n',' '));g.locator('[data-av]').click()
+        # quanto vai gastar, na página inicial
+        g.fill('#vg','500');g.wait_for_timeout(400);ec=[float(x.split('R$')[1].split('paga')[0].strip().replace('.','').replace(',','.')) for x in g.locator('#list .cta:not(.fa)').all_text_contents()];pr1=g.locator('#list .cta').first.inner_text();ok('ordem pelo desconto',gh()[:1]==['Valem para a compra toda'] and len(ec)>3 and ec[0]>=ec[1]>=ec[2],(ec[:4],pr1))
+        g.goto(U+'#loja/mercado-livre');g.wait_for_timeout(600);ok('valor segue para a loja',g.input_value('#val')=='500',g.input_value('#val'));g.goto(U+'#inicio');g.wait_for_timeout(500);ok('valor sai com a loja',g.input_value('#vg')=='' and not gh(),repr(g.input_value('#vg')))
+        g.goto(U+'#inicio');g.wait_for_timeout(400);g.fill('#q','kabun');g.wait_for_timeout(250);ok('busca com erro mostra a loja',lj()=={'KaBuM!'} and 'KaBuM!' in ct(),ct());g.locator('#sug [data-s]').click();g.wait_for_timeout(400);ok('leva à loja certa','#loja/kabum' in g.url)
         g.goto(U+'#inicio');g.wait_for_timeout(300);T=[]
         for w in('televisao','smartphone','headphone','sofá','perfumes'):g.fill('#q',w);g.wait_for_timeout(120);T.append((w,ct().split(' ')[0]))
         ok('sinônimos',all(x[1]!='0' for x in T),T);g.fill('#q','');g.wait_for_timeout(150)

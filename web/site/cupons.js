@@ -198,5 +198,5 @@ window.CUPONS=[
 {"id": "ae-snbr25", "loja": "AliExpress", "desc": "R$ 143 OFF", "tit": "Em compras acima de R$ 1.135", "cod": "SNBR25", "url": "https://pt.aliexpress.com", "cat": "Outros", "val": "", "reg": "Pode acabar a qualquer momento. Divulgado pelo Descontos Top em 21/12/2026.", "st": "", "tipo": "", "conf": ""},
 {"id": "ae-snbr03", "loja": "AliExpress", "desc": "R$ 17 OFF", "tit": "Em compras acima de R$ 125", "cod": "SNBR03", "url": "https://pt.aliexpress.com", "cat": "Outros", "val": "", "reg": "Pode acabar a qualquer momento. Divulgado pelo Descontos Top em 21/12/2026.", "st": "", "tipo": "", "conf": ""}
 ];
-window.CUPONS_EM=1798041467158;
+window.CUPONS_EM=1798039417000;
 window.EXTENSAO={chrome:"",opera:"",edge:"",versao:"3.0.2"};
